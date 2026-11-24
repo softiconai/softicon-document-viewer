@@ -65,6 +65,10 @@
 	background: #2563eb;
 }
 
+.aldv_file_icon_pptx {
+	background: #c2410c;
+}
+
 .aldv_file_icon_xlsx,
 .aldv_file_icon_xls {
 	background: #15803d;
@@ -143,13 +147,15 @@
 
 // the Word file's own CSS stays inside the block:
 // fixed or huge z-index elements are clipped to the stage
-.aldv_docx .aldv_stage {
+.aldv_docx .aldv_stage,
+.aldv_pptx .aldv_stage {
 	contain: paint;
 }
 
-// PDF and Word: white pages one below the other on a grey desk
+// PDF, Word and PowerPoint: white pages one below the other on a grey desk
 .aldv_pdf .aldv_stage,
-.aldv_docx .aldv_stage {
+.aldv_docx .aldv_stage,
+.aldv_pptx .aldv_stage {
 	// sideways scrolling when zoomed in
 	overflow-x: auto;
 	padding: 16px;
@@ -206,6 +212,34 @@
 .aldv_mark_now {
 	background: rgba(249, 115, 22, 0.5);
 	outline: 2px solid #ea580c;
+}
+
+// PowerPoint slides: the slides are as wide as the block, up to 1000px;
+// zoom makes them wider and the stage scrolls sideways
+.aldv_slides {
+	// a flex item in the lightbox and fullscreen: without a width
+	// the auto margins would shrink it
+	width: 100%;
+	max-width: 1000px;
+	margin-inline: auto;
+
+	// the theme's styles stay out of the slides
+	img,
+	svg {
+		max-width: none;
+	}
+
+	// a search result inside the slide's own text
+	mark.aldv_mark_text {
+		padding: 0;
+		background: rgba(250, 204, 21, 0.55);
+		color: inherit;
+	}
+
+	mark.aldv_mark_now {
+		background: rgba(249, 115, 22, 0.75);
+		outline: 2px solid #ea580c;
+	}
 }
 
 // the search bar, a row of its own at the bottom of the file card

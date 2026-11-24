@@ -4,24 +4,25 @@ Tags: document viewer, docx viewer, excel viewer, embed document, block
 Requires at least: 6.5
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.4.1
+Stable tag: 1.5.0
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
-Show PDF, Word, Excel and CSV files on your pages with a block. The files open in the visitor's browser, no Google or Microsoft viewer needed.
+Show PDF, Word, Excel, PowerPoint and CSV files on your pages with a block. They open in the visitor's browser, no Google or Microsoft viewer.
 
 == Description ==
 
-**SoftIcon Document Viewer** adds a **Document Viewer** block to the block editor. Pick a PDF, Word (DOCX), Excel (XLSX, XLS) or CSV file from the Media Library, upload one, or paste a link.
+**SoftIcon Document Viewer** adds a **Document Viewer** block to the block editor. Pick a PDF, Word (DOCX), Excel (XLSX, XLS), PowerPoint (PPTX) or CSV file from the Media Library, upload one, or paste a link.
 
 https://www.youtube.com/watch?v=d8Giuz5k7ig
 
 * **PDF in the page** – the pages show one below the other, sharp on phones and retina screens. Only the pages near the screen are drawn, and only the parts of the file they need are downloaded, so long PDFs open fast.
 * **Word as real text** – a DOCX file becomes real HTML with its headings, lists, tables, images, headers and footers, so visitors can search it and screen readers can read it. On a computer it looks like Word's pages; on a phone the text flows to the screen width so it stays readable.
 * **Excel that looks like Excel** – XLSX and XLS files show with their sheet tabs, number, currency, percent and date formats, merged cells and links. Only the used cells are shown, and the header row and row numbers stay in view while visitors scroll. Choose which sheet opens first, or show only part of it, like A1:F20 ([video](https://www.youtube.com/watch?v=mIB4ggRL6XE)).
+* **PowerPoint slides** (new) – a PPTX file shows its slides one below the other, with their text, bullets, shapes, pictures, tables and charts. The text is real text, so visitors can search it and screen readers can read it. Zoom and the slide number are in the toolbar.
 * **CSV as a table** – the first row is the header (or turn that off), and values stay exactly as written, so codes like 00123 keep their zeros.
-* **Search inside the file** – visitors find words in a PDF or Word file: every result is marked, and Enter jumps to the next one. Ctrl+F (Cmd+F on a Mac) in the viewer opens it too, even for a PDF, which the browser's own search cannot read ([video](https://www.youtube.com/watch?v=8ZLpnEgAgtE)).
-* **Toolbar** – zoom and search for PDF and Word, the page number for PDF, fullscreen for every file, and the Download button. Every button works with the keyboard and screen readers; turn the ones you do not need off.
+* **Search inside the file** – visitors find words in a PDF, Word or PowerPoint file: every result is marked, and Enter jumps to the next one. Ctrl+F (Cmd+F on a Mac) in the viewer opens it too, even for a PDF, which the browser's own search cannot read ([video](https://www.youtube.com/watch?v=8ZLpnEgAgtE)).
+* **Toolbar** – zoom and search for PDF, Word and PowerPoint, the page or slide number for PDF and PowerPoint, fullscreen for every file, and the Download button. Every button works with the keyboard and screen readers; turn the ones you do not need off.
 * **Lightbox** – the page shows only the file card with a View button (write your own text), and the document opens over the page when a visitor clicks it. Good for a page with many files. Esc, the close button or a click outside closes it ([video](https://www.youtube.com/watch?v=HveN2ydERG0)).
 * **Your size, your colors** – the whole document grows with the page, or it scrolls inside a box of the height you set. Wide and full width are supported. Pick the background, border, toolbar and table header colors.
 * **Live preview** – the block editor shows the real file, not a placeholder.
@@ -41,9 +42,12 @@ The plugin stores nothing about visitors, sets no cookies and contacts no outsid
   Also from the pdfjs-dist package: the JavaScript builds of the OpenJPEG (BSD-2) and JBIG2 (BSD-3) image decoders in build/pdfjs/decoders, the Foxit (BSD-3) and Liberation (GPLv2 with font exception) standard fonts in build/pdfjs/standard_fonts, and the Adobe CMaps (BSD-3) in build/pdfjs/cmaps, each with its license file. The fonts and CMaps are binary data files; the build stores each one unchanged as a base64 string in a .json file, which the plugin decodes back to the original bytes for pdf.js.
 
 * docx-preview 0.4.1 (npm package docx-preview) by Volodymyr Baydalka – [github.com/VolodymyrBaydalka/docxjs](https://github.com/VolodymyrBaydalka/docxjs) – Apache License 2.0. Bundled in build/docx-preview.js; license in build/docx-preview-LICENSE.txt.
-* JSZip 3.10.2 (npm package jszip) by Stuart Knightley – [github.com/Stuk/jszip](https://github.com/Stuk/jszip) – MIT License or GPLv3 (used here under the MIT License). Bundled in build/docx-preview.js, it opens the DOCX file (a zip archive); license in build/jszip-LICENSE.txt.
+* JSZip 3.10.2 (npm package jszip) by Stuart Knightley – [github.com/Stuk/jszip](https://github.com/Stuk/jszip) – MIT License or GPLv3 (used here under the MIT License). Bundled in build/jszip.js, it opens DOCX and PPTX files (zip archives); license in build/jszip-LICENSE.txt.
 
 * SheetJS Community Edition 0.20.3 (package xlsx) by SheetJS LLC – [sheetjs.com](https://sheetjs.com/) / [git.sheetjs.com/sheetjs/sheetjs](https://git.sheetjs.com/sheetjs/sheetjs) – Apache License 2.0. Bundled in build/xlsx.js; license in build/xlsx-LICENSE.txt. Installed from the official SheetJS tarball (cdn.sheetjs.com/xlsx-0.20.3/xlsx-0.20.3.tgz, as SheetJS recommends), not from the older npm release.
+
+* pptx-renderer 1.4.0 (npm package @aiden0z/pptx-renderer) by aiden0z – [github.com/aiden0z/pptx-renderer](https://github.com/aiden0z/pptx-renderer) – Apache License 2.0. Bundled in build/pptx-renderer.js; license in build/pptx-renderer-LICENSE.txt. It includes mtx-decompressor 1.4.2 by ChristopherVR ([github.com/ChristopherVR/mtx-decompressor](https://github.com/ChristopherVR/mtx-decompressor), Mozilla Public License 2.0, unmodified; license in build/mtx-decompressor-LICENSE.txt), and shape outlines derived from the ECMA-376 standard (notice in build/ecma-376-NOTICE.txt).
+  Also in build/pptx-renderer.js, for the charts: Apache ECharts 6.1.0 (npm package echarts, [github.com/apache/echarts](https://github.com/apache/echarts), Apache License 2.0, license in build/echarts-LICENSE.txt), ZRender 6.1.0 (npm package zrender, [github.com/ecomfe/zrender](https://github.com/ecomfe/zrender), BSD 3-Clause, license in build/zrender-LICENSE.txt) and tslib 2.3.0 (npm package tslib, [github.com/microsoft/tslib](https://github.com/microsoft/tslib), 0BSD, license in build/tslib-LICENSE.txt).
 
 The unminified source of this plugin is in the src folder, with package.json and webpack.config.js. Build it with `npm install` and `npm run build`; the build copies the pdf.js files from node_modules/pdfjs-dist.
 
@@ -70,7 +74,7 @@ Watch it: [Show only part of an Excel sheet](https://www.youtube.com/watch?v=mIB
 
 = Can visitors search inside a document? =
 
-Yes, in PDF and Word files. The magnifier in the toolbar opens a search box; every result is marked, Enter goes to the next one and Shift+Enter back. Ctrl+F (Cmd+F on a Mac) after clicking in the viewer opens it too. A scanned PDF (pictures of pages, no text) has nothing to find. Turn the button off under Toolbar → Search button.
+Yes, in PDF, Word and PowerPoint files. The magnifier in the toolbar opens a search box; every result is marked, Enter goes to the next one and Shift+Enter back. Ctrl+F (Cmd+F on a Mac) after clicking in the viewer opens it too. A scanned PDF (pictures of pages, no text) has nothing to find. Turn the button off under Toolbar → Search button.
 
 Watch it: [Search inside PDF and Word files](https://www.youtube.com/watch?v=8ZLpnEgAgtE) (0:42).
 
@@ -94,7 +98,7 @@ The Spreadsheet, Lightbox, Toolbar and Shortcode panels in the block's settings 
 
 = Which files can it show? =
 
-PDF, Word (DOCX), Excel (XLSX and XLS) and CSV. The older Word format (DOC) is not supported; save the file as DOCX.
+PDF, Word (DOCX), Excel (XLSX and XLS), PowerPoint (PPTX) and CSV. The older Word and PowerPoint formats (DOC, PPT) are not supported; save the file as DOCX or PPTX.
 
 = Does it send my files anywhere? =
 
@@ -108,6 +112,10 @@ The visitor's browser reads the file itself, so the other website has to allow t
 
 Text, headings, lists, tables, images, headers and footers come through well. Complex layouts (text boxes, SmartArt, charts, columns) may look different, and pages break only where the file says so. When the look matters, a PDF is the safer choice; the Download button gives visitors the original file either way.
 
+= Does a PowerPoint file look exactly like in PowerPoint? =
+
+Slides show one below the other with their text, bullets, shapes, pictures, tables and charts. Animations, transitions, videos and sounds do not play, and fonts the visitor does not have are replaced by similar ones. Pictures linked from other websites are left out, so nothing loads from outside your site. When the look matters, save the slides as a PDF; the Download button gives visitors the original file either way.
+
 = How big can a spreadsheet be? =
 
 Files up to 50 MB open. A sheet shows up to 20,000 rows and 1,000 columns, and more rows appear as visitors scroll; the Download button gives them the whole file. A note under the table says when a sheet is bigger than that.
@@ -118,7 +126,7 @@ It is a block, so it works wherever the block editor does: block themes, classic
 
 = A file with a password does not open =
 
-The block cannot show a PDF, Word or Excel file that needs a password. Save it without one, or leave the Download button on so visitors can open it on their device.
+The block cannot show a PDF, Word, Excel or PowerPoint file that needs a password. Save it without one, or leave the Download button on so visitors can open it on their device.
 
 == Screenshots ==
 
@@ -131,6 +139,10 @@ The block cannot show a PDF, Word or Excel file that needs a password. Save it w
 7. A fixed height: the document scrolls inside the block.
 
 == Changelog ==
+
+= 1.5.0 =
+* New: PowerPoint (PPTX) files. The slides show one below the other with their text, shapes, pictures, tables and charts, drawn in the visitor's browser. Zoom, the slide number, search and fullscreen work as for PDF and Word, in the editor's live preview too.
+* The library code for PowerPoint loads only on pages with a PowerPoint file. JSZip now has its own file (build/jszip.js), shared by the Word and PowerPoint viewers.
 
 = 1.4.1 =
 * A video for the shortcode: Elementor and the Classic Editor. The Shortcode panel, the dashboard's Getting started (Classic Editor, page builders, theme) and the readme link to it.

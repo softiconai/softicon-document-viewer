@@ -15,7 +15,7 @@ const General = ( { attributes, setAttributes, file, sheets = [] } ) => {
 	const { showDownload, showFullscreen, showZoom, showSearch, maxHeight, headerRow, firstSheet, cellRange, lightbox, buttonText } = attributes;
 	// a range the viewer cannot read is left out, so the whole sheet shows
 	const badRange = !! cellRange?.trim() && ! parseRange( cellRange );
-	// zoom and search are for pages (PDF, Word); a table is read at its own size
+	// zoom and search are for pages and slides (PDF, Word, PowerPoint); a table is read at its own size
 	const zoomable = file && 'sheet' !== file.viewer;
 	const set = ( key ) => ( val ) => setAttributes( { [ key ]: val } );
 
@@ -65,7 +65,7 @@ const General = ( { attributes, setAttributes, file, sheets = [] } ) => {
 		{ ! lightbox && <Panel id="size" title={ __( 'Size', 'softicon-document-viewer' ) }>
 			<ToggleRow
 				label={ __( 'Fixed height', 'softicon-document-viewer' ) }
-				tip={ __( 'Off: a PDF or Word file shows in full and the page grows with it; a table scrolls inside a box of up to 720px. On: the document scrolls inside a box of this height.', 'softicon-document-viewer' ) }
+				tip={ __( 'Off: a PDF, Word or PowerPoint file shows in full and the page grows with it; a table scrolls inside a box of up to 720px. On: the document scrolls inside a box of this height.', 'softicon-document-viewer' ) }
 				checked={ !! heightOf( maxHeight ) }
 				onChange={ ( on ) => setAttributes( { maxHeight: on ? '600px' : '' } ) }
 			/>

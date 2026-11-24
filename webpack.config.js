@@ -47,7 +47,10 @@ module.exports = {
 			cacheGroups: {
 				...defaultConfig.optimization.splitChunks.cacheGroups,
 				pdfjs: { test: /[\\/]node_modules[\\/]pdfjs-dist[\\/]/, name: 'pdfjs', chunks: 'async', enforce: true },
-				docx: { test: /[\\/]node_modules[\\/](docx-preview|jszip)[\\/]/, name: 'docx-preview', chunks: 'async', enforce: true },
+				docx: { test: /[\\/]node_modules[\\/]docx-preview[\\/]/, name: 'docx-preview', chunks: 'async', enforce: true },
+				// shared by the Word and the PowerPoint viewer
+				jszip: { test: /[\\/]node_modules[\\/]jszip[\\/]/, name: 'jszip', chunks: 'async', enforce: true },
+				pptx: { test: /[\\/]node_modules[\\/](@aiden0z[\\/]pptx-renderer|echarts|zrender|tslib|mtx-decompressor)[\\/]/, name: 'pptx-renderer', chunks: 'async', enforce: true },
 				xlsx: { test: /[\\/]node_modules[\\/]xlsx[\\/]/, name: 'xlsx', chunks: 'async', enforce: true }
 			}
 		}
@@ -68,7 +71,13 @@ module.exports = {
 				{ from: pdfjs + 'LICENSE', to: 'pdfjs/LICENSE.txt' },
 				{ from: 'node_modules/docx-preview/LICENSE', to: 'docx-preview-LICENSE.txt' },
 				{ from: 'node_modules/jszip/LICENSE.markdown', to: 'jszip-LICENSE.txt' },
-				{ from: 'node_modules/xlsx/LICENSE', to: 'xlsx-LICENSE.txt' }
+				{ from: 'node_modules/xlsx/LICENSE', to: 'xlsx-LICENSE.txt' },
+				{ from: 'node_modules/@aiden0z/pptx-renderer/LICENSE', to: 'pptx-renderer-LICENSE.txt' },
+				{ from: 'node_modules/@aiden0z/pptx-renderer/licenses/mtx-decompressor-MPL-2.0.txt', to: 'mtx-decompressor-LICENSE.txt' },
+				{ from: 'node_modules/@aiden0z/pptx-renderer/licenses/ECMA-text-copyright-notice.txt', to: 'ecma-376-NOTICE.txt' },
+				{ from: 'node_modules/echarts/LICENSE', to: 'echarts-LICENSE.txt' },
+				{ from: 'node_modules/zrender/LICENSE', to: 'zrender-LICENSE.txt' },
+				{ from: 'node_modules/echarts/node_modules/tslib/LICENSE.txt', to: 'tslib-LICENSE.txt' }
 			]
 		})
 	]

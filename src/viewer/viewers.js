@@ -3,4 +3,5 @@ export const viewers = {
 	pdf: () => import( /* webpackChunkName: "viewer-pdf" */ './Pdf' ),
 	docx: () => import( /* webpackChunkName: "viewer-docx" */ './Docx' ),
 	sheet: () => import( /* webpackChunkName: "viewer-sheet" */ './Sheet' ),
+	pptx: () => import( /* webpackChunkName: "viewer-pptx" */ './Pptx' ),
 };

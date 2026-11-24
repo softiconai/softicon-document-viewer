@@ -53,7 +53,7 @@ const Choice = ( { config } ) => {
 const Welcome = ( { config, play } ) => <>
 	<section className="aldv-hero">
 		<div>
-			<h2>{ __( 'PDF, Word and Excel files, right on your pages', 'softicon-document-viewer' ) }</h2>
+			<h2>{ __( 'PDF, Word, Excel and PowerPoint files, right on your pages', 'softicon-document-viewer' ) }</h2>
 			<p>{ __( 'Visitors read the file on the page, search it and download it. It opens in their browser, straight from your site: no Google or Microsoft viewer, no account, nothing sent anywhere.', 'softicon-document-viewer' ) }</p>
 			<Choice config={ config } />
 		</div>

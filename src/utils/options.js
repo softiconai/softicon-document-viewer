@@ -8,6 +8,7 @@ export const fileTypes = {
 	xlsx: { viewer: 'sheet', mime: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet', label: __( 'Excel spreadsheet', 'softicon-document-viewer' ) },
 	xls: { viewer: 'sheet', mime: 'application/vnd.ms-excel', label: __( 'Excel spreadsheet', 'softicon-document-viewer' ) },
 	csv: { viewer: 'sheet', mime: 'text/csv', label: __( 'CSV file', 'softicon-document-viewer' ) },
+	pptx: { viewer: 'pptx', mime: 'application/vnd.openxmlformats-officedocument.presentationml.presentation', label: __( 'PowerPoint presentation', 'softicon-document-viewer' ) },
 };
 
 // for the media library and the upload button

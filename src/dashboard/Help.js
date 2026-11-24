@@ -11,7 +11,7 @@ const EMAIL = 'softiconai@gmail.com';
 const answers = () => [
 	{
 		q: __( 'Which files can it show?', 'softicon-document-viewer' ),
-		a: __( 'PDF, Word (DOCX), Excel (XLSX and XLS) and CSV. The older Word format (DOC) is not supported; save the file as DOCX.', 'softicon-document-viewer' ),
+		a: __( 'PDF, Word (DOCX), Excel (XLSX and XLS), PowerPoint (PPTX) and CSV. The older Word and PowerPoint formats (DOC, PPT) are not supported; save the file as DOCX or PPTX.', 'softicon-document-viewer' ),
 	},
 	{
 		q: __( 'Does it work with the Classic Editor or page builders?', 'softicon-document-viewer' ),
@@ -27,7 +27,7 @@ const answers = () => [
 	},
 	{
 		q: __( 'Can visitors search inside a document?', 'softicon-document-viewer' ),
-		a: __( 'Yes, in PDF and Word files. The magnifier in the toolbar opens a search box; Enter goes to the next result and Shift+Enter back. Ctrl+F (Cmd+F on a Mac) after clicking in the viewer opens it too. A scanned PDF (pictures of pages, no text) has nothing to find.', 'softicon-document-viewer' ),
+		a: __( 'Yes, in PDF, Word and PowerPoint files. The magnifier in the toolbar opens a search box; Enter goes to the next result and Shift+Enter back. Ctrl+F (Cmd+F on a Mac) after clicking in the viewer opens it too. A scanned PDF (pictures of pages, no text) has nothing to find.', 'softicon-document-viewer' ),
 	},
 	{
 		q: __( 'Can the document open in a popup?', 'softicon-document-viewer' ),
@@ -42,12 +42,16 @@ const answers = () => [
 		a: __( 'Text, headings, lists, tables, images, headers and footers come through well. Complex layouts (text boxes, SmartArt, charts, columns) may look different. When the look matters, a PDF is the safer choice; the Download button gives visitors the original file either way.', 'softicon-document-viewer' ),
 	},
 	{
+		q: __( 'Does a PowerPoint file look exactly like in PowerPoint?', 'softicon-document-viewer' ),
+		a: __( 'Slides show one below the other with their text, shapes, pictures, tables and charts. Animations, transitions, videos and sounds do not play, and fonts the visitor does not have are replaced by similar ones. When the look matters, save the slides as a PDF.', 'softicon-document-viewer' ),
+	},
+	{
 		q: __( 'How big can a spreadsheet be?', 'softicon-document-viewer' ),
 		a: __( 'Files up to 50 MB open. A sheet shows up to 20,000 rows and 1,000 columns, and more rows appear as visitors scroll; the Download button gives them the whole file.', 'softicon-document-viewer' ),
 	},
 	{
 		q: __( 'A file with a password does not open', 'softicon-document-viewer' ),
-		a: __( 'The block cannot show a PDF, Word or Excel file that needs a password. Save it without one, or leave the Download button on so visitors can open it on their device.', 'softicon-document-viewer' ),
+		a: __( 'The block cannot show a PDF, Word, Excel or PowerPoint file that needs a password. Save it without one, or leave the Download button on so visitors can open it on their device.', 'softicon-document-viewer' ),
 	},
 	{
 		q: __( 'Does the plugin collect any data?', 'softicon-document-viewer' ),

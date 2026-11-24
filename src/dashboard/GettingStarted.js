@@ -74,7 +74,7 @@ const tabs = ( start ) => {
 					<p>{ createInterpolateElement( __( 'In any page or post, click <b>+</b> and search for <b>Document Viewer</b>, or type <code>/document</code> in an empty line.', 'softicon-document-viewer' ), { b: <strong />, code: <code /> } ) }</p>
 				</Step>
 				<Step n={ 2 } title={ __( 'Pick the file', 'softicon-document-viewer' ) }>
-					<p>{ __( 'Upload a PDF, Word (DOCX), Excel (XLSX, XLS) or CSV file, pick one from the Media Library, or paste a link. The block shows the real file right away.', 'softicon-document-viewer' ) }</p>
+					<p>{ __( 'Upload a PDF, Word (DOCX), Excel (XLSX, XLS), PowerPoint (PPTX) or CSV file, pick one from the Media Library, or paste a link. The block shows the real file right away.', 'softicon-document-viewer' ) }</p>
 				</Step>
 				<Step n={ 3 } title={ __( 'Choose the settings, and publish', 'softicon-document-viewer' ) }>
 					<p>{ __( 'The toolbar, the height, the lightbox, the cells to show and the colors are in the block\'s sidebar. Visitors see the file as soon as the page is published.', 'softicon-document-viewer' ) }</p>

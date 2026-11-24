@@ -31,6 +31,10 @@ class Block {
 			'viewer' => 'sheet',
 			'mimes'  => array( 'text/csv' ),
 		),
+		'pptx' => array(
+			'viewer' => 'pptx',
+			'mimes'  => array( 'application/vnd.openxmlformats-officedocument.presentationml.presentation' ),
+		),
 	);
 
 	public function __construct() {
@@ -107,6 +111,7 @@ class Block {
 			'xlsx' => __( 'Excel spreadsheet', 'softicon-document-viewer' ),
 			'xls'  => __( 'Excel spreadsheet', 'softicon-document-viewer' ),
 			'csv'  => __( 'CSV file', 'softicon-document-viewer' ),
+			'pptx' => __( 'PowerPoint presentation', 'softicon-document-viewer' ),
 		);
 		return isset( $labels[ $ext ] ) ? $labels[ $ext ] : '';
 	}

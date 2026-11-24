@@ -14,6 +14,17 @@ import { viewers } from '../../viewer/viewers';
 import { errorText, lightboxText, reasonOf } from '../../viewer/messages';
 import guide from '../../utils/guide';
 
+// what to do with a file the block cannot show
+const oldFormat = ( ext ) => {
+	if ( 'doc' === ext ) {
+		return __( 'Old Word files (.doc) cannot be shown. Open the file in Word, save it as .docx and pick that file instead.', 'softicon-document-viewer' );
+	}
+	if ( 'ppt' === ext || 'pps' === ext || 'ppsx' === ext ) {
+		return __( 'This kind of PowerPoint file cannot be shown. Open it in PowerPoint, save it as .pptx and pick that file instead.', 'softicon-document-viewer' );
+	}
+	return __( 'This file cannot be shown, so the page leaves the block out. Pick a PDF, DOCX, XLSX, XLS, PPTX or CSV file.', 'softicon-document-viewer' );
+};
+
 // once, after the file is picked: the next step for the way picked on the dashboard (utils/guide.js)
 let guided = false;
 
@@ -117,7 +128,7 @@ const Edit = ( { attributes, setAttributes } ) => {
 				icon={ <BlockIcon icon={ blockIcon } /> }
 				labels={ {
 					title: __( 'Document Viewer', 'softicon-document-viewer' ),
-					instructions: __( 'Upload or pick a PDF, Word (DOCX), Excel (XLSX, XLS) or CSV file, or paste a link to one.', 'softicon-document-viewer' ),
+					instructions: __( 'Upload or pick a PDF, Word (DOCX), Excel (XLSX, XLS), PowerPoint (PPTX) or CSV file, or paste a link to one.', 'softicon-document-viewer' ),
 				} }
 				allowedTypes={ mimeTypes }
 				accept={ accept }
@@ -154,9 +165,7 @@ const Edit = ( { attributes, setAttributes } ) => {
 					{ /* the viewer fills this, React leaves its content alone */ }
 					<div className="aldv_stage" ref={ stage } />
 				</>
-				: <Notice status="warning" isDismissible={ false }>{ 'doc' === extOf( fileUrl )
-					? __( 'Old Word files (.doc) cannot be shown. Open the file in Word, save it as .docx and pick that file instead.', 'softicon-document-viewer' )
-					: __( 'This file cannot be shown, so the page leaves the block out. Pick a PDF, DOCX, XLSX, XLS or CSV file.', 'softicon-document-viewer' ) }</Notice> }
+				: <Notice status="warning" isDismissible={ false }>{ oldFormat( extOf( fileUrl ) ) }</Notice> }
 		</div>
 	</>;
 };

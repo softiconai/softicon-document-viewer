@@ -24,7 +24,7 @@ export const toolbarText = () => ( {
 	page: pageLabel,
 } );
 
-// the search bar (PDF and Word)
+// the search bar (PDF, Word and PowerPoint)
 export const findText = () => ( {
 	search: __( 'Search', 'softicon-document-viewer' ),
 	label: __( 'Search in the document', 'softicon-document-viewer' ),
