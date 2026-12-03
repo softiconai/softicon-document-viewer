@@ -25,10 +25,11 @@ class Dashboard {
 		add_filter( 'plugin_row_meta', array( $this, 'row_meta' ), 10, 2 );
 	}
 
-	// the videos: the short tour, the shortcode, then one per setting; a click plays one in a popup on the dashboard
+	// the videos: the short tour, the newest file type, the shortcode, then one per setting; a click plays one in a popup on the dashboard
 	public static function videos() {
 		return array(
 			'https://www.youtube.com/watch?v=d8Giuz5k7ig' => __( 'Document Viewer in 30 seconds', 'softicon-document-viewer' ),
+			'https://www.youtube.com/watch?v=uDn6O7eZrvw' => __( 'Show PowerPoint slides on your pages', 'softicon-document-viewer' ),
 			self::SHORTCODE_VIDEO                         => __( 'Use it in Elementor and the Classic Editor', 'softicon-document-viewer' ),
 			'https://www.youtube.com/watch?v=kznWWJ8LBRU' => __( 'Every setting, explained', 'softicon-document-viewer' ),
 			'https://www.youtube.com/watch?v=mIB4ggRL6XE' => __( 'Show only part of an Excel sheet', 'softicon-document-viewer' ),

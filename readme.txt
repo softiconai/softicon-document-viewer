@@ -4,7 +4,7 @@ Tags: document viewer, docx viewer, excel viewer, embed document, block
 Requires at least: 6.5
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.5.0
+Stable tag: 1.5.1
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -19,7 +19,7 @@ https://www.youtube.com/watch?v=d8Giuz5k7ig
 * **PDF in the page** – the pages show one below the other, sharp on phones and retina screens. Only the pages near the screen are drawn, and only the parts of the file they need are downloaded, so long PDFs open fast.
 * **Word as real text** – a DOCX file becomes real HTML with its headings, lists, tables, images, headers and footers, so visitors can search it and screen readers can read it. On a computer it looks like Word's pages; on a phone the text flows to the screen width so it stays readable.
 * **Excel that looks like Excel** – XLSX and XLS files show with their sheet tabs, number, currency, percent and date formats, merged cells and links. Only the used cells are shown, and the header row and row numbers stay in view while visitors scroll. Choose which sheet opens first, or show only part of it, like A1:F20 ([video](https://www.youtube.com/watch?v=mIB4ggRL6XE)).
-* **PowerPoint slides** (new) – a PPTX file shows its slides one below the other, with their text, bullets, shapes, pictures, tables and charts. The text is real text, so visitors can search it and screen readers can read it. Zoom and the slide number are in the toolbar.
+* **PowerPoint slides** (new) – a PPTX file shows its slides one below the other, with their text, bullets, shapes, pictures, tables and charts. The text is real text, so visitors can search it and screen readers can read it. Zoom and the slide number are in the toolbar ([video](https://www.youtube.com/watch?v=uDn6O7eZrvw)).
 * **CSV as a table** – the first row is the header (or turn that off), and values stay exactly as written, so codes like 00123 keep their zeros.
 * **Search inside the file** – visitors find words in a PDF, Word or PowerPoint file: every result is marked, and Enter jumps to the next one. Ctrl+F (Cmd+F on a Mac) in the viewer opens it too, even for a PDF, which the browser's own search cannot read ([video](https://www.youtube.com/watch?v=8ZLpnEgAgtE)).
 * **Toolbar** – zoom and search for PDF, Word and PowerPoint, the page or slide number for PDF and PowerPoint, fullscreen for every file, and the Download button. Every button works with the keyboard and screen readers; turn the ones you do not need off.
@@ -89,12 +89,13 @@ Watch it: [Open files in a lightbox](https://www.youtube.com/watch?v=HveN2ydERG0
 Yes, short ones:
 
 * [Every setting, explained](https://www.youtube.com/watch?v=kznWWJ8LBRU) (1:32), also linked from the Help panel in the block's settings.
+* [Show PowerPoint slides on your pages](https://www.youtube.com/watch?v=uDn6O7eZrvw) (0:51)
 * [Show documents in Elementor and the Classic Editor](https://www.youtube.com/watch?v=xHkl9MWn5ZU) (0:53)
 * [Show only part of an Excel sheet](https://www.youtube.com/watch?v=mIB4ggRL6XE) (0:47)
 * [Open files in a lightbox](https://www.youtube.com/watch?v=HveN2ydERG0) (0:46)
 * [Search inside PDF and Word files](https://www.youtube.com/watch?v=8ZLpnEgAgtE) (0:42)
 
-The Spreadsheet, Lightbox, Toolbar and Shortcode panels in the block's settings link to their own video, and the Document Viewer dashboard plays them all.
+The Spreadsheet, Lightbox, Toolbar and Shortcode panels in the block's settings link to their own video (the File panel too, for a PowerPoint file), and the Document Viewer dashboard plays them all.
 
 = Which files can it show? =
 
@@ -115,6 +116,8 @@ Text, headings, lists, tables, images, headers and footers come through well. Co
 = Does a PowerPoint file look exactly like in PowerPoint? =
 
 Slides show one below the other with their text, bullets, shapes, pictures, tables and charts. Animations, transitions, videos and sounds do not play, and fonts the visitor does not have are replaced by similar ones. Pictures linked from other websites are left out, so nothing loads from outside your site. When the look matters, save the slides as a PDF; the Download button gives visitors the original file either way.
+
+Watch it: [Show PowerPoint slides on your pages](https://www.youtube.com/watch?v=uDn6O7eZrvw) (0:51).
 
 = How big can a spreadsheet be? =
 
@@ -139,6 +142,9 @@ The block cannot show a PDF, Word, Excel or PowerPoint file that needs a passwor
 7. A fixed height: the document scrolls inside the block.
 
 == Changelog ==
+
+= 1.5.1 =
+* A video for PowerPoint files: [Show PowerPoint slides on your pages](https://www.youtube.com/watch?v=uDn6O7eZrvw) (0:51). The block's File panel links to it when the file is a PPTX, the dashboard plays it, and the readme links it from the feature list and the FAQ.
 
 = 1.5.0 =
 * New: PowerPoint (PPTX) files. The slides show one below the other with their text, shapes, pictures, tables and charts, drawn in the visitor's browser. Zoom, the slide number, search and fullscreen work as for PDF and Word, in the editor's live preview too.

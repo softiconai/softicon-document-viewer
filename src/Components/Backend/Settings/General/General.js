@@ -33,6 +33,7 @@ const General = ( { attributes, setAttributes, file, sheets = [] } ) => {
 			<p className="aldvHelp">{ __( 'Change the file with Replace in the block toolbar.', 'softicon-document-viewer' ) }</p>
 
 			<ToggleRow label={ __( 'Download button', 'softicon-document-viewer' ) } tip={ __( 'Lets visitors save the file.', 'softicon-document-viewer' ) } checked={ showDownload } onChange={ set( 'showDownload' ) } />
+			{ 'pptx' === file?.viewer && <Video video={ videos.powerpoint } /> }
 		</Panel>
 
 		<Panel id="lightbox" title={ __( 'Lightbox', 'softicon-document-viewer' ) }>

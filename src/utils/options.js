@@ -26,6 +26,7 @@ export const videos = {
 	lightbox: { href: 'https://www.youtube.com/watch?v=HveN2ydERG0', time: '0:46' },
 	search: { href: 'https://www.youtube.com/watch?v=8ZLpnEgAgtE', time: '0:42' },
 	shortcode: { href: 'https://www.youtube.com/watch?v=xHkl9MWn5ZU', time: '0:53' },
+	powerpoint: { href: 'https://www.youtube.com/watch?v=uDn6O7eZrvw', time: '0:51' },
 };
 
 // the cards in the Help panel
