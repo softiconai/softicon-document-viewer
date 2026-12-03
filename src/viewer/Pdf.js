@@ -1,6 +1,7 @@
 /* global __webpack_public_path__ */
 import * as pdfjs from 'pdfjs-dist/legacy/build/pdf.mjs';
-import { pageLabel } from './messages';
+import { goToPageText, pageLabel } from './messages';
+import { linkOut, safeHref } from './safeUrl';
 import Toolbar from './toolbar';
 import { LIMIT, findAll, indexParts, segments } from './find';
 
@@ -11,6 +12,8 @@ const MAX_DPR = 2;
 const MAX_PIXELS = 16e6;
 // a broken or hostile file cannot make the page build hundreds of thousands of boxes
 const MAX_PAGES = 2000;
+// nor a page hold thousands of links
+const MAX_LINKS = 500;
 
 // pdf.js CMaps and standard fonts, stored as base64 JSON by webpack.config.js
 class JsonDataFactory {
@@ -79,6 +82,10 @@ export default class Pdf {
 		// the canvas width each page was drawn at, 0 when it is not drawn
 		this.drawn = [];
 		this.near = new Set();
+		// the text layers still being made, the links of each page and where named destinations point
+		this.textLayers = new Map();
+		this.links = [];
+		this.dests = new Map();
 		this.queue = Promise.resolve();
 		this.destroyed = false;
 	}
@@ -154,6 +161,11 @@ export default class Pdf {
 		}
 		this.list = list;
 		this.stage.replaceChildren( list );
+		// while a visitor drags to select, the end-of-page box covers the page, so the selection does not jump
+		list.addEventListener( 'pointerdown', ( event ) => event.target.closest?.( '.aldv_text' )?.classList.add( 'selecting' ) );
+		this.offSelect = () => list.querySelectorAll( '.aldv_text.selecting' ).forEach( ( text ) => text.classList.remove( 'selecting' ) );
+		this.doc.addEventListener( 'pointerup', this.offSelect );
+		this.doc.addEventListener( 'pointercancel', this.offSelect );
 		this.root.classList.add( 'aldv_ready' );
 
 		// zoom changes the width of the pages; the ResizeObserver below draws them again
@@ -173,6 +185,7 @@ export default class Pdf {
 					return;
 				}
 				width = list.clientWidth;
+				list.querySelectorAll( '.aldv_text' ).forEach( ( text ) => this.scaleText( text ) );
 				clearTimeout( timer );
 				timer = setTimeout( () => this.near.forEach( ( index ) => this.draw( index ) ), 150 );
 			} );
@@ -287,6 +300,10 @@ export default class Pdf {
 			// the search marks stay on top of the new drawing
 			this.pages[ index ].querySelector( 'canvas' )?.remove();
 			this.pages[ index ].prepend( canvas );
+			// not in the editor: a click on a link would leave it, and a drag there moves the block
+			if ( ! this.editor ) {
+				this.addLayers( index );
+			}
 		} else {
 			canvas.width = canvas.height = 0;
 		}
@@ -397,18 +414,148 @@ export default class Pdf {
 		this.list?.querySelectorAll( '.aldv_marks' ).forEach( ( layer ) => layer.remove() );
 	}
 
-	// gives a far away page's canvas memory back, the empty box keeps its size
+	// The page's words as invisible text over the drawing, so a visitor can select and copy them (pdf.js's TextLayer,
+	// sized by --total-scale-factor), and its links as clickable areas. Once per page while it is near the screen.
+	async addLayers( index ) {
+		const box = this.pages[ index ];
+		if ( box.querySelector( '.aldv_text' ) ) {
+			return;
+		}
+		const text = this.doc.createElement( 'div' );
+		text.className = 'textLayer aldv_text';
+		box.append( text );
+		try {
+			const page = await this.pdf.getPage( index + 1 );
+			const viewport = page.getViewport( { scale: 1 } );
+			text.dataset.width = viewport.width;
+			this.scaleText( text );
+			const layer = new pdfjs.TextLayer( { textContentSource: page.streamTextContent( { includeMarkedContent: true, disableNormalization: true } ), container: text, viewport } );
+			this.textLayers.set( text, layer );
+			await layer.render();
+			this.textLayers.delete( text );
+			// the structure tree is not used; its ids would repeat when two PDFs share a page
+			text.querySelectorAll( '[id]' ).forEach( ( el ) => el.removeAttribute( 'id' ) );
+			// pdf.js's own viewer adds this: a drag past the last line still selects to the end of the page
+			const end = this.doc.createElement( 'div' );
+			end.className = 'endOfContent';
+			text.append( end );
+			// the page's words are now read out, not only its name
+			box.setAttribute( 'role', 'group' );
+		} catch ( error ) {
+			// cancelled because the page went away, or a page without readable text: the drawing stays
+		}
+		const links = await this.pageLinks( index );
+		if ( this.destroyed || ! links.length || ! text.isConnected || box.querySelector( '.aldv_links' ) ) {
+			return;
+		}
+		const layer = this.doc.createElement( 'div' );
+		layer.className = 'aldv_links';
+		links.forEach( ( link ) => {
+			const a = this.doc.createElement( 'a' );
+			a.className = 'aldv_link';
+			Object.assign( a.style, { left: link.left + '%', top: link.top + '%', width: link.width + '%', height: link.height + '%' } );
+			if ( link.url ) {
+				linkOut( a, link.url );
+				a.title = link.url.replace( /^(mailto|tel):/, '' );
+			} else {
+				a.href = '#';
+				a.title = goToPageText( link.target + 1 );
+				a.addEventListener( 'click', ( event ) => {
+					event.preventDefault();
+					this.goTo( link.target );
+				} );
+			}
+			a.setAttribute( 'aria-label', a.title );
+			layer.append( a );
+		} );
+		box.append( layer );
+	}
+
+	// the text layer's size follows the page's width now (zoom, a resized window, fullscreen)
+	scaleText( text ) {
+		const width = Number( text.dataset.width );
+		if ( width ) {
+			text.style.setProperty( '--total-scale-factor', text.parentElement.clientWidth / width );
+		}
+	}
+
+	// a PDF link's target page: a named destination or [ page reference, ... ]; null when it points nowhere
+	destPage( dest ) {
+		const key = JSON.stringify( dest );
+		if ( ! this.dests.has( key ) ) {
+			this.dests.set( key, ( async () => {
+				const explicit = 'string' === typeof dest ? await this.pdf.getDestination( dest ) : dest;
+				const ref = Array.isArray( explicit ) ? explicit[ 0 ] : null;
+				const index = ref && 'object' === typeof ref ? await this.pdf.getPageIndex( ref ) : ref;
+				return Number.isInteger( index ) && index >= 0 && index < this.pages.length ? index : null;
+			} )().catch( () => null ) );
+		}
+		return this.dests.get( key );
+	}
+
+	// a page's links in % of the page, so they follow zoom and resizing; web, email and phone links only
+	// (a PDF can hold javascript: or file: links), or links to another page of the file
+	pageLinks( index ) {
+		if ( ! this.links[ index ] ) {
+			this.links[ index ] = ( async () => {
+				const page = await this.pdf.getPage( index + 1 );
+				const viewport = page.getViewport( { scale: 1 } );
+				const links = [];
+				const notes = ( await page.getAnnotations( { intent: 'display' } ) ).filter( ( note ) => 'Link' === note.subtype && note.rect ).slice( 0, MAX_LINKS );
+				for ( const note of notes ) {
+					const href = note.url ? safeHref( note.url, this.win ) : null;
+					const url = href && ! href.startsWith( '#' ) ? href : null;
+					const target = url || ! note.dest ? null : await this.destPage( note.dest );
+					if ( ! url && null === target ) {
+						continue;
+					}
+					// two corners, so a turned page works too
+					const [ x1, y1 ] = viewport.convertToViewportPoint( note.rect[ 0 ], note.rect[ 1 ] );
+					const [ x2, y2 ] = viewport.convertToViewportPoint( note.rect[ 2 ], note.rect[ 3 ] );
+					links.push( {
+						url,
+						target,
+						left: ( Math.min( x1, x2 ) / viewport.width ) * 100,
+						top: ( Math.min( y1, y2 ) / viewport.height ) * 100,
+						width: ( Math.abs( x2 - x1 ) / viewport.width ) * 100,
+						height: ( Math.abs( y2 - y1 ) / viewport.height ) * 100,
+					} );
+				}
+				return links;
+			} )().catch( () => [] );
+		}
+		return this.links[ index ];
+	}
+
+	// a link to another page: that page comes to the top of the block (or of the screen)
+	goTo( index ) {
+		const still = this.win.matchMedia?.( '(prefers-reduced-motion: reduce)' ).matches;
+		this.pages[ index ]?.scrollIntoView( { block: 'start', behavior: still ? 'auto' : 'smooth' } );
+	}
+
+	// gives a far away page's canvas memory back, the empty box keeps its size; its text and links go too
 	free( index ) {
 		this.drawn[ index ] = 0;
-		const canvas = this.pages[ index ]?.querySelector( 'canvas' );
+		const box = this.pages[ index ];
+		const canvas = box?.querySelector( 'canvas' );
 		if ( canvas ) {
 			canvas.width = canvas.height = 0;
 			canvas.remove();
 		}
+		box?.querySelectorAll( '.aldv_text, .aldv_links' ).forEach( ( layer ) => {
+			this.textLayers.get( layer )?.cancel();
+			this.textLayers.delete( layer );
+			layer.remove();
+		} );
+		box?.setAttribute( 'role', 'img' );
 	}
 
 	destroy() {
 		this.destroyed = true;
+		if ( this.offSelect ) {
+			this.doc.removeEventListener( 'pointerup', this.offSelect );
+			this.doc.removeEventListener( 'pointercancel', this.offSelect );
+		}
 		this.toolbar?.destroy();
 		this.offScroll?.();
 		this.observer?.disconnect();

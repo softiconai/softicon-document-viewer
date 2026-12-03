@@ -26,6 +26,10 @@ const answers = () => [
 		a: __( 'Yes. Under Spreadsheet in the block\'s settings, write the cells in Cells to show, the way Excel does: A1:F20, whole columns (A:F) or whole rows (5:40). Leave it empty for the whole sheet.', 'softicon-document-viewer' ),
 	},
 	{
+		q: __( 'Do the links inside a PDF work?', 'softicon-document-viewer' ),
+		a: __( 'Yes. Web and email links open, a web link in a new tab, and a link to another page of the PDF (like a contents page) scrolls to that page. Visitors can also select the text and copy it.', 'softicon-document-viewer' ),
+	},
+	{
 		q: __( 'Can visitors search inside a document?', 'softicon-document-viewer' ),
 		a: __( 'Yes, in PDF, Word and PowerPoint files. The magnifier in the toolbar opens a search box; Enter goes to the next result and Shift+Enter back. Ctrl+F (Cmd+F on a Mac) after clicking in the viewer opens it too. A scanned PDF (pictures of pages, no text) has nothing to find.', 'softicon-document-viewer' ),
 	},

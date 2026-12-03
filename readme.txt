@@ -4,7 +4,7 @@ Tags: document viewer, docx viewer, excel viewer, embed document, block
 Requires at least: 6.5
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.5.1
+Stable tag: 1.6.0
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -16,7 +16,7 @@ Show PDF, Word, Excel, PowerPoint and CSV files on your pages with a block. They
 
 https://www.youtube.com/watch?v=d8Giuz5k7ig
 
-* **PDF in the page** – the pages show one below the other, sharp on phones and retina screens. Only the pages near the screen are drawn, and only the parts of the file they need are downloaded, so long PDFs open fast.
+* **PDF in the page** – the pages show one below the other, sharp on phones and retina screens. Only the pages near the screen are drawn, and only the parts of the file they need are downloaded, so long PDFs open fast. Links in the PDF work (a contents page jumps to its page), and visitors can select and copy the text.
 * **Word as real text** – a DOCX file becomes real HTML with its headings, lists, tables, images, headers and footers, so visitors can search it and screen readers can read it. On a computer it looks like Word's pages; on a phone the text flows to the screen width so it stays readable.
 * **Excel that looks like Excel** – XLSX and XLS files show with their sheet tabs, number, currency, percent and date formats, merged cells and links. Only the used cells are shown, and the header row and row numbers stay in view while visitors scroll. Choose which sheet opens first, or show only part of it, like A1:F20 ([video](https://www.youtube.com/watch?v=mIB4ggRL6XE)).
 * **PowerPoint slides** (new) – a PPTX file shows its slides one below the other, with their text, bullets, shapes, pictures, tables and charts. The text is real text, so visitors can search it and screen readers can read it. Zoom and the slide number are in the toolbar ([video](https://www.youtube.com/watch?v=uDn6O7eZrvw)).
@@ -71,6 +71,10 @@ Watch it: [Show documents in Elementor and the Classic Editor](https://www.youtu
 Yes. Under Spreadsheet in the block's settings, write the cells in **Cells to show**, the way Excel does: A1:F20, whole columns (A:F) or whole rows (5:40). Only those cells of the sheet shown first appear, with their own row numbers, and without the other sheets' tabs. Leave it empty for the whole sheet.
 
 Watch it: [Show only part of an Excel sheet](https://www.youtube.com/watch?v=mIB4ggRL6XE) (0:47).
+
+= Do the links inside a PDF work? =
+
+Yes. Web and email links open, a web link in a new tab, and a link to another page of the PDF (like a contents page) scrolls to that page. Only web, email and phone links are kept; any other kind a PDF can hold is left out. Visitors can also select the text and copy it. A scanned PDF (pictures of pages) has no text to select.
 
 = Can visitors search inside a document? =
 
@@ -142,6 +146,10 @@ The block cannot show a PDF, Word, Excel or PowerPoint file that needs a passwor
 7. A fixed height: the document scrolls inside the block.
 
 == Changelog ==
+
+= 1.6.0 =
+* New: links inside a PDF work. Web and email links open, and a link to another page (like a contents page) scrolls to it.
+* New: visitors can select and copy the text of a PDF, and screen readers read each page's words.
 
 = 1.5.1 =
 * A video for PowerPoint files: [Show PowerPoint slides on your pages](https://www.youtube.com/watch?v=uDn6O7eZrvw) (0:51). The block's File panel links to it when the file is a PPTX, the dashboard plays it, and the readme links it from the feature list and the FAQ.

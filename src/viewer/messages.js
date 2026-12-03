@@ -10,6 +10,13 @@ export const pageLabel = ( page, total ) => sprintf(
 	total
 );
 
+// a link inside a PDF to another of its pages
+export const goToPageText = ( page ) => sprintf(
+	/* translators: %d: page number */
+	__( 'Go to page %d', 'softicon-document-viewer' ),
+	page
+);
+
 // the toolbar
 export const toolbarText = () => ( {
 	zoomIn: __( 'Zoom in', 'softicon-document-viewer' ),

@@ -182,6 +182,8 @@
 
 .aldv_page {
 	position: relative;
+	// a link to this page brings it below the sticky toolbar
+	scroll-margin-top: 80px;
 	width: 100%;
 	overflow: hidden;
 	background: #fff;
@@ -192,6 +194,103 @@
 		width: 100%;
 		max-width: none;
 		height: 100%;
+	}
+}
+
+// a PDF page's words, invisible over the drawing so they can be selected
+// and copied (pdf.js's text layer, sized by --total-scale-factor)
+.aldv_text {
+	position: absolute;
+	z-index: 1;
+	inset: 0;
+	overflow: clip;
+	opacity: 1;
+	color-scheme: only light;
+	line-height: 1;
+	letter-spacing: normal;
+	text-align: initial;
+	word-spacing: normal;
+	text-size-adjust: none;
+	forced-color-adjust: none;
+	transform-origin: 0 0;
+	caret-color: canvastext;
+	--min-font-size: 1;
+	--text-scale-factor: calc(var(--total-scale-factor) * var(--min-font-size));
+	--min-font-size-inv: calc(1 / var(--min-font-size));
+	--scale-round-x: 1px;
+	--scale-round-y: 1px;
+
+	span,
+	br {
+		position: absolute;
+		margin: 0;
+		padding: 0;
+		color: transparent;
+		white-space: pre;
+		cursor: text;
+		transform-origin: 0% 0%;
+		user-select: text;
+	}
+
+	> :not(.markedContent),
+	.markedContent span:not(.markedContent) {
+		z-index: 1;
+		--font-height: 0;
+		font-size: calc(var(--text-scale-factor) * var(--font-height));
+		--scale-x: 1;
+		--rotate: 0deg;
+		transform: rotate(var(--rotate)) scaleX(var(--scale-x)) scale(var(--min-font-size-inv));
+	}
+
+	.markedContent {
+		display: contents;
+	}
+
+	span[role="img"] {
+		cursor: default;
+		user-select: none;
+	}
+
+	::selection {
+		background: rgba(0, 0, 255, 0.25);
+		color: transparent;
+	}
+
+	br::selection {
+		background: transparent;
+	}
+
+	.endOfContent {
+		display: block;
+		position: absolute;
+		z-index: 0;
+		inset: 100% 0 0;
+		cursor: default;
+		user-select: none;
+	}
+
+	&.selecting .endOfContent {
+		top: 0;
+	}
+}
+
+// the PDF's own links: clickable areas over the page
+.aldv_links {
+	position: absolute;
+	z-index: 2;
+	inset: 0;
+	pointer-events: none;
+}
+
+.aldv_link {
+	position: absolute;
+	border-radius: 2px;
+	pointer-events: auto;
+
+	&:hover,
+	&:focus-visible {
+		background: rgba(37, 99, 235, 0.12);
+		outline: 2px solid rgba(37, 99, 235, 0.5);
 	}
 }
 

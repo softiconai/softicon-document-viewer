@@ -2,14 +2,14 @@
 # This file is distributed under the GPLv3 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: SoftIcon Document Viewer – Embed PDF, Word & Excel Files 1.5.1\n"
+"Project-Id-Version: SoftIcon Document Viewer – Embed PDF, Word & Excel Files 1.6.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/softicon-document-viewer\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-03T13:12:51+00:00\n"
+"POT-Creation-Date: 2026-12-03T13:45:21+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: softicon-document-viewer\n"
@@ -204,8 +204,8 @@ msgid "Video"
 msgstr ""
 
 #: build/dashboard.js:1
-#: build/index.js:7
-#: build/view.js:6
+#: build/index.js:8
+#: build/view.js:7
 msgid "Close"
 msgstr ""
 
@@ -468,8 +468,8 @@ msgid "Lightbox"
 msgstr ""
 
 #: build/dashboard.js:3
-#: build/index.js:7
-#: build/view.js:6
+#: build/index.js:8
+#: build/view.js:7
 msgid "View"
 msgstr ""
 
@@ -553,6 +553,14 @@ msgstr ""
 
 #: build/dashboard.js:6
 msgid "Yes. Under Spreadsheet in the block's settings, write the cells in Cells to show, the way Excel does: A1:F20, whole columns (A:F) or whole rows (5:40). Leave it empty for the whole sheet."
+msgstr ""
+
+#: build/dashboard.js:6
+msgid "Do the links inside a PDF work?"
+msgstr ""
+
+#: build/dashboard.js:6
+msgid "Yes. Web and email links open, a web link in a new tab, and a link to another page of the PDF (like a contents page) scrolls to that page. Visitors can also select the text and copy it."
 msgstr ""
 
 #: build/dashboard.js:6
@@ -1098,19 +1106,26 @@ msgstr ""
 msgid "This file could not be shown here."
 msgstr ""
 
-#: build/index.js:7
-#: build/view.js:6
+#. translators: %d: page number
+#: build/index.js:8
+#: build/view.js:7
+#, js-format
+msgid "Go to page %d"
+msgstr ""
+
+#: build/index.js:8
+#: build/view.js:7
 msgid "These cells are empty."
 msgstr ""
 
-#: build/index.js:7
-#: build/view.js:6
+#: build/index.js:8
+#: build/view.js:7
 msgid "Sheets"
 msgstr ""
 
 #. translators: 1: rows the viewer shows, 2: all rows in the sheet
-#: build/index.js:8
-#: build/view.js:7
+#: build/index.js:9
+#: build/view.js:8
 #, js-format
 msgid "Only the first %1$s of %2$s rows are shown here. Download the file to see all of them."
 msgstr ""
