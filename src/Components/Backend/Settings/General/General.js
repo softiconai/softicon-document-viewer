@@ -34,6 +34,7 @@ const General = ( { attributes, setAttributes, file, sheets = [] } ) => {
 
 			<ToggleRow label={ __( 'Download button', 'softicon-document-viewer' ) } tip={ __( 'Lets visitors save the file.', 'softicon-document-viewer' ) } checked={ showDownload } onChange={ set( 'showDownload' ) } />
 			{ 'pptx' === file?.viewer && <Video video={ videos.powerpoint } /> }
+			{ 'pdf' === file?.viewer && <Video video={ videos.pdfLinks } /> }
 		</Panel>
 
 		<Panel id="lightbox" title={ __( 'Lightbox', 'softicon-document-viewer' ) }>

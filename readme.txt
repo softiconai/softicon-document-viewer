@@ -4,7 +4,7 @@ Tags: document viewer, docx viewer, excel viewer, embed document, block
 Requires at least: 6.5
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.6.0
+Stable tag: 1.6.1
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -16,7 +16,7 @@ Show PDF, Word, Excel, PowerPoint and CSV files on your pages with a block. They
 
 https://www.youtube.com/watch?v=d8Giuz5k7ig
 
-* **PDF in the page** – the pages show one below the other, sharp on phones and retina screens. Only the pages near the screen are drawn, and only the parts of the file they need are downloaded, so long PDFs open fast. Links in the PDF work (a contents page jumps to its page), and visitors can select and copy the text.
+* **PDF in the page** – the pages show one below the other, sharp on phones and retina screens. Only the pages near the screen are drawn, and only the parts of the file they need are downloaded, so long PDFs open fast. Links in the PDF work (a contents page jumps to its page), and visitors can select and copy the text ([video](https://www.youtube.com/watch?v=ZIe8-LA_EBc)).
 * **Word as real text** – a DOCX file becomes real HTML with its headings, lists, tables, images, headers and footers, so visitors can search it and screen readers can read it. On a computer it looks like Word's pages; on a phone the text flows to the screen width so it stays readable.
 * **Excel that looks like Excel** – XLSX and XLS files show with their sheet tabs, number, currency, percent and date formats, merged cells and links. Only the used cells are shown, and the header row and row numbers stay in view while visitors scroll. Choose which sheet opens first, or show only part of it, like A1:F20 ([video](https://www.youtube.com/watch?v=mIB4ggRL6XE)).
 * **PowerPoint slides** (new) – a PPTX file shows its slides one below the other, with their text, bullets, shapes, pictures, tables and charts. The text is real text, so visitors can search it and screen readers can read it. Zoom and the slide number are in the toolbar ([video](https://www.youtube.com/watch?v=uDn6O7eZrvw)).
@@ -76,6 +76,8 @@ Watch it: [Show only part of an Excel sheet](https://www.youtube.com/watch?v=mIB
 
 Yes. Web and email links open, a web link in a new tab, and a link to another page of the PDF (like a contents page) scrolls to that page. Only web, email and phone links are kept; any other kind a PDF can hold is left out. Visitors can also select the text and copy it. A scanned PDF (pictures of pages) has no text to select.
 
+Watch it: [Make the links in your PDFs work](https://www.youtube.com/watch?v=ZIe8-LA_EBc) (0:57).
+
 = Can visitors search inside a document? =
 
 Yes, in PDF, Word and PowerPoint files. The magnifier in the toolbar opens a search box; every result is marked, Enter goes to the next one and Shift+Enter back. Ctrl+F (Cmd+F on a Mac) after clicking in the viewer opens it too. A scanned PDF (pictures of pages, no text) has nothing to find. Turn the button off under Toolbar → Search button.
@@ -93,6 +95,7 @@ Watch it: [Open files in a lightbox](https://www.youtube.com/watch?v=HveN2ydERG0
 Yes, short ones:
 
 * [Every setting, explained](https://www.youtube.com/watch?v=kznWWJ8LBRU) (1:32), also linked from the Help panel in the block's settings.
+* [Make the links in your PDFs work](https://www.youtube.com/watch?v=ZIe8-LA_EBc) (0:57)
 * [Show PowerPoint slides on your pages](https://www.youtube.com/watch?v=uDn6O7eZrvw) (0:51)
 * [Show documents in Elementor and the Classic Editor](https://www.youtube.com/watch?v=xHkl9MWn5ZU) (0:53)
 * [Show only part of an Excel sheet](https://www.youtube.com/watch?v=mIB4ggRL6XE) (0:47)
@@ -146,6 +149,9 @@ The block cannot show a PDF, Word, Excel or PowerPoint file that needs a passwor
 7. A fixed height: the document scrolls inside the block.
 
 == Changelog ==
+
+= 1.6.1 =
+* A video for PDF links and text selection: [Make the links in your PDFs work](https://www.youtube.com/watch?v=ZIe8-LA_EBc) (0:57). The block's File panel links to it when the file is a PDF, the dashboard plays it, and the readme links it from the feature list and the FAQ.
 
 = 1.6.0 =
 * New: links inside a PDF work. Web and email links open, and a link to another page (like a contents page) scrolls to it.

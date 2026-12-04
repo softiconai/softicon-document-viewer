@@ -29,6 +29,7 @@ class Dashboard {
 	public static function videos() {
 		return array(
 			'https://www.youtube.com/watch?v=d8Giuz5k7ig' => __( 'Document Viewer in 30 seconds', 'softicon-document-viewer' ),
+			'https://www.youtube.com/watch?v=ZIe8-LA_EBc' => __( 'Make the links in your PDFs work', 'softicon-document-viewer' ),
 			'https://www.youtube.com/watch?v=uDn6O7eZrvw' => __( 'Show PowerPoint slides on your pages', 'softicon-document-viewer' ),
 			self::SHORTCODE_VIDEO                         => __( 'Use it in Elementor and the Classic Editor', 'softicon-document-viewer' ),
 			'https://www.youtube.com/watch?v=kznWWJ8LBRU' => __( 'Every setting, explained', 'softicon-document-viewer' ),

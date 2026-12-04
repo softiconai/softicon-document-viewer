@@ -2,14 +2,14 @@
 # This file is distributed under the GPLv3 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: SoftIcon Document Viewer – Embed PDF, Word & Excel Files 1.6.0\n"
+"Project-Id-Version: SoftIcon Document Viewer – Embed PDF, Word & Excel Files 1.6.1\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/softicon-document-viewer\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-03T13:45:21+00:00\n"
+"POT-Creation-Date: 2026-12-04T04:29:50+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: softicon-document-viewer\n"
@@ -70,68 +70,72 @@ msgid "Document Viewer in 30 seconds"
 msgstr ""
 
 #: includes/class-dashboard.php:32
-msgid "Show PowerPoint slides on your pages"
+msgid "Make the links in your PDFs work"
 msgstr ""
 
 #: includes/class-dashboard.php:33
-msgid "Use it in Elementor and the Classic Editor"
+msgid "Show PowerPoint slides on your pages"
 msgstr ""
 
 #: includes/class-dashboard.php:34
-msgid "Every setting, explained"
+msgid "Use it in Elementor and the Classic Editor"
 msgstr ""
 
 #: includes/class-dashboard.php:35
-msgid "Show only part of an Excel sheet"
+msgid "Every setting, explained"
 msgstr ""
 
 #: includes/class-dashboard.php:36
-msgid "Open files in a lightbox"
+msgid "Show only part of an Excel sheet"
 msgstr ""
 
 #: includes/class-dashboard.php:37
+msgid "Open files in a lightbox"
+msgstr ""
+
+#: includes/class-dashboard.php:38
 msgid "Search inside PDF and Word files"
 msgstr ""
 
-#: includes/class-dashboard.php:48
-#: includes/class-dashboard.php:57
-#: includes/class-dashboard.php:347
+#: includes/class-dashboard.php:49
+#: includes/class-dashboard.php:58
+#: includes/class-dashboard.php:348
 msgid "SoftIcon Document Viewer"
 msgstr ""
 
-#: includes/class-dashboard.php:49
+#: includes/class-dashboard.php:50
 #: build/dashboard.js:1
 #: build/index.js:2
 msgid "Document Viewer"
 msgstr ""
 
-#: includes/class-dashboard.php:57
-#: includes/class-dashboard.php:69
+#: includes/class-dashboard.php:58
+#: includes/class-dashboard.php:70
 msgid "Dashboard"
 msgstr ""
 
-#: includes/class-dashboard.php:75
-#: includes/class-dashboard.php:107
+#: includes/class-dashboard.php:76
+#: includes/class-dashboard.php:108
 #: build/index.js:2
 msgid "Help"
 msgstr ""
 
-#: includes/class-dashboard.php:105
+#: includes/class-dashboard.php:106
 msgid "Welcome"
 msgstr ""
 
-#: includes/class-dashboard.php:106
+#: includes/class-dashboard.php:107
 #: includes/class-shortcode.php:45
 #: includes/class-shortcode.php:47
 msgid "Documents"
 msgstr ""
 
-#: includes/class-dashboard.php:171
-#: includes/class-dashboard.php:263
+#: includes/class-dashboard.php:172
+#: includes/class-dashboard.php:264
 msgid "(no title)"
 msgstr ""
 
-#: includes/class-dashboard.php:351
+#: includes/class-dashboard.php:352
 msgid "The Document Viewer dashboard needs JavaScript."
 msgstr ""
 
