@@ -569,10 +569,26 @@
 			flex-wrap: wrap;
 		}
 
-		// phones zoom with two fingers; the buttons would not fit next to Download
+		// the buttons stay on one row; when they leave no room, Download
+		// moves below them, on the right
+		&:has(.aldv_btn_contents, .aldv_btn_link) {
+			flex-wrap: wrap;
+
+			.aldv_tools {
+				flex-wrap: nowrap;
+			}
+
+			.aldv_download {
+				margin-inline-start: auto;
+			}
+		}
+
+		// phones zoom with two fingers and seldom print: the buttons would
+		// not fit next to Download
 		.aldv_btn_zoomOut,
 		.aldv_btn_zoomIn,
-		.aldv_zoom_level {
+		.aldv_zoom_level,
+		.aldv_btn_print {
 			display: none;
 		}
 	}
@@ -780,4 +796,252 @@
 // the page behind an open lightbox does not scroll
 html:has(.aldv_box[open]) {
 	overflow: hidden;
+}
+
+// the Contents button while its panel is open
+.aldv_btn.aldv_on {
+	background: rgba(127, 127, 127, 0.22);
+}
+
+// the Print button while the pages are made ready for paper
+.aldv_btn[aria-busy="true"] {
+	cursor: progress;
+	animation: aldv-pulse 1s ease-in-out infinite alternate;
+
+	@media (prefers-reduced-motion: reduce) {
+		animation: none;
+		opacity: 0.6;
+	}
+}
+
+@keyframes aldv-pulse {
+
+	to {
+		opacity: 0.35;
+	}
+}
+
+// "Link copied" under the page link button
+.aldv_btn_link {
+	position: relative;
+
+	&[data-tip]::after {
+		content: attr(data-tip);
+		position: absolute;
+		z-index: 5;
+		top: calc(100% + 6px);
+		left: 50%;
+		padding: 4px 8px;
+		border-radius: 4px;
+		background: #1e1e1e;
+		color: #fff;
+		font-size: 12px;
+		white-space: nowrap;
+		pointer-events: none;
+		transform: translateX(-50%);
+	}
+}
+
+// heard by screen readers, not seen
+.aldv_sr {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	margin: -1px;
+	padding: 0;
+	overflow: hidden;
+	clip: rect(0, 0, 0, 0);
+	white-space: nowrap;
+	border: 0;
+}
+
+
+// The contents panel (src/viewer/side.js) beside the pages, inside the
+// stage. With Auto height (aldv_side_flow) the stage must not be a scroll
+// box, or the panel could not stick below the toolbar while the page
+// scrolls: the sideways scrolling of zoomed pages moves to .aldv_main.
+.aldv_stage.aldv_has_side {
+	display: flex;
+	align-items: flex-start;
+	gap: 16px;
+
+	@media (max-width: 600px) {
+		gap: 8px;
+	}
+}
+
+// fullscreen and the lightbox scroll the stage: side by side, like a fixed
+// height
+.aldv_viewer:fullscreen > .aldv_stage.aldv_has_side,
+.aldv_viewer.aldv_full > .aldv_stage.aldv_has_side,
+.aldv_box .aldv_viewer > .aldv_stage.aldv_has_side {
+	flex-direction: row;
+	align-items: flex-start;
+}
+
+.aldv_viewer > .aldv_stage.aldv_side_flow {
+	overflow: visible;
+}
+
+.aldv_main {
+	flex: 1;
+	min-width: 0;
+	overflow-x: auto;
+}
+
+.aldv_side {
+	position: sticky;
+	z-index: 2;
+	top: var(--aldv-side-top, 0);
+	flex: none;
+	width: 240px;
+	max-height: var(--aldv-side-max, 70vh);
+	overflow: auto;
+	overscroll-behavior: contain;
+	border: 1px solid var(--aldv-border, rgba(0, 0, 0, 0.14));
+	border-radius: 8px;
+	background: var(--aldv-bg, var(--wp--preset--color--base, #fff));
+	font-size: 14px;
+	line-height: 1.35;
+}
+
+// a narrow block: the panel lies over the pages, which keep their width
+.aldv_side_over .aldv_side {
+	width: min(300px, 85%);
+	margin-inline-end: calc(-1 * min(300px, 85%) - 16px);
+	box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+}
+
+.aldv_side_tabs {
+	position: sticky;
+	z-index: 1;
+	top: 0;
+	display: flex;
+	border-bottom: 1px solid var(--aldv-border, rgba(0, 0, 0, 0.14));
+	background: inherit;
+}
+
+.aldv_side_tab {
+	flex: 1;
+	margin: 0;
+	padding: 10px 8px;
+	border: 0;
+	border-bottom: 2px solid transparent;
+	background: transparent;
+	color: inherit;
+	font: inherit;
+	cursor: pointer;
+
+	&[aria-selected="true"] {
+		border-bottom-color: currentcolor;
+		font-weight: 600;
+	}
+
+	&:focus-visible {
+		outline: 2px solid currentcolor;
+		outline-offset: -2px;
+	}
+}
+
+.aldv_outline {
+	margin: 0;
+	padding: 6px;
+	list-style: none;
+
+	li {
+		margin: 0;
+		padding: 0;
+	}
+}
+
+.aldv_outline_item {
+	display: block;
+	width: 100%;
+	margin: 0;
+	padding: 6px 8px;
+	padding-inline-start: calc(8px + var(--aldv-level, 0) * 14px);
+	overflow: hidden;
+	border: 0;
+	border-radius: 6px;
+	background: transparent;
+	color: inherit;
+	font: inherit;
+	text-align: start;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+	cursor: pointer;
+
+	&.aldv_outline_top {
+		font-weight: 600;
+	}
+
+	&:hover {
+		background: rgba(127, 127, 127, 0.16);
+	}
+
+	&:focus-visible {
+		outline: 2px solid currentcolor;
+		outline-offset: -2px;
+	}
+}
+
+.aldv_side_empty {
+	margin: 0;
+	padding: 16px;
+	opacity: 0.7;
+}
+
+.aldv_side_thumbs {
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+	padding: 12px 24px;
+}
+
+.aldv_thumb_page {
+	display: block;
+	width: 100%;
+	overflow: hidden;
+	background: #fff;
+	box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+
+	canvas {
+		display: block;
+		width: 100%;
+		height: auto;
+	}
+}
+
+.aldv_thumb {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 4px;
+	margin: 0;
+	padding: 4px;
+	border: 0;
+	border-radius: 6px;
+	background: transparent;
+	color: inherit;
+	font: inherit;
+	font-size: 12px;
+	cursor: pointer;
+
+	&:hover {
+		background: rgba(127, 127, 127, 0.16);
+	}
+
+	&:focus-visible {
+		outline: 2px solid currentcolor;
+		outline-offset: 0;
+	}
+
+	&[aria-current="page"] .aldv_thumb_page {
+		outline: 3px solid var(--aldv-toolbar-color, #2563eb);
+		outline-offset: 1px;
+	}
+
+	&[aria-current="page"] .aldv_thumb_number {
+		font-weight: 700;
+	}
 }

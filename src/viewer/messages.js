@@ -29,6 +29,23 @@ export const toolbarText = () => ( {
 	fullscreen: __( 'Fullscreen', 'softicon-document-viewer' ),
 	exitFullscreen: __( 'Exit fullscreen', 'softicon-document-viewer' ),
 	page: pageLabel,
+	contents: __( 'Contents', 'softicon-document-viewer' ),
+	print: __( 'Print', 'softicon-document-viewer' ),
+	printing: __( 'Getting the pages ready to print…', 'softicon-document-viewer' ),
+	pageLink: ( page ) => sprintf(
+		/* translators: %d: page number */
+		__( 'Copy a link to page %d', 'softicon-document-viewer' ),
+		page
+	),
+	linkCopied: __( 'Link copied', 'softicon-document-viewer' ),
+} );
+
+// the contents panel beside the pages (PDF bookmarks and pages, Word headings)
+export const sideText = () => ( {
+	label: __( 'Contents of the document', 'softicon-document-viewer' ),
+	outline: __( 'Contents', 'softicon-document-viewer' ),
+	pages: __( 'Pages', 'softicon-document-viewer' ),
+	empty: __( 'This file has no contents list.', 'softicon-document-viewer' ),
 } );
 
 // the search bar (PDF, Word and PowerPoint)

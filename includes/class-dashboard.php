@@ -29,6 +29,7 @@ class Dashboard {
 	public static function videos() {
 		return array(
 			'https://www.youtube.com/watch?v=d8Giuz5k7ig' => __( 'Document Viewer in 30 seconds', 'softicon-document-viewer' ),
+			'https://www.youtube.com/watch?v=Ujg3swx4SeY' => __( 'Find any page fast: contents, page links and print', 'softicon-document-viewer' ),
 			'https://www.youtube.com/watch?v=ZIe8-LA_EBc' => __( 'Make the links in your PDFs work', 'softicon-document-viewer' ),
 			'https://www.youtube.com/watch?v=uDn6O7eZrvw' => __( 'Show PowerPoint slides on your pages', 'softicon-document-viewer' ),
 			self::SHORTCODE_VIDEO                         => __( 'Use it in Elementor and the Classic Editor', 'softicon-document-viewer' ),
@@ -132,6 +133,9 @@ class Dashboard {
 			'videos'         => $videos,
 			'shortcodeVideo' => self::SHORTCODE_VIDEO,
 			'review'         => self::review(),
+			// the optional Freemius opt-in card and the message after it (vendor/fs-lite), drawn by src/dashboard/OptIn.js
+			'optin'          => function_exists( 'softicon_document_viewer_fs' ) ? softicon_document_viewer_fs()->card() : null,
+			'fsNotice'       => function_exists( 'softicon_document_viewer_fs' ) ? softicon_document_viewer_fs()->notice() : null,
 			'urls'           => array(
 				'newPage'     => admin_url( 'post-new.php?post_type=page' ),
 				'newDocument' => admin_url( 'post-new.php?post_type=' . Shortcode::TYPE ),

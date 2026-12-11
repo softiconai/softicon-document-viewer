@@ -185,6 +185,34 @@ export default class Pptx {
 			pages: this.viewer.slideCount,
 			search: { find: ( query ) => this.find( query ), clear: () => this.clearMarks() },
 		} );
+		// a link to a slide (#page=4) brings the slide into view; Open at page scrolls only the block's own box
+		const start = this.config.goto || this.config.start;
+		if ( start ) {
+			this.jump( start - 1, !! this.config.goto );
+		}
+	}
+
+	// called by the toolbar
+	fullscreen( on ) {
+		this.full = on;
+	}
+
+	// a slide at the top: a link from outside (#page=) scrolls the browser's page to it too, the start slide
+	// (Open at page) only the block's own box
+	jump( index, scrollPage = true ) {
+		const last = this.viewer.slideCount - 1;
+		const slide = this.host?.querySelector( '[data-slide-index="' + Math.max( 0, Math.min( Math.floor( index ) || 0, last ) ) + '"]' );
+		if ( ! slide ) {
+			return;
+		}
+		if ( scrollPage ) {
+			slide.style.scrollMarginTop = this.toolbar.scrollGap() + 'px';
+			slide.scrollIntoView( { block: 'start' } );
+			return;
+		}
+		if ( this.config.fixed || this.full ) {
+			this.stage.scrollTop += slide.getBoundingClientRect().top - this.stage.getBoundingClientRect().top - 16;
+		}
 	}
 
 	// after every drawing: links checked, slides named, and an open search marked again on the new slides

@@ -1,8 +1,9 @@
 import { __ } from '@wordpress/i18n';
+import { useEffect, useState } from '@wordpress/element';
 import { ExternalLink, RangeControl, SelectControl, TextControl } from '@wordpress/components';
 import { HelpCards, Panel, ToggleRow } from '../../../../vendor/softicon-tools/components/Panels';
 import { helpCards, videos } from '../../../../utils/options';
-import { heightOf } from '../../../../utils/functions';
+import { heightOf, startPageOf } from '../../../../utils/functions';
 import { parseRange } from '../../../../viewer/range';
 import { lightboxText } from '../../../../viewer/messages';
 
@@ -12,12 +13,23 @@ const Video = ( { video } ) => <p className="aldvHelp aldvVideo">
 </p>;
 
 const General = ( { attributes, setAttributes, file, sheets = [] } ) => {
-	const { showDownload, showFullscreen, showZoom, showSearch, maxHeight, headerRow, firstSheet, cellRange, lightbox, buttonText } = attributes;
+	const { showDownload, showFullscreen, showZoom, showSearch, showContents, showPrint, showPageLink, startPage, maxHeight, headerRow, firstSheet, cellRange, lightbox, buttonText } = attributes;
 	// a range the viewer cannot read is left out, so the whole sheet shows
 	const badRange = !! cellRange?.trim() && ! parseRange( cellRange );
 	// zoom and search are for pages and slides (PDF, Word, PowerPoint); a table is read at its own size
 	const zoomable = file && 'sheet' !== file.viewer;
+	// bookmarks and pages for a PDF, headings for Word
+	const hasContents = [ 'pdf', 'docx' ].includes( file?.viewer );
+	const printable = file && 'pptx' !== file.viewer;
+	// PDF pages and PowerPoint slides: a link to one, and the one the viewer opens at
+	const paged = [ 'pdf', 'pptx' ].includes( file?.viewer );
+	// the viewer scrolls its own box only with a fixed height or in a lightbox
+	const ownBox = lightbox || !! heightOf( maxHeight );
+	const slides = 'pptx' === file?.viewer;
 	const set = ( key ) => ( val ) => setAttributes( { [ key ]: val } );
+	// the field may be empty while a new number is typed; the attribute keeps the last good one
+	const [ startText, setStartText ] = useState( String( startPage || 1 ) );
+	useEffect( () => setStartText( ( text ) => ( '' === text || startPageOf( text ) === ( startPage || 1 ) ? text : String( startPage || 1 ) ) ), [ startPage ] );
 
 	return <>
 		<Panel id="help" title={ __( 'Help', 'softicon-document-viewer' ) }>
@@ -56,11 +68,73 @@ const General = ( { attributes, setAttributes, file, sheets = [] } ) => {
 		</Panel>
 
 		{ /* a lightbox has no Fullscreen button: it already fills the screen */ }
-		{ ( ! lightbox || zoomable ) && <Panel id="toolbar" title={ __( 'Toolbar', 'softicon-document-viewer' ) } badge={ zoomable ? __( 'New', 'softicon-document-viewer' ) : undefined }>
+		{ ( ! lightbox || zoomable || printable ) && <Panel id="toolbar" title={ __( 'Toolbar', 'softicon-document-viewer' ) } badge={ hasContents || printable ? __( 'New', 'softicon-document-viewer' ) : undefined }>
+			{ hasContents && <ToggleRow
+				label={ __( 'Contents button', 'softicon-document-viewer' ) }
+				tip={ 'pdf' === file.viewer
+					? __( 'Opens a list beside the pages: the PDF\'s bookmarks and a small picture of every page. One click takes visitors to that part, so they read on instead of scrolling.', 'softicon-document-viewer' )
+					: __( 'Opens a list of the Word file\'s headings beside the pages. One click takes visitors to that part. Shown when the file has headings (Heading 1 to 3).', 'softicon-document-viewer' ) }
+				checked={ showContents }
+				onChange={ set( 'showContents' ) }
+			/> }
+			{ printable && <ToggleRow
+				label={ __( 'Print button', 'softicon-document-viewer' ) }
+				tip={ 'sheet' === file.viewer
+					? __( 'Prints the sheet as a clean table, with the header row on every sheet of paper. Visitors need no Excel. Not on phones.', 'softicon-document-viewer' )
+					: __( 'Prints only the document, not the page around it. Visitors need no Word or PDF app. Not on phones.', 'softicon-document-viewer' ) }
+				checked={ showPrint }
+				onChange={ set( 'showPrint' ) }
+			/> }
 			{ ! lightbox && <ToggleRow label={ __( 'Fullscreen button', 'softicon-document-viewer' ) } tip={ __( 'Opens the document over the whole screen. Not shown in the editor.', 'softicon-document-viewer' ) } checked={ showFullscreen } onChange={ set( 'showFullscreen' ) } /> }
 			{ zoomable && <ToggleRow label={ __( 'Zoom buttons', 'softicon-document-viewer' ) } tip={ __( 'Let visitors make the pages bigger or smaller.', 'softicon-document-viewer' ) } checked={ showZoom } onChange={ set( 'showZoom' ) } /> }
 			{ zoomable && <ToggleRow label={ __( 'Search button', 'softicon-document-viewer' ) } tip={ __( 'Lets visitors find words in the document and jump from one result to the next. Ctrl+F (Cmd+F on a Mac) inside the viewer opens it too.', 'softicon-document-viewer' ) } checked={ showSearch } onChange={ set( 'showSearch' ) } /> }
 			{ zoomable && <Video video={ videos.search } /> }
+			{ ( hasContents || printable ) && <Video video={ videos.contents } /> }
+		</Panel> }
+
+		{ paged && <Panel id="pages" title={ slides ? __( 'Slides', 'softicon-document-viewer' ) : __( 'Pages', 'softicon-document-viewer' ) } badge={ __( 'New', 'softicon-document-viewer' ) }>
+			<ToggleRow
+				label={ slides ? __( 'Slide link button', 'softicon-document-viewer' ) : __( 'Page link button', 'softicon-document-viewer' ) }
+				tip={ slides
+					? __( 'Copies a link to the slide a visitor is looking at, so they can send someone straight to it. For files with more than one slide; not shown in the editor.', 'softicon-document-viewer' )
+					: __( 'Copies a link to the page a visitor is reading, so they can send someone straight to it. For files with more than one page; not shown in the editor.', 'softicon-document-viewer' ) }
+				checked={ showPageLink }
+				onChange={ set( 'showPageLink' ) }
+			/>
+			<TextControl
+				type="number"
+				label={ slides ? __( 'Open at slide', 'softicon-document-viewer' ) : __( 'Open at page', 'softicon-document-viewer' ) }
+				value={ startText }
+				min={ 1 }
+				max={ 2000 }
+				onChange={ ( value ) => {
+					setStartText( value );
+					if ( '' !== value ) {
+						setAttributes( { startPage: startPageOf( value ) } );
+					}
+				} }
+				onBlur={ () => setStartText( String( startPage || 1 ) ) }
+				disabled={ ! ownBox }
+				help={ ( () => {
+					if ( ! ownBox ) {
+						return __( 'Turn on Fixed height or the Lightbox: the document then scrolls inside its own box and can open at a page.', 'softicon-document-viewer' );
+					}
+					// the preview of a lightbox shows the whole document, so it starts at the top
+					if ( lightbox ) {
+						return slides
+							? __( 'The lightbox opens the slides at this slide. The preview here starts at the top.', 'softicon-document-viewer' )
+							: __( 'The lightbox opens the document at this page. The preview here starts at the top.', 'softicon-document-viewer' );
+					}
+					return slides
+						? __( 'The slides open at this slide. The page around them does not move.', 'softicon-document-viewer' )
+						: __( 'The document opens at this page. The page around it does not move.', 'softicon-document-viewer' );
+				} )() }
+				className="aldvField"
+				__nextHasNoMarginBottom
+				__next40pxDefaultSize
+			/>
+			<p className="aldvHelp">{ __( 'Any link can open a page too: add #page=5 to this page\'s address.', 'softicon-document-viewer' ) }</p>
+			<Video video={ videos.contents } />
 		</Panel> }
 
 		{ /* a lightbox is as big as the screen */ }

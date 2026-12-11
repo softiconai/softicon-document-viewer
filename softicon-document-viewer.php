@@ -2,7 +2,7 @@
 /**
  * Plugin Name: SoftIcon Document Viewer – Embed PDF, Word & Excel Files
  * Description: A block that shows PDF, Word, Excel and CSV files right on the page. The files open in the visitor's browser, no Google or Microsoft viewer needed.
- * Version: 1.6.1
+ * Version: 1.7.0
  * Requires at least: 6.5
  * Requires PHP: 7.4
  * Author: softiconai
@@ -19,10 +19,11 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'ALDV_PLUGIN_VERSION', '1.6.1' );
+define( 'ALDV_PLUGIN_VERSION', '1.7.0' );
 define( 'ALDV_PLUGIN_PATH', plugin_dir_path( __FILE__ ) );
 define( 'ALDV_PLUGIN_URL', plugin_dir_url( __FILE__ ) );
 
+require_once ALDV_PLUGIN_PATH . 'includes/freemius.php';
 require_once ALDV_PLUGIN_PATH . 'includes/class-block.php';
 require_once ALDV_PLUGIN_PATH . 'includes/class-shortcode.php';
 require_once ALDV_PLUGIN_PATH . 'includes/class-dashboard.php';

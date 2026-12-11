@@ -2,6 +2,7 @@ import { loadFile } from './loadFile';
 import { linkOut, safeHref } from './safeUrl';
 import { colsCutText, emptyRangeText, emptySheetText, moreRowsLabel, rowsCutText, sheetsLabel } from './messages';
 import Toolbar from './toolbar';
+import printCopy from './print';
 import { parseRange } from './range';
 
 // cells added to the table at a time (500 rows of 50 columns)
@@ -10,6 +11,20 @@ const STEP_CELLS = 25000;
 const LONG = 40;
 // a file the worker has not read by then is treated as too large; the worker is stopped
 const TIME_LIMIT = 20000;
+// a sheet with more columns than this prints across the paper
+const PRINT_WIDE = 8;
+
+const PRINT_CSS = `@page { margin: 12mm; }
+body { margin: 0; color: #000; font: 10pt/1.35 system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; }
+table { width: 100%; border-collapse: collapse; }
+caption { padding: 0 0 6pt; font-weight: 600; text-align: start; }
+th, td { padding: 2pt 5pt; border: 0.5pt solid #999; text-align: start; vertical-align: top; overflow-wrap: anywhere; }
+thead { display: table-header-group; }
+thead th { background: #eef0f2; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+tr { break-inside: avoid; }
+.aldv_num { text-align: end; font-variant-numeric: tabular-nums; }
+.aldv_mid { text-align: center; }
+p { margin: 6pt 0 0; font-size: 9pt; }`;
 
 const failure = ( message, reason ) => Object.assign( new Error( message ), { aldvReason: reason } );
 
@@ -173,8 +188,8 @@ export default class Sheet {
 		if ( ! this.destroyed ) {
 			this.stage.replaceChildren( this.box );
 			this.root.classList.add( 'aldv_ready' );
-			// fullscreen only: a table is read at its own size
-			this.toolbar = new Toolbar( this );
+			// fullscreen and print only: a table is read at its own size
+			this.toolbar = new Toolbar( this, { print: () => this.print() } );
 		}
 	}
 
@@ -342,6 +357,67 @@ export default class Sheet {
 			this.moreButton.addEventListener( 'click', () => this.more() );
 			this.foot.prepend( this.moreButton );
 		}
+	}
+
+	// the sheet on view as a plain table for paper: every row the viewer read, not only those shown so far,
+	// with the header row again on each sheet of paper
+	print() {
+		const data = this.data;
+		const name = this.tabButtons?.find( ( tab ) => 'true' === tab.getAttribute( 'aria-selected' ) )?.textContent;
+		return printCopy( this.doc, {
+			title: [ this.config.name, name ].filter( Boolean ).join( ' – ' ),
+			css: PRINT_CSS + ( data && ( data.header || data.letters ).length > PRINT_WIDE ? '\n@page { size: landscape; }' : '' ),
+			fill: ( page ) => {
+				const el = ( tag, text ) => {
+					const node = page.createElement( tag );
+					if ( undefined !== text ) {
+						node.textContent = text;
+					}
+					return node;
+				};
+				if ( ! data ) {
+					page.body.append( el( 'p', this.range ? emptyRangeText() : emptySheetText() ) );
+					return;
+				}
+				const table = el( 'table' );
+				if ( data.titles.length ) {
+					table.createCaption().append( ...data.titles.map( ( text ) => el( 'div', text ) ) );
+				}
+				const add = ( tr, tag, cell ) => {
+					if ( null === cell ) {
+						return;
+					}
+					const td = el( tag, cell?.t || '' );
+					if ( cell?.r > 1 ) {
+						td.rowSpan = cell.r;
+					}
+					if ( cell?.c > 1 ) {
+						td.colSpan = cell.c;
+					}
+					if ( cell?.k ) {
+						td.className = 'n' === cell.k ? 'aldv_num' : 'aldv_mid';
+					}
+					tr.append( td );
+				};
+				const headRow = el( 'tr' );
+				if ( data.header ) {
+					data.header.forEach( ( cell ) => add( headRow, 'th', cell ) );
+				} else {
+					data.letters.forEach( ( letter ) => headRow.append( el( 'th', letter ) ) );
+				}
+				table.createTHead().append( headRow );
+				const body = table.createTBody();
+				data.body.forEach( ( row ) => {
+					const tr = el( 'tr' );
+					row.cells.forEach( ( cell ) => add( tr, 'td', cell ) );
+					body.append( tr );
+				} );
+				page.body.append( table );
+				if ( data.cutRows ) {
+					page.body.append( el( 'p', rowsCutText( data.cutRows.shown, data.cutRows.total ) ) );
+				}
+			},
+		} );
 	}
 
 	nearEnd() {

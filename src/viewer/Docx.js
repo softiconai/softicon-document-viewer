@@ -3,6 +3,7 @@ import { defaultOptions, renderAsync } from 'docx-preview';
 import { loadFile } from './loadFile';
 import { zipTooBig } from './zipCheck';
 import Toolbar from './toolbar';
+import printCopy from './print';
 import { safeHref } from './safeUrl';
 import { LIMIT, findAll, indexParts, segments } from './find';
 
@@ -77,6 +78,47 @@ const SYMBOLS = { f0b7: '•', f0a7: '▪', f0a8: '◻', f06e: '■', f071: '❑
 const PRIVATE = /[\uf020-\uf0ff]/g;
 const unSymbol = ( text ) => text.replace( PRIVATE, ( char ) => SYMBOLS[ char.charCodeAt( 0 ).toString( 16 ) ] || '•' );
 
+// the contents panel lists headings down to this level (Heading 3), at most this many
+const HEADING_LEVELS = 3;
+const MAX_HEADINGS = 1000;
+
+// The class docx-preview gives the paragraphs of each heading style (Title, Heading 1–3, or a style with an outline
+// level), with its level: 0 for the top. A style's id is in the language of Word that made the file (Überschrift1),
+// its name is not; a style based on a heading is a heading too. The class is made the way docx-preview makes it.
+const headingClasses = ( word ) => {
+	const styles = word?.stylesPart?.styles || [];
+	const byId = new Map( styles.map( ( style ) => [ style.id, style ] ) );
+	const levelOf = ( style, depth = 0 ) => {
+		if ( ! style || depth > 10 ) {
+			return -1;
+		}
+		const name = String( style.name || '' ).toLowerCase();
+		const heading = /^heading ([1-9])$/.exec( name );
+		if ( heading ) {
+			return Number( heading[ 1 ] ) - 1;
+		}
+		if ( 'title' === name ) {
+			return 0;
+		}
+		const outline = style.paragraphProps?.outlineLevel;
+		if ( Number.isInteger( outline ) && outline >= 0 && outline < 9 ) {
+			return outline;
+		}
+		return levelOf( byId.get( style.basedOn ), depth + 1 );
+	};
+	const classes = new Map();
+	styles.forEach( ( style ) => {
+		const level = 'p' === style.target && style.id ? levelOf( style ) : -1;
+		if ( level >= 0 && level < HEADING_LEVELS ) {
+			classes.set( 'docx_' + style.id.replace( /[ .]+/g, '-' ).replace( /[&]+/g, 'and' ).toLowerCase(), level );
+		}
+	} );
+	return classes;
+};
+
+// a page size from docx-preview's section style, like 612pt; anything else prints on the printer's own paper
+const LENGTH = /^\d{1,5}(\.\d{1,4})?(pt|px|cm|mm|in)$/;
+
 // Word (docx) as real HTML: searchable and read by screen readers, page by page, scaled down to fit on phones
 export default class Docx {
 	constructor( root, config, { editor = false } = {} ) {
@@ -99,6 +141,7 @@ export default class Docx {
 
 		let body;
 		let styles;
+		let word;
 		try {
 			this.abort = new this.win.AbortController();
 			const blob = await loadFile( this.config.url, this.abort.signal );
@@ -109,7 +152,7 @@ export default class Docx {
 			// rendered away from the page and cleaned before anything of it is shown
 			body = this.doc.createElement( 'div' );
 			styles = this.doc.createElement( 'div' );
-			await renderAsync( blob, body, styles, {
+			word = await renderAsync( blob, body, styles, {
 				className: 'docx',
 				// an altChunk is HTML from the file, shown in an iframe: never
 				renderAltChunks: false,
@@ -131,6 +174,7 @@ export default class Docx {
 			return;
 		}
 		this.clean( body, styles );
+		this.headings = headingClasses( word );
 		this.show( body, styles );
 	}
 
@@ -195,18 +239,23 @@ export default class Docx {
 		const shadow = this.host.attachShadow( { mode: 'open' } );
 		const own = this.doc.createElement( 'style' );
 		own.textContent = SHEET;
+		this.ownStyle = own;
 		shadow.append( ...styles.childNodes, own, ...body.childNodes );
 		this.shadow = shadow;
 		this.pages = shadow.querySelector( '.docx-wrapper' );
 		this.stage.replaceChildren( this.host );
 		this.root.classList.add( 'aldv_ready' );
 		this.userZoom = 1;
+		const outline = this.outline();
 		this.toolbar = new Toolbar( this, {
 			zoom: ( level ) => {
 				this.userZoom = level;
 				this.fit();
 			},
 			search: { find: ( query ) => this.find( query ), clear: () => this.clearMarks() },
+			// a file without headings has no Contents button
+			contents: outline.length ? { outline: () => Promise.resolve( outline ) } : null,
+			print: () => this.print(),
 		} );
 
 		// links inside the document (table of contents, bookmarks) scroll to their target in the shadow root
@@ -235,6 +284,63 @@ export default class Docx {
 			} );
 			this.resizer.observe( this.host );
 		}
+	}
+
+	// the headings of the document's text (not of its page headers and footers), for the contents panel
+	outline() {
+		const items = [];
+		if ( ! this.pages || ! this.headings?.size ) {
+			return items;
+		}
+		for ( const p of this.pages.querySelectorAll( 'section.docx > article p' ) ) {
+			const level = [ ...p.classList ].reduce( ( found, name ) => ( this.headings.has( name ) ? Math.min( found, this.headings.get( name ) ) : found ), HEADING_LEVELS );
+			const title = p.textContent.replace( /\s+/g, ' ' ).trim().slice( 0, 200 );
+			if ( level < HEADING_LEVELS && title ) {
+				items.push( { title, level, go: () => this.goTo( p ) } );
+				if ( items.length >= MAX_HEADINGS ) {
+					break;
+				}
+			}
+		}
+		return items;
+	}
+
+	// a heading at the top of the block, or of the screen below the sticky toolbar
+	goTo( el ) {
+		// the pages' zoom scales the margin too
+		const zoom = parseFloat( this.pages.style.zoom ) || 1;
+		el.style.scrollMarginTop = ( this.toolbar.scrollGap() / zoom ) + 'px';
+		const still = this.win.matchMedia?.( '(prefers-reduced-motion: reduce)' ).matches;
+		el.scrollIntoView( { block: 'start', behavior: still ? 'auto' : 'smooth' } );
+	}
+
+	// the pages as Word lays them out, on paper the size of the file's first page, without the page around the block
+	print() {
+		const first = this.pages.querySelector( ':scope > section.docx' );
+		const width = first?.style.width || '';
+		const height = first?.style.minHeight || '';
+		const size = LENGTH.test( width ) && LENGTH.test( height ) ? width + ' ' + height : 'auto';
+		// the file's styles, already cleaned in clean(): they load nothing from outside
+		const css = [ ...this.shadow.querySelectorAll( 'style' ) ].filter( ( style ) => style !== this.ownStyle ).map( ( style ) => style.textContent ).join( '\n' );
+		return printCopy( this.doc, {
+			title: this.config.name,
+			css: `${ css }
+@page { size: ${ size }; margin: 0; }
+html, body { margin: 0; padding: 0; background: #fff; }
+.docx-wrapper { display: block !important; padding: 0 !important; background: none !important; }
+.docx-wrapper > section.docx { margin: 0 !important; box-shadow: none !important; break-after: page; }
+.docx-wrapper > section.docx:last-child { break-after: auto; }
+img { max-width: none; }`,
+			fill: ( page ) => {
+				const copy = this.pages.cloneNode( true );
+				copy.classList.remove( 'aldv_reflow' );
+				copy.style.zoom = '';
+				// no search marks on paper
+				copy.querySelectorAll( 'mark.aldv_mark' ).forEach( ( mark ) => mark.replaceWith( ...mark.childNodes ) );
+				copy.querySelectorAll( '[style*="scroll-margin"]' ).forEach( ( el ) => el.style.removeProperty( 'scroll-margin-top' ) );
+				page.body.append( page.importNode( copy, true ) );
+			},
+		} );
 	}
 
 	// a page a bit wider than the block is zoomed down as a whole, so it keeps its look;

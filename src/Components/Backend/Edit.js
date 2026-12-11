@@ -25,6 +25,10 @@ const oldFormat = ( ext ) => {
 	return __( 'This file cannot be shown, so the page leaves the block out. Pick a PDF, DOCX, XLSX, XLS, PPTX or CSV file.', 'softicon-document-viewer' );
 };
 
+// Contents, Print and the page link are off in block.json, so blocks saved before 1.7.0 keep the toolbar they had;
+// a block gets them on when its first file is picked
+const NEW_BLOCK = { showContents: true, showPrint: true, showPageLink: true };
+
 // once, after the file is picked: the next step for the way picked on the dashboard (utils/guide.js)
 let guided = false;
 
@@ -109,9 +113,10 @@ const Edit = ( { attributes, setAttributes } ) => {
 			: __( 'Your document is ready. Choose the toolbar, size and colors in the sidebar, then click Publish.', 'softicon-document-viewer' ), { id: 'aldv-guide' } );
 	}, [ fileUrl ] );
 
+	// a new block gets the toolbar buttons that came in 1.7.0; Replace keeps the ones the block has
 	const pick = ( patch ) => {
 		setError( '' );
-		setAttributes( patch );
+		setAttributes( fileUrl ? patch : { ...patch, ...NEW_BLOCK } );
 	};
 
 	const blockProps = useBlockProps( {

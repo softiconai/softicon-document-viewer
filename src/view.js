@@ -4,6 +4,8 @@ import { errorText, reasonOf } from './viewer/messages';
 import lightbox from './viewer/lightbox';
 
 const SELECTOR = '.aldv_viewer';
+// the viewers with pages or slides, which a link can open at a page
+const PAGED = [ 'pdf', 'pptx' ];
 
 // the viewer could not open the file: the file card with its download link stays, with the reason under it
 const fail = ( el, config, error ) => {
@@ -44,6 +46,11 @@ const read = ( el ) => {
 };
 
 const mount = async ( el, config, load ) => {
+	// once: a link to a page can open a viewer before it comes near the screen
+	if ( el.aldvMounted ) {
+		return;
+	}
+	el.aldvMounted = true;
 	try {
 		const { default: Viewer } = await load();
 		el.aldv = new Viewer( el, config );
@@ -67,6 +74,45 @@ const whenNear = ( elements, callback ) => {
 	elements.forEach( ( el ) => observer.observe( el ) );
 };
 
+// A link to a page of a document: #page=12 for the first PDF or PowerPoint file on the page, #page=12&doc=2
+// for the second one (the toolbar's link button makes these). The page number, the document's number, or null.
+const linkTarget = () => {
+	const params = new URLSearchParams( window.location.hash.slice( 1 ) );
+	const page = parseInt( params.get( 'page' ), 10 );
+	return page > 0 ? { page: Math.min( page, 100000 ), doc: params.get( 'doc' ) || '1' } : null;
+};
+
+// the documents with pages, by their number on the page
+const paged = new Map();
+let pagedCount = 0;
+
+// opens a document at a page: its lightbox, or the viewer at once (not when it comes near the screen);
+// a viewer already open goes to the page
+const openAt = ( el, page ) => {
+	const { config, load } = el.aldvFound;
+	const box = el.querySelector( '.aldv_box .aldv_viewer' );
+	const viewer = config.lightbox ? box?.aldv : el.aldv;
+	if ( config.lightbox ) {
+		// the lightbox opens the viewer with this config on its first click
+		config.goto = page;
+		el.querySelector( '.aldv_view' )?.click();
+	}
+	if ( viewer?.jump ) {
+		viewer.jump( page - 1 );
+	} else if ( ! config.lightbox ) {
+		el.scrollIntoView( { block: 'start' } );
+		mount( el, { ...config, goto: page }, load );
+	}
+};
+
+const followLink = () => {
+	const target = linkTarget();
+	const el = target && paged.get( target.doc );
+	if ( el?.isConnected ) {
+		openAt( el, target.page );
+	}
+};
+
 // each element once, a later boot only picks up the new ones; a lightbox gets its button now,
 // a viewer on the page opens when it comes near the screen
 const boot = () => {
@@ -77,12 +123,30 @@ const boot = () => {
 		}
 		el.aldvSeen = true;
 		const found = read( el );
-		if ( found && ! ( found.config.lightbox && lightbox( el, found.config, found.load, mount ) ) ) {
+		if ( ! found ) {
+			return;
+		}
+		el.aldvFound = found;
+		if ( PAGED.includes( found.config.viewer ) ) {
+			found.config.link = String( ++pagedCount );
+			paged.set( found.config.link, el );
+		}
+		if ( ! ( found.config.lightbox && lightbox( el, found.config, found.load, mount ) ) ) {
 			near.set( el, found );
 		}
 	} );
+	// a link to a page opened this page: that document first
+	const target = linkTarget();
+	const linked = target && paged.get( target.doc );
+	if ( linked && ( near.has( linked ) || linked.aldvFound.config.lightbox ) && ! linked.aldvMounted && ! linked.aldvLinked ) {
+		linked.aldvLinked = true;
+		openAt( linked, target.page );
+	}
 	whenNear( [ ...near.keys() ], ( el ) => mount( el, near.get( el ).config, near.get( el ).load ) );
 };
+
+// a link to a page of a document on this same page
+window.addEventListener( 'hashchange', followLink );
 
 if ( 'loading' === document.readyState ) {
 	document.addEventListener( 'DOMContentLoaded', boot );

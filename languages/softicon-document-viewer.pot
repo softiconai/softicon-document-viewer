@@ -2,14 +2,14 @@
 # This file is distributed under the GPLv3 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: SoftIcon Document Viewer – Embed PDF, Word & Excel Files 1.6.1\n"
+"Project-Id-Version: SoftIcon Document Viewer – Embed PDF, Word & Excel Files 1.7.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/softicon-document-viewer\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-04T04:29:50+00:00\n"
+"POT-Creation-Date: 2026-12-11T09:46:22+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: softicon-document-viewer\n"
@@ -70,72 +70,76 @@ msgid "Document Viewer in 30 seconds"
 msgstr ""
 
 #: includes/class-dashboard.php:32
-msgid "Make the links in your PDFs work"
+msgid "Find any page fast: contents, page links and print"
 msgstr ""
 
 #: includes/class-dashboard.php:33
-msgid "Show PowerPoint slides on your pages"
+msgid "Make the links in your PDFs work"
 msgstr ""
 
 #: includes/class-dashboard.php:34
-msgid "Use it in Elementor and the Classic Editor"
+msgid "Show PowerPoint slides on your pages"
 msgstr ""
 
 #: includes/class-dashboard.php:35
-msgid "Every setting, explained"
+msgid "Use it in Elementor and the Classic Editor"
 msgstr ""
 
 #: includes/class-dashboard.php:36
-msgid "Show only part of an Excel sheet"
+msgid "Every setting, explained"
 msgstr ""
 
 #: includes/class-dashboard.php:37
-msgid "Open files in a lightbox"
+msgid "Show only part of an Excel sheet"
 msgstr ""
 
 #: includes/class-dashboard.php:38
+msgid "Open files in a lightbox"
+msgstr ""
+
+#: includes/class-dashboard.php:39
 msgid "Search inside PDF and Word files"
 msgstr ""
 
-#: includes/class-dashboard.php:49
-#: includes/class-dashboard.php:58
-#: includes/class-dashboard.php:348
+#: includes/class-dashboard.php:50
+#: includes/class-dashboard.php:59
+#: includes/class-dashboard.php:352
 msgid "SoftIcon Document Viewer"
 msgstr ""
 
-#: includes/class-dashboard.php:50
+#: includes/class-dashboard.php:51
 #: build/dashboard.js:1
 #: build/index.js:2
 msgid "Document Viewer"
 msgstr ""
 
-#: includes/class-dashboard.php:58
-#: includes/class-dashboard.php:70
+#: includes/class-dashboard.php:59
+#: includes/class-dashboard.php:71
 msgid "Dashboard"
 msgstr ""
 
-#: includes/class-dashboard.php:76
-#: includes/class-dashboard.php:108
+#: includes/class-dashboard.php:77
+#: includes/class-dashboard.php:109
 #: build/index.js:2
 msgid "Help"
 msgstr ""
 
-#: includes/class-dashboard.php:106
+#: includes/class-dashboard.php:107
 msgid "Welcome"
 msgstr ""
 
-#: includes/class-dashboard.php:107
+#: includes/class-dashboard.php:108
 #: includes/class-shortcode.php:45
 #: includes/class-shortcode.php:47
 msgid "Documents"
 msgstr ""
 
-#: includes/class-dashboard.php:172
-#: includes/class-dashboard.php:264
+#: includes/class-dashboard.php:176
+#: includes/class-dashboard.php:268
 msgid "(no title)"
 msgstr ""
 
-#: includes/class-dashboard.php:352
+#: includes/class-dashboard.php:356
 msgid "The Document Viewer dashboard needs JavaScript."
 msgstr ""
 
@@ -208,8 +212,8 @@ msgid "Video"
 msgstr ""
 
 #: build/dashboard.js:1
-#: build/index.js:8
-#: build/view.js:7
+#: build/index.js:9
+#: build/view.js:8
 msgid "Close"
 msgstr ""
 
@@ -472,8 +476,8 @@ msgid "Lightbox"
 msgstr ""
 
 #: build/dashboard.js:3
-#: build/index.js:8
-#: build/view.js:7
+#: build/index.js:9
+#: build/view.js:8
 msgid "View"
 msgstr ""
 
@@ -565,6 +569,38 @@ msgstr ""
 
 #: build/dashboard.js:6
 msgid "Yes. Web and email links open, a web link in a new tab, and a link to another page of the PDF (like a contents page) scrolls to that page. Visitors can also select the text and copy it."
+msgstr ""
+
+#: build/dashboard.js:6
+msgid "Can visitors jump to a part of a long document?"
+msgstr ""
+
+#: build/dashboard.js:6
+msgid "Yes. Turn on the Contents button under Toolbar. It opens a list beside the pages: a PDF's bookmarks and a small picture of every page, or a Word file's headings. One click takes the visitor there."
+msgstr ""
+
+#: build/dashboard.js:6
+msgid "Can I link to a page of a PDF?"
+msgstr ""
+
+#: build/dashboard.js:6
+msgid "Yes. Add #page=12 to the address of the page that shows the document and the PDF (or PowerPoint) opens at page 12; #page=12&doc=2 opens the second one on the page. Visitors copy this link with the link button next to the page number."
+msgstr ""
+
+#: build/dashboard.js:6
+msgid "Can visitors print a document?"
+msgstr ""
+
+#: build/dashboard.js:6
+msgid "Yes, PDF, Word, Excel and CSV files. Turn on the Print button under Toolbar. Only the document is printed, not your theme or menus; a spreadsheet prints as a table with its header row on every sheet of paper."
+msgstr ""
+
+#: build/dashboard.js:6
+msgid "I updated the plugin: why are there no new buttons?"
+msgstr ""
+
+#: build/dashboard.js:6
+msgid "Contents, Print and the page link are on in documents added from 1.7.0. Documents added before keep the toolbar they had, so your pages do not change on their own. Turn the buttons on in the block's settings."
 msgstr ""
 
 #: build/dashboard.js:6
@@ -816,6 +852,30 @@ msgid "New"
 msgstr ""
 
 #: build/index.js:2
+msgid "Contents button"
+msgstr ""
+
+#: build/index.js:2
+msgid "Opens a list beside the pages: the PDF's bookmarks and a small picture of every page. One click takes visitors to that part, so they read on instead of scrolling."
+msgstr ""
+
+#: build/index.js:2
+msgid "Opens a list of the Word file's headings beside the pages. One click takes visitors to that part. Shown when the file has headings (Heading 1 to 3)."
+msgstr ""
+
+#: build/index.js:2
+msgid "Print button"
+msgstr ""
+
+#: build/index.js:2
+msgid "Prints the sheet as a clean table, with the header row on every sheet of paper. Visitors need no Excel. Not on phones."
+msgstr ""
+
+#: build/index.js:2
+msgid "Prints only the document, not the page around it. Visitors need no Word or PDF app. Not on phones."
+msgstr ""
+
+#: build/index.js:2
 msgid "Fullscreen button"
 msgstr ""
 
@@ -837,6 +897,64 @@ msgstr ""
 
 #: build/index.js:2
 msgid "Lets visitors find words in the document and jump from one result to the next. Ctrl+F (Cmd+F on a Mac) inside the viewer opens it too."
+msgstr ""
+
+#: build/index.js:2
+msgid "Slides"
+msgstr ""
+
+#: build/index.js:2
+#: build/index.js:4
+#: build/view.js:3
+msgid "Pages"
+msgstr ""
+
+#: build/index.js:2
+msgid "Slide link button"
+msgstr ""
+
+#: build/index.js:2
+msgid "Page link button"
+msgstr ""
+
+#: build/index.js:2
+msgid "Copies a link to the slide a visitor is looking at, so they can send someone straight to it. For files with more than one slide; not shown in the editor."
+msgstr ""
+
+#: build/index.js:2
+msgid "Copies a link to the page a visitor is reading, so they can send someone straight to it. For files with more than one page; not shown in the editor."
+msgstr ""
+
+#: build/index.js:2
+msgid "Open at slide"
+msgstr ""
+
+#: build/index.js:2
+msgid "Open at page"
+msgstr ""
+
+#: build/index.js:2
+msgid "The lightbox opens the slides at this slide. The preview here starts at the top."
+msgstr ""
+
+#: build/index.js:2
+msgid "The lightbox opens the document at this page. The preview here starts at the top."
+msgstr ""
+
+#: build/index.js:2
+msgid "The slides open at this slide. The page around them does not move."
+msgstr ""
+
+#: build/index.js:2
+msgid "The document opens at this page. The page around it does not move."
+msgstr ""
+
+#: build/index.js:2
+msgid "Turn on Fixed height or the Lightbox: the document then scrolls inside its own box and can open at a page."
+msgstr ""
+
+#: build/index.js:2
+msgid "Any link can open a page too: add #page=5 to this page's address."
 msgstr ""
 
 #: build/index.js:2
@@ -974,6 +1092,23 @@ msgstr ""
 msgid "This sheet is empty."
 msgstr ""
 
+#: build/index.js:4
+#: build/view.js:3
+msgid "Contents of the document"
+msgstr ""
+
+#: build/index.js:4
+#: build/index.js:7
+#: build/view.js:3
+#: build/view.js:6
+msgid "Contents"
+msgstr ""
+
+#: build/index.js:4
+#: build/view.js:3
+msgid "This file has no contents list."
+msgstr ""
+
 #. translators: 1: columns the viewer shows, 2: all columns in the sheet
 #: build/index.js:5
 #: build/view.js:4
@@ -1052,84 +1187,106 @@ msgstr ""
 
 #: build/index.js:7
 #: build/view.js:6
-msgid "The file was not found. Check the link, or pick the file again."
+msgid "Print"
 msgstr ""
 
 #: build/index.js:7
 #: build/view.js:6
-msgid "The file was not found."
-msgstr ""
-
-#: build/index.js:7
-#: build/view.js:6
-msgid "This file has a password, so it cannot be shown here. Save it without a password, or leave the Download button on so visitors can open it."
-msgstr ""
-
-#: build/index.js:7
-#: build/view.js:6
-msgid "This file has a password, so it cannot be shown here."
-msgstr ""
-
-#: build/index.js:7
-#: build/view.js:6
-msgid "This file looks damaged, so it cannot be shown here. Open it on your computer and save it again."
-msgstr ""
-
-#: build/index.js:7
-#: build/view.js:6
-msgid "This file looks damaged, so it cannot be shown here."
-msgstr ""
-
-#: build/index.js:7
-#: build/view.js:6
-msgid "This file is over 50 MB, too large to open in a browser. Make it smaller, or leave the Download button on so visitors can open it."
-msgstr ""
-
-#: build/index.js:7
-#: build/view.js:6
-msgid "This file is too large to show here."
-msgstr ""
-
-#: build/index.js:7
-#: build/view.js:6
-msgid "This file is on another website that does not allow it to be shown here. Upload the file to your Media Library instead."
-msgstr ""
-
-#: build/index.js:7
-#: build/view.js:6
-msgid "This file is on another website that does not allow it to be shown here."
-msgstr ""
-
-#: build/index.js:7
-#: build/view.js:6
-msgid "This file could not be shown. Try picking it again."
-msgstr ""
-
-#: build/index.js:7
-#: build/view.js:6
-msgid "This file could not be shown here."
+msgid "Getting the pages ready to print…"
 msgstr ""
 
 #. translators: %d: page number
 #: build/index.js:8
 #: build/view.js:7
 #, js-format
+msgid "Copy a link to page %d"
+msgstr ""
+
+#: build/index.js:8
+#: build/view.js:7
+msgid "Link copied"
+msgstr ""
+
+#: build/index.js:8
+#: build/view.js:7
+msgid "The file was not found. Check the link, or pick the file again."
+msgstr ""
+
+#: build/index.js:8
+#: build/view.js:7
+msgid "The file was not found."
+msgstr ""
+
+#: build/index.js:8
+#: build/view.js:7
+msgid "This file has a password, so it cannot be shown here. Save it without a password, or leave the Download button on so visitors can open it."
+msgstr ""
+
+#: build/index.js:8
+#: build/view.js:7
+msgid "This file has a password, so it cannot be shown here."
+msgstr ""
+
+#: build/index.js:8
+#: build/view.js:7
+msgid "This file looks damaged, so it cannot be shown here. Open it on your computer and save it again."
+msgstr ""
+
+#: build/index.js:8
+#: build/view.js:7
+msgid "This file looks damaged, so it cannot be shown here."
+msgstr ""
+
+#: build/index.js:8
+#: build/view.js:7
+msgid "This file is over 50 MB, too large to open in a browser. Make it smaller, or leave the Download button on so visitors can open it."
+msgstr ""
+
+#: build/index.js:8
+#: build/view.js:7
+msgid "This file is too large to show here."
+msgstr ""
+
+#: build/index.js:8
+#: build/view.js:7
+msgid "This file is on another website that does not allow it to be shown here. Upload the file to your Media Library instead."
+msgstr ""
+
+#: build/index.js:8
+#: build/view.js:7
+msgid "This file is on another website that does not allow it to be shown here."
+msgstr ""
+
+#: build/index.js:8
+#: build/view.js:7
+msgid "This file could not be shown. Try picking it again."
+msgstr ""
+
+#: build/index.js:8
+#: build/view.js:7
+msgid "This file could not be shown here."
+msgstr ""
+
+#. translators: %d: page number
+#: build/index.js:9
+#: build/view.js:8
+#, js-format
 msgid "Go to page %d"
 msgstr ""
 
-#: build/index.js:8
-#: build/view.js:7
+#: build/index.js:9
+#: build/view.js:8
 msgid "These cells are empty."
 msgstr ""
 
-#: build/index.js:8
-#: build/view.js:7
+#: build/index.js:9
+#: build/view.js:8
 msgid "Sheets"
 msgstr ""
 
 #. translators: 1: rows the viewer shows, 2: all rows in the sheet
-#: build/index.js:9
-#: build/view.js:8
+#: build/index.js:10
+#: build/view.js:9
 #, js-format
 msgid "Only the first %1$s of %2$s rows are shown here. Download the file to see all of them."
 msgstr ""

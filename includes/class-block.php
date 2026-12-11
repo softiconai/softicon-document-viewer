@@ -178,6 +178,21 @@ class Block {
 				$config['range'] = $range;
 			}
 		}
+		// from 1.7.0, off in blocks saved before (block.json), on in new blocks (Edit.js): an old page keeps its toolbar
+		if ( in_array( $file['viewer'], array( 'pdf', 'docx' ), true ) ) {
+			$config['contents'] = ! empty( $attributes['showContents'] );
+		}
+		if ( 'pptx' !== $file['viewer'] ) {
+			$config['print'] = ! empty( $attributes['showPrint'] );
+		}
+		if ( in_array( $file['viewer'], array( 'pdf', 'pptx' ), true ) ) {
+			$config['pagelink'] = ! empty( $attributes['showPageLink'] );
+			// Open at page: the viewer scrolls its own box there (a fixed height or a lightbox)
+			$start = isset( $attributes['startPage'] ) ? absint( $attributes['startPage'] ) : 1;
+			if ( $start > 1 ) {
+				$config['start'] = min( $start, 2000 );
+			}
+		}
 		if ( ! empty( $attributes['lightbox'] ) ) {
 			$config['lightbox'] = true;
 			$config['button']   = mb_substr( wp_specialchars_decode( wp_strip_all_tags( (string) ( $attributes['buttonText'] ?? '' ) ), ENT_QUOTES ), 0, 60 );

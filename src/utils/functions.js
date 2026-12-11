@@ -42,6 +42,9 @@ export const fromMedia = ( media ) => ( {
 // a pasted link, its name comes from the address
 export const fromUrl = ( url ) => ( { fileId: 0, fileUrl: url, fileName: '', firstSheet: '' } );
 
+// Open at page, checked like Block::config(): a whole number from 1 to 2000
+export const startPageOf = ( value ) => Math.min( 2000, Math.max( 1, Math.floor( Math.abs( Number( value ) ) ) || 1 ) );
+
 // what the viewer gets, the way Block::config() builds it for the page
 // a fixed height for the viewer, checked like Block::height() does; '' is Auto
 export const heightOf = ( value ) => {
@@ -49,7 +52,9 @@ export const heightOf = ( value ) => {
 	return /^\d{1,4}(\.\d{1,2})?(px|vh|em|rem)$/.test( height ) && parseFloat( height ) > 0 ? height : '';
 };
 
-export const toConfig = ( file, { showDownload, showFullscreen, showZoom, showSearch, maxHeight, headerRow, firstSheet, cellRange } ) => ( {
+const PAGED = [ 'pdf', 'pptx' ];
+
+export const toConfig = ( file, { showDownload, showFullscreen, showZoom, showSearch, showContents, showPrint, showPageLink, startPage, maxHeight, headerRow, firstSheet, cellRange } ) => ( {
 	viewer: file.viewer,
 	ext: file.ext,
 	url: file.url,
@@ -59,6 +64,10 @@ export const toConfig = ( file, { showDownload, showFullscreen, showZoom, showSe
 	zoom: showZoom,
 	search: showSearch,
 	fixed: '' !== heightOf( maxHeight ),
+	...( [ 'pdf', 'docx' ].includes( file.viewer ) ? { contents: !! showContents } : {} ),
+	...( 'pptx' !== file.viewer ? { print: !! showPrint } : {} ),
+	...( PAGED.includes( file.viewer ) ? { pagelink: !! showPageLink } : {} ),
+	...( PAGED.includes( file.viewer ) && startPageOf( startPage ) > 1 ? { start: startPageOf( startPage ) } : {} ),
 	// a saved & comes back as &amp; for users without unfiltered_html
 	...( 'sheet' === file.viewer ? { header: headerRow, sheet: decodeEntities( firstSheet || '' ) } : {} ),
 	// Cells to show, only when it is a range the viewer can read

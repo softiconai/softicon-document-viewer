@@ -30,6 +30,22 @@ const answers = () => [
 		a: __( 'Yes. Web and email links open, a web link in a new tab, and a link to another page of the PDF (like a contents page) scrolls to that page. Visitors can also select the text and copy it.', 'softicon-document-viewer' ),
 	},
 	{
+		q: __( 'Can visitors jump to a part of a long document?', 'softicon-document-viewer' ),
+		a: __( 'Yes. Turn on the Contents button under Toolbar. It opens a list beside the pages: a PDF\'s bookmarks and a small picture of every page, or a Word file\'s headings. One click takes the visitor there.', 'softicon-document-viewer' ),
+	},
+	{
+		q: __( 'Can I link to a page of a PDF?', 'softicon-document-viewer' ),
+		a: __( 'Yes. Add #page=12 to the address of the page that shows the document and the PDF (or PowerPoint) opens at page 12; #page=12&doc=2 opens the second one on the page. Visitors copy this link with the link button next to the page number.', 'softicon-document-viewer' ),
+	},
+	{
+		q: __( 'Can visitors print a document?', 'softicon-document-viewer' ),
+		a: __( 'Yes, PDF, Word, Excel and CSV files. Turn on the Print button under Toolbar. Only the document is printed, not your theme or menus; a spreadsheet prints as a table with its header row on every sheet of paper.', 'softicon-document-viewer' ),
+	},
+	{
+		q: __( 'I updated the plugin: why are there no new buttons?', 'softicon-document-viewer' ),
+		a: __( 'Contents, Print and the page link are on in documents added from 1.7.0. Documents added before keep the toolbar they had, so your pages do not change on their own. Turn the buttons on in the block\'s settings.', 'softicon-document-viewer' ),
+	},
+	{
 		q: __( 'Can visitors search inside a document?', 'softicon-document-viewer' ),
 		a: __( 'Yes, in PDF, Word and PowerPoint files. The magnifier in the toolbar opens a search box; Enter goes to the next result and Shift+Enter back. Ctrl+F (Cmd+F on a Mac) after clicking in the viewer opens it too. A scanned PDF (pictures of pages, no text) has nothing to find.', 'softicon-document-viewer' ),
 	},

@@ -2,9 +2,9 @@
 Contributors: softiconai
 Tags: document viewer, docx viewer, excel viewer, embed document, block
 Requires at least: 6.5
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.6.1
+Stable tag: 1.7.0
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -22,7 +22,10 @@ https://www.youtube.com/watch?v=d8Giuz5k7ig
 * **PowerPoint slides** (new) – a PPTX file shows its slides one below the other, with their text, bullets, shapes, pictures, tables and charts. The text is real text, so visitors can search it and screen readers can read it. Zoom and the slide number are in the toolbar ([video](https://www.youtube.com/watch?v=uDn6O7eZrvw)).
 * **CSV as a table** – the first row is the header (or turn that off), and values stay exactly as written, so codes like 00123 keep their zeros.
 * **Search inside the file** – visitors find words in a PDF, Word or PowerPoint file: every result is marked, and Enter jumps to the next one. Ctrl+F (Cmd+F on a Mac) in the viewer opens it too, even for a PDF, which the browser's own search cannot read ([video](https://www.youtube.com/watch?v=8ZLpnEgAgtE)).
-* **Toolbar** – zoom and search for PDF, Word and PowerPoint, the page or slide number for PDF and PowerPoint, fullscreen for every file, and the Download button. Every button works with the keyboard and screen readers; turn the ones you do not need off.
+* **Contents beside the pages** (new) – one click opens a list of the PDF's bookmarks with a small picture of every page, or of a Word file's headings. Visitors go straight to the part they need, so they read on instead of scrolling or downloading the file ([video](https://www.youtube.com/watch?v=Ujg3swx4SeY)).
+* **Links to a page** (new) – add #page=12 to the page's address and the PDF or PowerPoint opens at page 12, also in a lightbox. Visitors copy that link with the link button next to the page number, to send a colleague straight to the right page. A box with a fixed height can also open at a page of your choice.
+* **Print** (new) – PDF, Word, Excel and CSV files print without the page around them, and without Word, Excel or a PDF app. A spreadsheet prints as a clean table with its header row on every sheet of paper.
+* **Toolbar** – contents, zoom and search for PDF, Word and PowerPoint, the page or slide number with its link for PDF and PowerPoint, print, fullscreen for every file, and the Download button. Every button works with the keyboard and screen readers; turn the ones you do not need off.
 * **Lightbox** – the page shows only the file card with a View button (write your own text), and the document opens over the page when a visitor clicks it. Good for a page with many files. Esc, the close button or a click outside closes it ([video](https://www.youtube.com/watch?v=HveN2ydERG0)).
 * **Your size, your colors** – the whole document grows with the page, or it scrolls inside a box of the height you set. Wide and full width are supported. Pick the background, border, toolbar and table header colors.
 * **Live preview** – the block editor shows the real file, not a placeholder.
@@ -34,7 +37,9 @@ https://www.youtube.com/watch?v=d8Giuz5k7ig
 
 = Privacy =
 
-The plugin stores nothing about visitors, sets no cookies and contacts no outside service. Your files are read by the visitor's browser straight from your site. If you link a file on another website, the visitor's browser loads it from there. In the admin, the dashboard's videos load from YouTube (youtube-nocookie.com) only when you click one, and one option remembers your answer to the review request; it is removed when you delete the plugin.
+The viewer on your pages stores nothing about visitors, sets no cookies and contacts no outside service. Your files are read by the visitor's browser straight from your site. If you link a file on another website, the visitor's browser loads it from there. In the admin, the dashboard's videos load from YouTube (youtube-nocookie.com) only when you click one, and one option remembers your answer to the review request; it is removed when you delete the plugin.
+
+In the admin, after activation, the plugin asks once if you want to share basic data with us through Freemius (wp.freemius.com, api.freemius.com). It is optional, and nothing about you or your site is sent unless you click "Allow & Continue". See "Does the plugin collect any data?" below. Freemius [terms](https://freemius.com/terms/) and [privacy policy](https://freemius.com/privacy/).
 
 = Third-party libraries =
 
@@ -50,6 +55,13 @@ The plugin stores nothing about visitors, sets no cookies and contacts no outsid
   Also in build/pptx-renderer.js, for the charts: Apache ECharts 6.1.0 (npm package echarts, [github.com/apache/echarts](https://github.com/apache/echarts), Apache License 2.0, license in build/echarts-LICENSE.txt), ZRender 6.1.0 (npm package zrender, [github.com/ecomfe/zrender](https://github.com/ecomfe/zrender), BSD 3-Clause, license in build/zrender-LICENSE.txt) and tslib 2.3.0 (npm package tslib, [github.com/microsoft/tslib](https://github.com/microsoft/tslib), 0BSD, license in build/tslib-LICENSE.txt).
 
 The unminified source of this plugin is in the src folder, with package.json and webpack.config.js. Build it with `npm install` and `npm run build`; the build copies the pdf.js files from node_modules/pdfjs-dist.
+
+== External Services ==
+
+This plugin uses two outside services, and only in the WordPress admin. Visitors of your site never load anything from them through this plugin.
+
+* **YouTube** (youtube-nocookie.com) shows the how-to videos on the plugin's dashboard page. A video loads only when you click it; nothing is loaded before that. When it loads, YouTube receives your IP address, your browser's details and the id of the video. Visitors of your site never load anything from YouTube through this plugin. YouTube Terms of Service: https://www.youtube.com/t/terms. Google Privacy Policy: https://policies.google.com/privacy.
+* **Freemius** (wp.freemius.com, api.freemius.com) handles the optional opt-in for update emails and basic usage data. Nothing is sent unless an admin clicks "Allow & Continue" on the plugin's dashboard; then your name and email, the site address, title and language, an anonymous site ID, the WordPress, PHP and plugin versions, and plugin events (activated, deactivated, updated, deleted) are sent. A reason chosen in the optional form when the plugin is deactivated is sent when the plugin is deleted, with the anonymous site ID only. Before any opt-in, the dashboard may read the public plan list with the plugin's public key, which sends nothing about your site. Freemius Terms: https://freemius.com/terms/. Freemius Privacy Policy: https://freemius.com/privacy/.
 
 == Installation ==
 
@@ -78,6 +90,47 @@ Yes. Web and email links open, a web link in a new tab, and a link to another pa
 
 Watch it: [Make the links in your PDFs work](https://www.youtube.com/watch?v=ZIe8-LA_EBc) (0:57).
 
+= Can visitors jump to a part of a long document? =
+
+Yes. Turn on the Contents button under Toolbar. It opens a list beside the pages: a PDF's bookmarks and a small picture of every page, or a Word file's headings (Heading 1 to 3). One click takes the visitor there. A PDF without bookmarks still has the page pictures. On a narrow screen the list lies over the pages and closes after a click.
+
+Watch it: [Find any page fast: contents, page links and print](https://www.youtube.com/watch?v=Ujg3swx4SeY) (1:02).
+
+= Can I link to a page of a PDF? =
+
+Yes. Add #page=12 to the address of the page that shows the document, like example.com/handbook/#page=12, and the PDF opens at page 12 (for a PowerPoint file, slide 12). With more than one PDF or PowerPoint file on the page, #page=12&doc=2 opens the second one. Visitors get this link from the link button next to the page number. In a box with a fixed height, or in a lightbox, Open at page under Pages makes the document start at a page you choose.
+
+= Can visitors print a document? =
+
+Yes, PDF, Word, Excel and CSV files. Turn on the Print button under Toolbar. Only the document is printed, not your theme or menus. A PDF prints each page on its own sheet (up to 500 pages; for a longer file, visitors can use Download); a Word file keeps its page size and margins; a spreadsheet prints the sheet on view as a table, with the header row on every sheet of paper. The button is hidden on phones. If you do not want visitors to print, leave it off; the browser's own print then prints the web page.
+
+= Does the plugin collect any data? =
+
+**From your visitors: nothing.** The viewer sets no cookies, tracks no one and sends nothing anywhere.
+
+**From you, the site admin: only if you say yes.** After activation, the plugin asks once if you would like to opt in. Click "Skip" and nothing about you or your site is ever sent; the plugin works exactly the same either way.
+
+If you click "Allow & Continue", this is shared with us through [Freemius](https://freemius.com), the service we use to manage our users:
+
+* **Your profile:** your first name, last name and email address.
+* **Your site:** the site address, title and language, and an anonymous site ID (a one-way code made on your site, so the same site is not counted twice).
+* **Versions:** your WordPress, PHP and SoftIcon Document Viewer versions.
+* **Plugin events:** when the plugin is activated, deactivated, updated or deleted.
+
+We never collect your posts, pages or files, anything about your visitors, or the list of your other plugins and themes.
+
+**Why we ask:** to email you about security fixes and important new features, to know which WordPress and PHP versions we must keep supporting, and to learn what to improve.
+
+**Changed your mind?** Click "Opt Out" under SoftIcon Document Viewer on the Plugins page and nothing more is sent. To have your data deleted, email us at softiconai@gmail.com.
+
+**When you deactivate the plugin**, a short form asks why. Answering is optional ("Skip & Deactivate" is always there). If you choose a reason, it is sent only when you delete the plugin. If you never opted in, only the reason and the anonymous site ID are sent, never your name or email.
+
+The opt-in is a small built-in client (vendor/fs-lite/fs-lite.php) instead of the full Freemius SDK. It connects to wp.freemius.com and api.freemius.com and nowhere else. If your server is not allowed to reach Freemius, your browser sends the same opt-in to wp.freemius.com instead, and Freemius sends you back to the plugin's page.
+
+= I updated the plugin: why are there no new buttons? =
+
+Contents, Print and the page link are on in documents you add from 1.7.0. Documents added before keep the toolbar they had, so your pages do not change on their own. To add the buttons, open the document's block and turn them on under Toolbar and Pages.
+
 = Can visitors search inside a document? =
 
 Yes, in PDF, Word and PowerPoint files. The magnifier in the toolbar opens a search box; every result is marked, Enter goes to the next one and Shift+Enter back. Ctrl+F (Cmd+F on a Mac) after clicking in the viewer opens it too. A scanned PDF (pictures of pages, no text) has nothing to find. Turn the button off under Toolbar → Search button.
@@ -95,6 +148,7 @@ Watch it: [Open files in a lightbox](https://www.youtube.com/watch?v=HveN2ydERG0
 Yes, short ones:
 
 * [Every setting, explained](https://www.youtube.com/watch?v=kznWWJ8LBRU) (1:32), also linked from the Help panel in the block's settings.
+* [Find any page fast: contents, page links and print](https://www.youtube.com/watch?v=Ujg3swx4SeY) (1:02)
 * [Make the links in your PDFs work](https://www.youtube.com/watch?v=ZIe8-LA_EBc) (0:57)
 * [Show PowerPoint slides on your pages](https://www.youtube.com/watch?v=uDn6O7eZrvw) (0:51)
 * [Show documents in Elementor and the Classic Editor](https://www.youtube.com/watch?v=xHkl9MWn5ZU) (0:53)
@@ -150,6 +204,16 @@ The block cannot show a PDF, Word, Excel or PowerPoint file that needs a passwor
 
 == Changelog ==
 
+= 1.7.0 =
+* New: a Contents button opens a list beside the pages: a PDF's bookmarks and a small picture of every page, or a Word file's headings. On a narrow screen the list lies over the pages.
+* New: links to a page. #page=12 in the address opens the PDF or PowerPoint file at page 12 (#page=12&doc=2 for the second one on the page), also in a lightbox. A link button next to the page number copies that link.
+* New: Open at page, for a document with a fixed height or in a lightbox.
+* New: a Print button for PDF, Word, Excel and CSV files. Only the document is printed; a spreadsheet prints as a table with its header row on every sheet of paper.
+* Contents, Print and the page link are on in new documents. Documents made before 1.7.0 keep the toolbar they had; turn the buttons on in the block's settings.
+* A link to another page of a PDF now brings that page fully below the toolbar.
+* A video for the new buttons: [Find any page fast: contents, page links and print](https://www.youtube.com/watch?v=Ujg3swx4SeY) (1:02). The block's Toolbar and Pages panels link to it, and the dashboard plays it.
+* New: an optional opt-in after activation for security and feature update emails, through Freemius. Nothing about you or your site is sent unless you click "Allow & Continue"; visitors are never tracked. See "Does the plugin collect any data?" in the FAQ.
+
 = 1.6.1 =
 * A video for PDF links and text selection: [Make the links in your PDFs work](https://www.youtube.com/watch?v=ZIe8-LA_EBc) (0:57). The block's File panel links to it when the file is a PDF, the dashboard plays it, and the readme links it from the feature list and the FAQ.
 
@@ -194,3 +258,8 @@ The block cannot show a PDF, Word, Excel or PowerPoint file that needs a passwor
 
 = 1.0.0 =
 * First release: PDF, Word (DOCX), Excel (XLSX, XLS) and CSV viewer block with live preview, toolbar (zoom, page number, fullscreen, download), fixed or automatic height and colors.
+
+== Upgrade Notice ==
+
+= 1.7.0 =
+Contents panel, links to a page and a Print button. Your existing blocks stay exactly as they were: turn the new buttons on in the block's settings (Toolbar and Pages).

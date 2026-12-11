@@ -28,6 +28,7 @@ export const videos = {
 	shortcode: { href: 'https://www.youtube.com/watch?v=xHkl9MWn5ZU', time: '0:53' },
 	powerpoint: { href: 'https://www.youtube.com/watch?v=uDn6O7eZrvw', time: '0:51' },
 	pdfLinks: { href: 'https://www.youtube.com/watch?v=ZIe8-LA_EBc', time: '0:57' },
+	contents: { href: 'https://www.youtube.com/watch?v=Ujg3swx4SeY', time: '1:02' },
 };
 
 // the cards in the Help panel

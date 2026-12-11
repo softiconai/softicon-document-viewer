@@ -3,6 +3,7 @@ import * as pdfjs from 'pdfjs-dist/legacy/build/pdf.mjs';
 import { goToPageText, pageLabel } from './messages';
 import { linkOut, safeHref } from './safeUrl';
 import Toolbar from './toolbar';
+import printCopy from './print';
 import { LIMIT, findAll, indexParts, segments } from './find';
 
 // pages are drawn when they come this close to the screen, and freed again when they move further away
@@ -14,6 +15,15 @@ const MAX_PIXELS = 16e6;
 const MAX_PAGES = 2000;
 // nor a page hold thousands of links
 const MAX_LINKS = 500;
+// printed pages: sharp text at 150 dpi, at most 8 million pixels a page
+const PRINT_DPI = 150;
+const PRINT_PIXELS = 8e6;
+// long files get smaller pictures, so printing never fills the tab's memory
+const PRINT_BUDGET = 4e8;
+const PRINT_MIN_PIXELS = 1e6;
+const PRINT_MAX_PAGES = 500;
+// a contents list longer than this is cut
+const MAX_OUTLINE = 1000;
 
 // pdf.js CMaps and standard fonts, stored as base64 JSON by webpack.config.js
 class JsonDataFactory {
@@ -86,6 +96,8 @@ export default class Pdf {
 		this.textLayers = new Map();
 		this.links = [];
 		this.dests = new Map();
+		// small pages being drawn for the contents panel
+		this.thumbTasks = new Set();
 		this.queue = Promise.resolve();
 		this.destroyed = false;
 	}
@@ -173,8 +185,18 @@ export default class Pdf {
 			zoom: ( level ) => list.style.setProperty( '--aldv-zoom', level ),
 			pages: count,
 			search: { find: ( query ) => this.find( query ), clear: () => this.clearMarks( true ) },
+			contents: {
+				outline: () => this.outline(),
+				thumbs: { count, ratio, draw: ( index, width ) => this.thumb( index, width ), go: ( index ) => this.goTo( index ) },
+			},
+			print: () => this.print(),
 		} );
 		this.observe();
+		// a link to a page (#page=12) brings the page into view; Open at page scrolls only the block's own box
+		const start = this.config.goto || this.config.start;
+		if ( start ) {
+			this.jump( start - 1, !! this.config.goto );
+		}
 
 		// the block can change width without a window resize (editor sidebar, columns, phone rotation)
 		if ( this.win.ResizeObserver ) {
@@ -527,10 +549,132 @@ export default class Pdf {
 		return this.links[ index ];
 	}
 
+	// a page at the top: a link from outside (#page=) scrolls the browser's page to it too, the start page
+	// (Open at page) only the block's own box, so the page around it does not move
+	jump( index, scrollPage = true ) {
+		const box = this.pages[ Math.max( 0, Math.min( index, this.pages.length - 1 ) ) ];
+		if ( ! box ) {
+			return;
+		}
+		if ( scrollPage ) {
+			box.style.scrollMarginTop = this.toolbar.scrollGap() + 'px';
+			box.scrollIntoView( { block: 'start' } );
+			return;
+		}
+		const scroller = this.scrollBox();
+		if ( scroller ) {
+			scroller.scrollTop += box.getBoundingClientRect().top - scroller.getBoundingClientRect().top - 16;
+		}
+	}
+
+	// the file's bookmarks for the contents panel: [ { title, level, go() } ]
+	async outline() {
+		const items = [];
+		const walk = ( nodes, level ) => ( nodes || [] ).forEach( ( node ) => {
+			if ( items.length >= MAX_OUTLINE ) {
+				return;
+			}
+			const title = String( node.title || '' ).replace( /\s+/g, ' ' ).trim();
+			if ( title ) {
+				items.push( { title, level, go: () => this.goToNode( node ) } );
+			}
+			walk( node.items, level + 1 );
+		} );
+		walk( await this.pdf.getOutline(), 0 );
+		return items;
+	}
+
+	// a bookmark points to a page of the file, or (rarely) to a web page, which opens in a new tab
+	goToNode( node ) {
+		const href = node.url ? safeHref( node.url, this.win ) : null;
+		if ( href && ! href.startsWith( '#' ) ) {
+			const a = this.doc.createElement( 'a' );
+			linkOut( a, href );
+			a.click();
+		} else if ( node.dest ) {
+			this.destPage( node.dest ).then( ( index ) => null !== index && this.goTo( index ) );
+		}
+	}
+
+	// a small drawing of a page for the contents panel
+	async thumb( index, width ) {
+		const page = await this.pdf.getPage( index + 1 );
+		const size = page.getViewport( { scale: 1 } );
+		const viewport = page.getViewport( { scale: width / size.width } );
+		const canvas = this.doc.createElement( 'canvas' );
+		canvas.width = Math.floor( viewport.width );
+		canvas.height = Math.floor( viewport.height );
+		const task = page.render( { canvas, viewport } );
+		this.thumbTasks.add( task );
+		try {
+			await task.promise;
+		} finally {
+			this.thumbTasks.delete( task );
+		}
+		return this.destroyed ? null : canvas;
+	}
+
+	// every page drawn for paper, one picture a page, then printed without the page around the block
+	async print() {
+		const urls = [];
+		const free = () => urls.forEach( ( url ) => this.win.URL.revokeObjectURL( url ) );
+		const count = Math.min( this.pages.length, PRINT_MAX_PAGES );
+		const pixels = Math.max( PRINT_MIN_PIXELS, Math.min( PRINT_PIXELS, PRINT_BUDGET / count ) );
+		let first;
+		try {
+			for ( let i = 0; i < count; i++ ) {
+				if ( this.destroyed ) {
+					throw new Error( 'Closed' );
+				}
+				const page = await this.pdf.getPage( i + 1 );
+				const size = page.getViewport( { scale: 1 } );
+				first = first || size;
+				const scale = Math.min( PRINT_DPI / 72, Math.sqrt( pixels / ( size.width * size.height ) ) );
+				const viewport = page.getViewport( { scale } );
+				const canvas = this.doc.createElement( 'canvas' );
+				canvas.width = Math.floor( viewport.width );
+				canvas.height = Math.floor( viewport.height );
+				// the print intent draws form fields as they are filled in
+				await page.render( { canvas, viewport, intent: 'print' } ).promise;
+				page.cleanup();
+				const blob = await new Promise( ( resolve ) => canvas.toBlob( resolve ) );
+				canvas.width = canvas.height = 0;
+				if ( ! blob ) {
+					throw new Error( 'Page not drawn' );
+				}
+				urls.push( this.win.URL.createObjectURL( blob ) );
+			}
+		} catch ( error ) {
+			free();
+			throw error;
+		}
+		await printCopy( this.doc, {
+			title: this.config.name,
+			// each page fills one sheet of paper the size of the first page
+			css: `@page { size: ${ first.width }pt ${ first.height }pt; margin: 0; }
+html, body { margin: 0; padding: 0; }
+img { display: block; width: 100%; height: 100vh; object-fit: contain; break-after: page; }
+img:last-child { break-after: auto; }`,
+			fill: ( page ) => {
+				urls.forEach( ( url ) => {
+					const img = page.createElement( 'img' );
+					img.src = url;
+					img.alt = '';
+					page.body.append( img );
+				} );
+				return [ free ];
+			},
+		} );
+	}
+
 	// a link to another page: that page comes to the top of the block (or of the screen)
 	goTo( index ) {
 		const still = this.win.matchMedia?.( '(prefers-reduced-motion: reduce)' ).matches;
-		this.pages[ index ]?.scrollIntoView( { block: 'start', behavior: still ? 'auto' : 'smooth' } );
+		const box = this.pages[ index ];
+		if ( box ) {
+			box.style.scrollMarginTop = this.toolbar.scrollGap() + 'px';
+			box.scrollIntoView( { block: 'start', behavior: still ? 'auto' : 'smooth' } );
+		}
 	}
 
 	// gives a far away page's canvas memory back, the empty box keeps its size; its text and links go too
@@ -561,6 +705,7 @@ export default class Pdf {
 		this.observer?.disconnect();
 		this.resizer?.disconnect();
 		this.rendering?.cancel();
+		this.thumbTasks.forEach( ( task ) => task.cancel() );
 		this.pages.forEach( ( box, index ) => this.free( index ) );
 		this.task?.destroy();
 		if ( this.stage ) {
