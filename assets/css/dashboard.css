@@ -107,6 +107,15 @@
 	gap: 6px;
 }
 
+/* SoftIcon Document Viewer Pro with an active license (src/dashboard/Header.js) */
+.aldv-pro-on {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	color: var(--aldv-brand);
+	font-weight: 600;
+}
+
 /* no WordPress focus ring after a mouse click; the keyboard still gets the ring below */
 .aldv-dash a:focus:not(:focus-visible),
 .aldv-dash button:focus:not(:focus-visible) {
@@ -1469,5 +1478,547 @@
 	.aldv-docs-table th,
 	.aldv-docs-table td {
 		padding-inline: 16px;
+	}
+}
+
+/* a tab's title above its content (Pricing, Free vs Pro, and SoftIcon Document Viewer Pro's tabs) */
+.aldv-intro {
+	max-width: 720px;
+	margin: 0 auto 20px;
+	text-align: center;
+}
+
+.aldv-eyebrow {
+	color: var(--aldv-brand);
+	font-size: 11px;
+	font-weight: 700;
+	letter-spacing: 0.12em;
+	text-transform: uppercase;
+}
+
+.aldv-intro h2 {
+	margin: 6px 0 8px;
+	font-size: 24px;
+	line-height: 1.3;
+}
+
+.aldv-intro p {
+	margin: 0;
+	color: var(--aldv-muted);
+	font-size: 14px;
+}
+
+.aldv-intro strong {
+	color: var(--aldv-brand);
+}
+
+/* Statistics tab (src/dashboard/Stats.js; Pro's own tab uses these too) */
+.aldv-stats-head {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: flex-end;
+	justify-content: space-between;
+	gap: 16px 24px;
+	margin-bottom: 20px;
+}
+
+.aldv-stats-head > div:first-child {
+	flex: 1 1 360px;
+}
+
+.aldv-stats-head h2 {
+	margin: 6px 0 6px;
+	font-size: 22px;
+	line-height: 1.3;
+}
+
+.aldv-stats-head p {
+	margin: 0;
+	color: var(--aldv-muted);
+}
+
+.aldv-stats .notice {
+	margin: 0 0 16px;
+}
+
+.aldv-stats-period {
+	margin: 0 0 12px;
+	color: var(--aldv-muted);
+}
+
+.aldv-tiles {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+	gap: 12px;
+	margin-bottom: 16px;
+}
+
+.aldv-tile {
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+	padding: 16px 18px;
+	border: 1px solid var(--aldv-line);
+	border-radius: 12px;
+	background: #fff;
+}
+
+.aldv-tile span {
+	color: var(--aldv-muted);
+	font-size: 12px;
+	font-weight: 600;
+	letter-spacing: 0.04em;
+	text-transform: uppercase;
+}
+
+.aldv-tile strong {
+	font-size: 26px;
+	line-height: 1.2;
+}
+
+.aldv-stats-docs .aldv-docs-table th,
+.aldv-stats-docs .aldv-docs-table td {
+	padding: 12px 16px;
+}
+
+.aldv-num {
+	text-align: end !important;
+	white-space: nowrap;
+}
+
+.aldv-stats-name {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+}
+
+.aldv-stats-name a,
+.aldv-stats-name strong {
+	color: var(--aldv-brand);
+	font-weight: 600;
+	text-decoration: none;
+	overflow-wrap: anywhere;
+}
+
+.aldv-stats-pro {
+	display: flex;
+	align-items: center;
+	gap: 14px;
+	margin-top: 24px;
+	border-color: var(--aldv-tint-line);
+	background: var(--aldv-tint);
+}
+
+.aldv-stats-pro > .dashicons {
+	flex: none;
+	width: 32px;
+	height: 32px;
+	color: var(--aldv-brand);
+	font-size: 32px;
+}
+
+.aldv-stats-pro p {
+	margin: 0;
+}
+
+/* Pricing and Free vs Pro tabs (src/dashboard/Pricing.js) */
+.aldv-btn-block {
+	display: block;
+	text-align: center;
+}
+
+.aldv-btn-light {
+	background: #fff;
+	color: var(--aldv-brand);
+}
+
+.aldv-btn-light:hover,
+.aldv-btn-light:focus {
+	background: var(--aldv-tint);
+	color: var(--aldv-brand-dark);
+}
+
+.aldv-btn-amber {
+	background: linear-gradient(90deg, #fbbf24, #fb923c);
+	color: #3b1d00;
+}
+
+.aldv-btn-amber:hover,
+.aldv-btn-amber:focus {
+	color: #3b1d00;
+	filter: brightness(1.05);
+}
+
+.aldv-plans {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+	gap: 20px;
+	max-width: 1000px;
+	margin: 0 auto 32px;
+}
+
+.aldv-plans-3 {
+	grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+}
+
+.aldv-plan {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	padding: 28px;
+	border: 1px solid var(--aldv-line);
+	border-radius: 12px;
+	background: #fff;
+}
+
+.aldv-plan.is-pro {
+	border-color: transparent;
+	background: radial-gradient(circle at 90% 0%, rgba(56, 189, 248, 0.3), transparent 45%), linear-gradient(135deg, var(--aldv-brand), #1e1b4b);
+	box-shadow: 0 18px 40px -18px rgba(67, 56, 202, 0.6);
+	color: #fff;
+}
+
+.aldv-plan-tag {
+	padding: 4px 9px;
+	border-radius: 999px;
+	background: #f0f0f1;
+	color: #3c434a;
+	font-size: 11px;
+	font-weight: 700;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+}
+
+.aldv-plan.is-pro .aldv-plan-tag {
+	background: rgba(255, 255, 255, 0.16);
+	color: #fff;
+}
+
+.aldv-plan h3 {
+	margin: 12px 0 8px;
+	color: inherit;
+	font-size: 22px;
+}
+
+.aldv-plan > p:not(.aldv-price) {
+	margin: 0;
+	color: #3c434a;
+}
+
+.aldv-plan.is-pro > p:not(.aldv-price) {
+	color: rgba(255, 255, 255, 0.88);
+}
+
+.aldv-price {
+	display: flex;
+	align-items: baseline;
+	gap: 2px;
+	margin: 20px 0;
+	font-size: 42px;
+	font-weight: 700;
+	line-height: 1;
+}
+
+.aldv-price sup {
+	align-self: flex-start;
+	margin-top: 4px;
+	font-size: 18px;
+}
+
+.aldv-price span {
+	margin-inline-start: 8px;
+	color: var(--aldv-muted);
+	font-size: 13px;
+	font-weight: 500;
+}
+
+.aldv-plan.is-pro .aldv-price span {
+	color: rgba(255, 255, 255, 0.75);
+}
+
+.aldv-plan .aldv-btn-block,
+.aldv-have {
+	align-self: stretch;
+	margin-top: auto;
+	padding: 12px 18px;
+}
+
+.aldv-plans-3 .aldv-plan .aldv-btn-block {
+	margin-top: 0;
+}
+
+.aldv-have {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 6px;
+	border: 1px solid #86efac;
+	border-radius: 8px;
+	background: #ecfdf3;
+	color: #166534;
+	font-weight: 600;
+}
+
+.aldv-more-plans {
+	align-self: center;
+	margin-top: 12px;
+	color: #fff;
+	font-size: 13px;
+}
+
+.aldv-more-plans:hover,
+.aldv-more-plans:focus {
+	color: #bae6fd;
+}
+
+.aldv-checks {
+	align-self: stretch;
+	margin: 22px 0 0;
+	padding: 18px 0 0;
+	border-top: 1px solid #f0f0f1;
+	list-style: none;
+}
+
+.aldv-checks li {
+	position: relative;
+	margin: 0 0 10px;
+	padding-inline-start: 26px;
+}
+
+.aldv-checks li::before {
+	content: "";
+	position: absolute;
+	top: 3px;
+	inset-inline-start: 0;
+	width: 16px;
+	height: 16px;
+	border-radius: 50%;
+	background: var(--aldv-tint) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4.5 8.2l2.2 2.2 4.8-4.8' fill='none' stroke='%234338ca' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 16px no-repeat;
+}
+
+.aldv-note {
+	color: #50575e;
+	text-align: center;
+}
+
+.aldv-no-plans {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 10px;
+	max-width: 1000px;
+	margin: 0 auto 32px;
+	color: #50575e;
+	text-align: center;
+}
+
+.aldv-no-plans p {
+	margin: 0;
+	font-size: 15px;
+}
+
+.aldv-guarantee {
+	display: flex;
+	gap: 18px;
+	max-width: 1000px;
+	margin: 28px auto 18px;
+	padding: 22px 26px;
+	border-inline-start: 4px solid var(--aldv-brand);
+}
+
+.aldv-guarantee > .dashicons {
+	flex: none;
+	width: 40px;
+	height: 40px;
+	color: var(--aldv-brand);
+	font-size: 40px;
+}
+
+.aldv-guarantee h3 {
+	margin: 2px 0 8px;
+	font-size: 17px;
+}
+
+.aldv-guarantee p {
+	margin: 0 0 6px;
+	color: #3c434a;
+	font-size: 14px;
+	line-height: 1.6;
+}
+
+.aldv-guarantee .aldv-guarantee-why {
+	margin: 10px 0 0;
+	color: #50575e;
+	font-style: italic;
+}
+
+.aldv-promise {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: center;
+	gap: 4px;
+	margin-top: 18px;
+}
+
+.aldv-promise .dashicons {
+	color: var(--aldv-brand);
+}
+
+.aldv-trial {
+	display: flex;
+	align-items: center;
+	gap: 16px;
+	max-width: 1000px;
+	margin: 0 auto 24px;
+	border-color: #fcd34d;
+	background: #fffbeb;
+}
+
+.aldv-trial > .dashicons {
+	flex: none;
+	width: 40px;
+	height: 40px;
+	color: #d97706;
+	font-size: 40px;
+}
+
+.aldv-trial > div {
+	flex: 1;
+}
+
+.aldv-trial h3 {
+	margin: 0 0 4px;
+}
+
+.aldv-trial p {
+	margin: 0;
+	color: #50575e;
+}
+
+.aldv-trial .aldv-btn {
+	flex: none;
+	white-space: nowrap;
+}
+
+.aldv-trial-link {
+	margin-top: 8px;
+	font-weight: 600;
+}
+
+.aldv-breakdown {
+	max-width: 1000px;
+	margin: 0 auto;
+	border: 1px solid var(--aldv-line);
+	border-radius: 12px;
+	background: #fff;
+}
+
+.aldv-breakdown > header {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+	padding: 18px 24px;
+	border-bottom: 1px solid var(--aldv-line);
+}
+
+.aldv-breakdown h3 {
+	margin: 0;
+	font-size: 17px;
+}
+
+.aldv-compare {
+	width: 100%;
+	border-collapse: collapse;
+}
+
+.aldv-compare th,
+.aldv-compare td {
+	padding: 14px 24px;
+	border-bottom: 1px solid #f0f0f1;
+	font-weight: 400;
+	text-align: start;
+}
+
+.aldv-compare th:not(:first-child),
+.aldv-compare td {
+	width: 64px;
+	text-align: center;
+}
+
+.aldv-compare thead th {
+	background: #f6f7f7;
+	color: #1d2327;
+	font-size: 12px;
+	font-weight: 700;
+	letter-spacing: 0.06em;
+	text-transform: uppercase;
+}
+
+.aldv-compare thead th.is-pro {
+	color: var(--aldv-brand);
+}
+
+.aldv-compare .aldv-compare-group th {
+	padding-top: 18px;
+	padding-bottom: 8px;
+	color: var(--aldv-muted);
+	font-size: 12px;
+	font-weight: 700;
+	letter-spacing: 0.06em;
+	text-transform: uppercase;
+}
+
+.aldv-compare tbody:last-of-type tr:last-child > * {
+	border-bottom: 0;
+}
+
+.aldv-compare th small {
+	display: block;
+	margin-top: 2px;
+	color: var(--aldv-muted);
+	font-size: 12px;
+}
+
+.aldv-mark {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 28px;
+	height: 28px;
+	border-radius: 4px;
+}
+
+.aldv-mark.is-yes {
+	background: #dcfce7;
+	color: #15803d;
+}
+
+.aldv-mark.is-no {
+	background: #f0f0f1;
+	color: #8c8f94;
+}
+
+.aldv-empty td {
+	padding: 24px;
+	color: var(--aldv-muted);
+	text-align: center;
+}
+
+@media (max-width: 782px) {
+	.aldv-compare th,
+	.aldv-compare td {
+		padding: 12px 14px;
+	}
+
+	.aldv-trial {
+		flex-wrap: wrap;
+	}
+
+	.aldv-trial .aldv-btn {
+		width: 100%;
+		text-align: center;
 	}
 }

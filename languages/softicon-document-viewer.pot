@@ -2,14 +2,14 @@
 # This file is distributed under the GPLv3 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: SoftIcon Document Viewer – Embed PDF, Word & Excel Files 1.7.1\n"
+"Project-Id-Version: SoftIcon Document Viewer – Embed PDF, Word & Excel Files 1.8.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/softicon-document-viewer\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-23T08:13:36+00:00\n"
+"POT-Creation-Date: 2026-12-23T17:22:49+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: softicon-document-viewer\n"
@@ -34,113 +34,410 @@ msgstr ""
 msgid "https://profiles.wordpress.org/softiconai/"
 msgstr ""
 
-#: build/render.php:36
+#: build/render.php:17
+msgid "This document is protected."
+msgstr ""
+
+#: build/render.php:46
 #: build/index.js:2
 msgid "Download"
 msgstr ""
 
-#: includes/class-block.php:109
+#: includes/class-block.php:150
 #: build/index.js:2
+#: build/library/index.js:1
 msgid "PDF document"
 msgstr ""
 
-#: includes/class-block.php:110
+#: includes/class-block.php:151
 #: build/index.js:2
+#: build/library/index.js:1
 msgid "Word document"
 msgstr ""
 
-#: includes/class-block.php:111
-#: includes/class-block.php:112
+#: includes/class-block.php:152
+#: includes/class-block.php:153
 #: build/index.js:2
+#: build/library/index.js:1
 msgid "Excel spreadsheet"
 msgstr ""
 
-#: includes/class-block.php:113
+#: includes/class-block.php:154
 #: build/index.js:2
+#: build/library/index.js:1
 msgid "CSV file"
 msgstr ""
 
-#: includes/class-block.php:114
+#: includes/class-block.php:155
 #: build/index.js:2
+#: build/library/index.js:1
 msgid "PowerPoint presentation"
 msgstr ""
 
-#: includes/class-dashboard.php:31
-msgid "Document Viewer in 30 seconds"
+#: includes/class-dashboard.php:133
+msgid "PDF, Word, Excel, CSV and PowerPoint on the page"
 msgstr ""
 
-#: includes/class-dashboard.php:32
-msgid "Find any page fast: contents, page links and print"
+#: includes/class-dashboard.php:133
+msgid "Files open in the visitor's browser. No Google or Microsoft viewer, nothing leaves your site."
 msgstr ""
 
-#: includes/class-dashboard.php:33
-msgid "Make the links in your PDFs work"
-msgstr ""
-
-#: includes/class-dashboard.php:34
-msgid "Show PowerPoint slides on your pages"
-msgstr ""
-
-#: includes/class-dashboard.php:35
-msgid "Use it in Elementor and the Classic Editor"
-msgstr ""
-
-#: includes/class-dashboard.php:36
-msgid "Every setting, explained"
-msgstr ""
-
-#: includes/class-dashboard.php:37
-msgid "Show only part of an Excel sheet"
-msgstr ""
-
-#: includes/class-dashboard.php:38
-msgid "Open files in a lightbox"
-msgstr ""
-
-#: includes/class-dashboard.php:39
+#: includes/class-dashboard.php:134
+#: includes/class-dashboard.php:179
 msgid "Search inside PDF and Word files"
 msgstr ""
 
-#: includes/class-dashboard.php:50
-#: includes/class-dashboard.php:59
-#: includes/class-dashboard.php:352
+#: includes/class-dashboard.php:134
+msgid "Every match highlighted, with next and previous."
+msgstr ""
+
+#: includes/class-dashboard.php:135
+msgid "Contents, page thumbnails and links to a page"
+msgstr ""
+
+#: includes/class-dashboard.php:135
+msgid "Open at a page, and a link that opens the document at the page you are on."
+msgstr ""
+
+#: includes/class-dashboard.php:136
+msgid "Clickable links and text selection in PDFs"
+msgstr ""
+
+#: includes/class-dashboard.php:137
+msgid "Zoom, fullscreen, print and download buttons"
+msgstr ""
+
+#: includes/class-dashboard.php:137
+msgid "Each button can be turned off."
+msgstr ""
+
+#: includes/class-dashboard.php:138
+#: build/dashboard.js:3
+#: build/index.js:2
+msgid "Lightbox"
+msgstr ""
+
+#: includes/class-dashboard.php:138
+msgid "A button that opens the document in a popup."
+msgstr ""
+
+#: includes/class-dashboard.php:139
+msgid "Part of a spreadsheet"
+msgstr ""
+
+#: includes/class-dashboard.php:139
+msgid "The first sheet and the cells to show."
+msgstr ""
+
+#: includes/class-dashboard.php:140
+msgid "Your colours and height"
+msgstr ""
+
+#: includes/class-dashboard.php:141
+msgid "Shortcode for the Classic Editor and page builders"
+msgstr ""
+
+#: includes/class-dashboard.php:141
+msgid "Elementor, Divi and any place a shortcode works."
+msgstr ""
+
+#: includes/class-dashboard.php:142
+msgid "Document Library"
+msgstr ""
+
+#: includes/class-dashboard.php:142
+msgid "Your documents as a grid or list, with search, a file type menu and sorting. No limit on the number of documents."
+msgstr ""
+
+#: includes/class-dashboard.php:143
+msgid "Statistics: opens and downloads"
+msgstr ""
+
+#: includes/class-dashboard.php:143
+msgid "How often each document is opened and downloaded, counted on your own site without cookies."
+msgstr ""
+
+#: includes/class-dashboard.php:145
+msgid "Real protection"
+msgstr ""
+
+#: includes/class-dashboard.php:145
+msgid "Blocks printing, text copying, right-click and the download itself, not only the buttons."
+msgstr ""
+
+#: includes/class-dashboard.php:146
+msgid "Hidden file address"
+msgstr ""
+
+#: includes/class-dashboard.php:146
+msgid "The viewer reads the file through a private link that runs out in minutes; its address is not in the page."
+msgstr ""
+
+#: includes/class-dashboard.php:147
+#: build/index.js:2
+msgid "Watermark"
+msgstr ""
+
+#: includes/class-dashboard.php:147
+msgid "Your text over every page, with the logged-in visitor's name or email."
+msgstr ""
+
+#: includes/class-dashboard.php:148
+#: build/index.js:2
+msgid "Lead gate"
+msgstr ""
+
+#: includes/class-dashboard.php:148
+msgid "Ask for a name and email before a document opens or before its download."
+msgstr ""
+
+#: includes/class-dashboard.php:149
+msgid "Leads list and CSV"
+msgstr ""
+
+#: includes/class-dashboard.php:149
+msgid "Who asked for which document, with search and a CSV export."
+msgstr ""
+
+#: includes/class-dashboard.php:150
+msgid "Statistics history"
+msgstr ""
+
+#: includes/class-dashboard.php:150
+msgid "Opens per day as a chart, any date range, pages read, top documents and a CSV export."
+msgstr ""
+
+#: includes/class-dashboard.php:151
+msgid "Library categories"
+msgstr ""
+
+#: includes/class-dashboard.php:151
+msgid "Sort documents into categories, list only some of them, and give visitors a category menu."
+msgstr ""
+
+#: includes/class-dashboard.php:152
+#: build/index.js:2
+msgid "Who can see"
+msgstr ""
+
+#: includes/class-dashboard.php:152
+msgid "Everyone, logged-in users or chosen roles; the others see your message and a Log in link, and never get the file."
+msgstr ""
+
+#: includes/class-dashboard.php:153
+#: build/index.js:2
+msgid "Password"
+msgstr ""
+
+#: includes/class-dashboard.php:153
+msgid "A password before the document shows, saved only as a hash, with wrong guesses slowed down."
+msgstr ""
+
+#: includes/class-dashboard.php:154
+msgid "Your own logo"
+msgstr ""
+
+#: includes/class-dashboard.php:154
+msgid "Your logo in the viewer's toolbar, with a link, left or right, for the whole site or one document."
+msgstr ""
+
+#: includes/class-dashboard.php:155
+msgid "Weekly statistics email"
+msgstr ""
+
+#: includes/class-dashboard.php:155
+msgid "Opens, downloads, pages, the top 5 documents and new leads of the last 7 days in your inbox."
+msgstr ""
+
+#: includes/class-dashboard.php:171
+msgid "Document Viewer in 30 seconds"
+msgstr ""
+
+#: includes/class-dashboard.php:172
+msgid "Find any page fast: contents, page links and print"
+msgstr ""
+
+#: includes/class-dashboard.php:173
+msgid "Make the links in your PDFs work"
+msgstr ""
+
+#: includes/class-dashboard.php:174
+msgid "Show PowerPoint slides on your pages"
+msgstr ""
+
+#: includes/class-dashboard.php:175
+msgid "Use it in Elementor and the Classic Editor"
+msgstr ""
+
+#: includes/class-dashboard.php:176
+msgid "Every setting, explained"
+msgstr ""
+
+#: includes/class-dashboard.php:177
+msgid "Show only part of an Excel sheet"
+msgstr ""
+
+#: includes/class-dashboard.php:178
+msgid "Open files in a lightbox"
+msgstr ""
+
+#: includes/class-dashboard.php:190
+#: includes/class-dashboard.php:199
+#: includes/class-dashboard.php:530
 msgid "SoftIcon Document Viewer"
 msgstr ""
 
-#: includes/class-dashboard.php:51
+#: includes/class-dashboard.php:191
 #: build/dashboard.js:1
 #: build/index.js:2
 msgid "Document Viewer"
 msgstr ""
 
-#: includes/class-dashboard.php:59
-#: includes/class-dashboard.php:71
+#: includes/class-dashboard.php:199
+#: includes/class-dashboard.php:211
 msgid "Dashboard"
 msgstr ""
 
-#: includes/class-dashboard.php:77
-#: includes/class-dashboard.php:109
+#: includes/class-dashboard.php:213
+#: includes/class-dashboard.php:257
+msgid "Free vs Pro"
+msgstr ""
+
+#: includes/class-dashboard.php:220
+#: includes/class-dashboard.php:259
 #: build/index.js:2
 msgid "Help"
 msgstr ""
 
-#: includes/class-dashboard.php:107
+#: includes/class-dashboard.php:250
 msgid "Welcome"
 msgstr ""
 
-#: includes/class-dashboard.php:108
+#: includes/class-dashboard.php:251
 #: includes/class-shortcode.php:45
 #: includes/class-shortcode.php:47
+#: build/dashboard.js:7
+#: build/dashboard.js:8
+#: build/library/index.js:1
 msgid "Documents"
 msgstr ""
 
-#: includes/class-dashboard.php:176
-#: includes/class-dashboard.php:268
+#: includes/class-dashboard.php:252
+#: build/dashboard.js:7
+msgid "Statistics"
+msgstr ""
+
+#: includes/class-dashboard.php:256
+#: build/dashboard.js:16
+msgid "Pricing"
+msgstr ""
+
+#: includes/class-dashboard.php:328
+#: includes/class-dashboard.php:429
 msgid "(no title)"
 msgstr ""
 
-#: includes/class-dashboard.php:356
+#: includes/class-dashboard.php:530
+msgid "SoftIcon Document Viewer Pro"
+msgstr ""
+
+#: includes/class-dashboard.php:534
 msgid "The Document Viewer dashboard needs JavaScript."
+msgstr ""
+
+#: includes/class-library.php:84
+msgid "PDF"
+msgstr ""
+
+#: includes/class-library.php:85
+msgid "Word"
+msgstr ""
+
+#: includes/class-library.php:86
+msgid "Excel and CSV"
+msgstr ""
+
+#: includes/class-library.php:87
+msgid "PowerPoint"
+msgstr ""
+
+#: includes/class-library.php:236
+#: build/library/index.js:1
+msgid "Newest first"
+msgstr ""
+
+#: includes/class-library.php:237
+#: build/library/index.js:1
+msgid "Oldest first"
+msgstr ""
+
+#: includes/class-library.php:238
+#: build/library/index.js:1
+msgid "Title, A to Z"
+msgstr ""
+
+#: includes/class-library.php:239
+#: build/library/index.js:1
+msgid "Title, Z to A"
+msgstr ""
+
+#: includes/class-library.php:257
+msgid "File type"
+msgstr ""
+
+#: includes/class-library.php:258
+msgid "All file types"
+msgstr ""
+
+#: includes/class-library.php:314
+#: includes/class-shortcode.php:52
+#: build/library/index.js:1
+msgid "No documents yet."
+msgstr ""
+
+#: includes/class-library.php:352
+msgid "Find a document"
+msgstr ""
+
+#: includes/class-library.php:356
+#: build/index.js:5
+#: build/view.js:4
+msgid "Search"
+msgstr ""
+
+#: includes/class-library.php:357
+#: includes/class-shortcode.php:54
+msgid "Search documents"
+msgstr ""
+
+#: includes/class-library.php:373
+msgid "Sort by"
+msgstr ""
+
+#: includes/class-library.php:382
+msgid "Show"
+msgstr ""
+
+#. translators: %s: how many documents the library lists
+#: includes/class-library.php:390
+#: build/library/view.js:1
+#, php-format,js-format
+msgid "%s document"
+msgid_plural "%s documents"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: 1: how many documents match, 2: how many the library lists
+#: includes/class-library.php:392
+#: build/library/view.js:1
+#, php-format,js-format
+msgid "%1$s of %2$s document"
+msgid_plural "%1$s of %2$s documents"
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/class-library.php:399
+msgid "No documents match. Try other words or another choice."
 msgstr ""
 
 #: includes/class-shortcode.php:34
@@ -148,6 +445,8 @@ msgid "Sorry, you are not allowed to do that."
 msgstr ""
 
 #: includes/class-shortcode.php:46
+#: includes/class-stats.php:261
+#: build/dashboard.js:8
 msgid "Document"
 msgstr ""
 
@@ -167,16 +466,8 @@ msgstr ""
 msgid "All Documents"
 msgstr ""
 
-#: includes/class-shortcode.php:52
-msgid "No documents yet."
-msgstr ""
-
 #: includes/class-shortcode.php:53
 msgid "No documents in the trash."
-msgstr ""
-
-#: includes/class-shortcode.php:54
-msgid "Search documents"
 msgstr ""
 
 #: includes/class-shortcode.php:109
@@ -184,6 +475,7 @@ msgstr ""
 #: build/dashboard.js:3
 #: build/dashboard.js:6
 #: build/index.js:2
+#: build/library/index.js:1
 msgid "Shortcode"
 msgstr ""
 
@@ -198,12 +490,28 @@ msgstr ""
 msgid "Copied"
 msgstr ""
 
+#: includes/class-stats.php:308
+#: build/dashboard.js:7
+#: build/dashboard.js:8
+msgid "Opens"
+msgstr ""
+
+#: includes/class-stats.php:309
+#: build/dashboard.js:7
+#: build/dashboard.js:8
+msgid "Downloads"
+msgstr ""
+
 #: build/dashboard.js:1
 msgid "Document Viewer dashboard"
 msgstr ""
 
 #: build/dashboard.js:1
 msgid "Our plugins"
+msgstr ""
+
+#: build/dashboard.js:1
+msgid "Pro active"
 msgstr ""
 
 #: build/dashboard.js:1
@@ -459,6 +767,10 @@ msgid "Videos"
 msgstr ""
 
 #: build/dashboard.js:3
+msgid "Something went wrong. Please try again."
+msgstr ""
+
+#: build/dashboard.js:3
 msgid "Loading…"
 msgstr ""
 
@@ -475,22 +787,15 @@ msgid "(no file yet)"
 msgstr ""
 
 #: build/dashboard.js:3
-#: build/index.js:2
-msgid "Lightbox"
-msgstr ""
-
-#: build/dashboard.js:3
 #: build/index.js:9
+#: build/library/index.js:1
+#: build/library/index.js:2
 #: build/view.js:8
 msgid "View"
 msgstr ""
 
 #: build/dashboard.js:4
 msgid "Only documents made under Document Viewer → All Documents have a shortcode."
-msgstr ""
-
-#: build/dashboard.js:4
-msgid "Something went wrong. Please try again."
 msgstr ""
 
 #. translators: %d: the number of pages and posts shown
@@ -525,6 +830,10 @@ msgstr ""
 
 #: build/dashboard.js:6
 msgid "Plugin"
+msgstr ""
+
+#: build/dashboard.js:6
+msgid "no license"
 msgstr ""
 
 #: build/dashboard.js:6
@@ -767,11 +1076,251 @@ msgstr ""
 
 #: build/dashboard.js:7
 #: build/index.js:2
+#: build/library/index.js:1
 msgid "More plugins"
 msgstr ""
 
 #: build/dashboard.js:7
 msgid "Source on GitHub"
+msgstr ""
+
+#: build/dashboard.js:7
+msgid "How often your documents are read"
+msgstr ""
+
+#: build/dashboard.js:7
+msgid "Opens and downloads, counted on your own site. No cookies, and nothing about the visitor is stored. Your own visits while logged in are left out."
+msgstr ""
+
+#: build/dashboard.js:7
+msgid "Counting is off."
+msgstr ""
+
+#. translators: %s: the date counting began
+#: build/dashboard.js:8
+#, js-format
+msgid "Since %s"
+msgstr ""
+
+#: build/dashboard.js:8
+msgid "No opens yet. Counting starts when visitors open a page with a document."
+msgstr ""
+
+#. translators: %d: number of documents
+#: build/dashboard.js:9
+#, js-format
+msgid "%d document, the most opened first."
+msgid_plural "%d documents, the most opened first."
+msgstr[0] ""
+msgstr[1] ""
+
+#: build/dashboard.js:9
+#: build/index.js:2
+#: build/library/index.js:1
+msgid "Pro feature"
+msgstr ""
+
+#: build/dashboard.js:9
+msgid "Opens per day as a chart, any date range, the pages read in each document, top documents and a CSV export."
+msgstr ""
+
+#: build/dashboard.js:9
+msgid "See Pro"
+msgstr ""
+
+#: build/dashboard.js:9
+msgid "Try Pro without risk"
+msgstr ""
+
+#. translators: %d: number of days
+#: build/dashboard.js:10
+#, js-format
+msgid "If Pro is not right for you, tell us within %d days and you get all your money back, no questions asked."
+msgstr ""
+
+#: build/dashboard.js:10
+msgid "If Pro is not right for you, tell us and we will make it right."
+msgstr ""
+
+#. translators: %s: email address
+#: build/dashboard.js:11
+#, js-format
+msgid "Any problem or question? Email us at %s, a real person from our team will help you."
+msgstr ""
+
+#: build/dashboard.js:11
+msgid "We build SoftIcon Document Viewer for the people who use it, and your satisfaction comes first."
+msgstr ""
+
+#. translators: %d: number of days
+#: build/dashboard.js:12
+#, js-format
+msgid "%d-day money-back guarantee"
+msgstr ""
+
+#. translators: %s: email address
+#: build/dashboard.js:13
+#, js-format
+msgid "Questions? %s"
+msgstr ""
+
+#: build/dashboard.js:13
+msgid "one-time"
+msgstr ""
+
+#: build/dashboard.js:13
+msgid "per year"
+msgstr ""
+
+#: build/dashboard.js:13
+msgid "per month"
+msgstr ""
+
+#: build/dashboard.js:13
+msgid "Unlimited websites"
+msgstr ""
+
+#: build/dashboard.js:13
+#, js-format
+msgid "%d website"
+msgid_plural "%d websites"
+msgstr[0] ""
+msgstr[1] ""
+
+#: build/dashboard.js:14
+msgid "Get Pro"
+msgstr ""
+
+#. translators: %d: number of days
+#: build/dashboard.js:15
+#, js-format
+msgid "Start %d-day free trial"
+msgid_plural "Start %d-day free trial"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %d: number of days
+#: build/dashboard.js:16
+#, js-format
+msgid "Try Pro free for %d day"
+msgid_plural "Try Pro free for %d days"
+msgstr[0] ""
+msgstr[1] ""
+
+#: build/dashboard.js:16
+msgid "Every Pro feature on one website. Cancel before the trial ends and you pay nothing."
+msgstr ""
+
+#: build/dashboard.js:16
+msgid "Every Pro feature on one website, no card needed. When the trial ends, pick a plan or keep using the free plugin."
+msgstr ""
+
+#: build/dashboard.js:16
+msgid "The Pro plans could not be loaded right now. Please try again later."
+msgstr ""
+
+#: build/dashboard.js:16
+msgid "SoftIcon Document Viewer Pro is coming soon."
+msgstr ""
+
+#: build/dashboard.js:16
+msgid "Pay once, use it for life"
+msgstr ""
+
+#: build/dashboard.js:16
+msgid "Pick your plan"
+msgstr ""
+
+#: build/dashboard.js:16
+msgid "Every plan has all Pro features; pick how many websites you need."
+msgstr ""
+
+#: build/dashboard.js:16
+msgid "Every free feature"
+msgstr ""
+
+#: build/dashboard.js:16
+msgid "Secure checkout by Freemius. Pro replaces the free plugin and keeps every document you made."
+msgstr ""
+
+#: build/dashboard.js:16
+msgid "Compare Free and Pro"
+msgstr ""
+
+#: build/dashboard.js:16
+msgid "Included"
+msgstr ""
+
+#: build/dashboard.js:16
+msgid "Not included"
+msgstr ""
+
+#: build/dashboard.js:16
+msgid "In Free and Pro"
+msgstr ""
+
+#: build/dashboard.js:16
+msgid "Only in Pro"
+msgstr ""
+
+#: build/dashboard.js:16
+msgid "Compare"
+msgstr ""
+
+#: build/dashboard.js:16
+msgid "Free vs Pro at a glance"
+msgstr ""
+
+#. translators: %s: number of features
+#: build/dashboard.js:17
+#, js-format
+msgid "See what you get when you upgrade. %s features are only in Pro."
+msgstr ""
+
+#: build/dashboard.js:17
+msgid "Free"
+msgstr ""
+
+#: build/dashboard.js:17
+msgid "Free forever, everything you need to show documents on your site."
+msgstr ""
+
+#: build/dashboard.js:17
+msgid "forever"
+msgstr ""
+
+#: build/dashboard.js:17
+msgid "You already have it"
+msgstr ""
+
+#: build/dashboard.js:17
+#: build/index.js:2
+#: build/library/index.js:1
+msgid "Pro"
+msgstr ""
+
+#: build/dashboard.js:17
+msgid "Plans for more websites"
+msgstr ""
+
+#: build/dashboard.js:17
+msgid "Feature breakdown"
+msgstr ""
+
+#: build/dashboard.js:17
+msgid "Filter features…"
+msgstr ""
+
+#: build/dashboard.js:17
+msgid "Filter features"
+msgstr ""
+
+#: build/dashboard.js:17
+msgid "Feature"
+msgstr ""
+
+#: build/dashboard.js:17
+msgid "No features match."
 msgstr ""
 
 #: build/index.js:2
@@ -784,23 +1333,33 @@ msgid "(opens in a new tab)"
 msgstr ""
 
 #: build/index.js:2
+#: build/library/index.js:1
 msgid "General"
 msgstr ""
 
 #: build/index.js:2
+#: build/library/index.js:1
 msgid "Style"
 msgstr ""
 
 #: build/index.js:2
+#: build/library/index.js:1
 msgid "Video tutorial"
 msgstr ""
 
 #: build/index.js:2
+#: build/library/index.js:1
 msgid "Get support"
 msgstr ""
 
 #: build/index.js:2
+#: build/library/index.js:1
 msgid "Rate Document Viewer"
+msgstr ""
+
+#: build/index.js:2
+#: build/library/index.js:1
+msgid "Unlock with Pro"
 msgstr ""
 
 #: build/index.js:2
@@ -820,6 +1379,7 @@ msgid "Change the file with Replace in the block toolbar."
 msgstr ""
 
 #: build/index.js:2
+#: build/library/index.js:1
 msgid "Download button"
 msgstr ""
 
@@ -836,6 +1396,7 @@ msgid "The page shows only the file card with a button. The document opens over 
 msgstr ""
 
 #: build/index.js:2
+#: build/library/index.js:1
 msgid "Button text"
 msgstr ""
 
@@ -1014,6 +1575,38 @@ msgid "Only these cells of the first sheet, without sheet tabs. Empty: the whole
 msgstr ""
 
 #: build/index.js:2
+msgid "Protection"
+msgstr ""
+
+#: build/index.js:2
+msgid "Turn off download, printing and text copying, and keep the file's address out of the page: the viewer reads it through a private link that runs out in minutes."
+msgstr ""
+
+#: build/index.js:2
+msgid "Your text over every page, with the logged-in visitor's name or email if you like, so a screenshot shows where it came from."
+msgstr ""
+
+#: build/index.js:2
+msgid "Ask for a name and email before the document opens or before its download, and see who read it, how often each file is opened and which pages are read, all on your own site."
+msgstr ""
+
+#: build/index.js:2
+msgid "Show the document only to logged-in users or to chosen roles. Everyone else sees your message and a Log in link, and the page holds no link to the file for them."
+msgstr ""
+
+#: build/index.js:2
+msgid "Ask for a password before the document shows. Only a hash of it is saved, wrong guesses are slowed down, and visitors stay unlocked for the hours you choose."
+msgstr ""
+
+#: build/index.js:2
+msgid "Logo"
+msgstr ""
+
+#: build/index.js:2
+msgid "Your own logo in the viewer's toolbar, with a link, on the left or right and at the size you like. Set it once for the site, change it per document."
+msgstr ""
+
+#: build/index.js:2
 msgid "Colors"
 msgstr ""
 
@@ -1118,11 +1711,6 @@ msgstr ""
 #: build/view.js:4
 #, js-format
 msgid "Only the first %1$s of %2$s columns are shown here."
-msgstr ""
-
-#: build/index.js:5
-#: build/view.js:4
-msgid "Search"
 msgstr ""
 
 #: build/index.js:5
@@ -1295,6 +1883,108 @@ msgstr ""
 msgid "Only the first %1$s of %2$s rows are shown here. Download the file to see all of them."
 msgstr ""
 
+#: build/library/index.js:1
+msgid "Documents from All Documents"
+msgstr ""
+
+#: build/library/index.js:1
+msgid "The published documents under Document Viewer → All Documents, each with its own viewer settings."
+msgstr ""
+
+#: build/library/index.js:1
+msgid "Categories"
+msgstr ""
+
+#: build/library/index.js:1
+msgid "Sort your documents into categories, list only some of them here, and give visitors a category menu."
+msgstr ""
+
+#: build/library/index.js:1
+msgid "Media Library files"
+msgstr ""
+
+#: build/library/index.js:1
+msgid "Files added to the list as they are, with the Download button below."
+msgstr ""
+
+#: build/library/index.js:1
+msgid "Remove"
+msgstr ""
+
+#: build/library/index.js:1
+msgid "Add files"
+msgstr ""
+
+#: build/library/index.js:1
+msgid "Layout"
+msgstr ""
+
+#: build/library/index.js:1
+msgid "Show as"
+msgstr ""
+
+#: build/library/index.js:1
+msgid "Grid"
+msgstr ""
+
+#: build/library/index.js:1
+msgid "List"
+msgstr ""
+
+#: build/library/index.js:1
+msgid "Columns"
+msgstr ""
+
+#: build/library/index.js:1
+msgid "Order"
+msgstr ""
+
+#: build/library/index.js:1
+msgid "Most documents"
+msgstr ""
+
+#: build/library/index.js:1
+msgid "Category and date"
+msgstr ""
+
+#: build/library/index.js:1
+msgid "Date"
+msgstr ""
+
+#: build/library/index.js:1
+msgid "Search and sort"
+msgstr ""
+
+#: build/library/index.js:1
+msgid "Search box"
+msgstr ""
+
+#: build/library/index.js:1
+msgid "Finds documents by their title as visitors type."
+msgstr ""
+
+#: build/library/index.js:1
+msgid "File type menu"
+msgstr ""
+
+#: build/library/index.js:1
+msgid "PDF, Word, Excel or PowerPoint; shown when the list has more than one type."
+msgstr ""
+
+#: build/library/index.js:1
+msgid "Sort menu"
+msgstr ""
+
+#: build/library/index.js:1
+msgid "The same list in the Classic Editor or a page builder:"
+msgstr ""
+
+#. translators: %s: the text of the button that opens a document
+#: build/library/index.js:2
+#, js-format
+msgid "On the page, %s opens a document in the viewer."
+msgstr ""
+
 #: build/block.json
 msgctxt "block title"
 msgid "Document Viewer"
@@ -1306,6 +1996,7 @@ msgid "Show a PDF, Word, Excel, PowerPoint or CSV file on the page. It opens in 
 msgstr ""
 
 #: build/block.json
+#: build/library/block.json
 msgctxt "block keyword"
 msgid "document"
 msgstr ""
@@ -1316,6 +2007,7 @@ msgid "viewer"
 msgstr ""
 
 #: build/block.json
+#: build/library/block.json
 msgctxt "block keyword"
 msgid "pdf"
 msgstr ""
@@ -1373,4 +2065,39 @@ msgstr ""
 #: build/block.json
 msgctxt "block keyword"
 msgid "reader"
+msgstr ""
+
+#: build/library/block.json
+msgctxt "block title"
+msgid "Document Library"
+msgstr ""
+
+#: build/library/block.json
+msgctxt "block description"
+msgid "A searchable list of your documents. Visitors search, pick a file type or sort, and open a file in the Document Viewer."
+msgstr ""
+
+#: build/library/block.json
+msgctxt "block keyword"
+msgid "library"
+msgstr ""
+
+#: build/library/block.json
+msgctxt "block keyword"
+msgid "files"
+msgstr ""
+
+#: build/library/block.json
+msgctxt "block keyword"
+msgid "list"
+msgstr ""
+
+#: build/library/block.json
+msgctxt "block keyword"
+msgid "downloads"
+msgstr ""
+
+#: build/library/block.json
+msgctxt "block keyword"
+msgid "search"
 msgstr ""

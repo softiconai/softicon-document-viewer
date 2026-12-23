@@ -39,11 +39,25 @@ class Block {
 
 	public function __construct() {
 		add_action( 'init', array( $this, 'register' ) );
+		add_action( 'enqueue_block_editor_assets', array( $this, 'editor_info' ) );
 		add_filter( 'block_editor_settings_all', array( $this, 'no_inspector_tabs' ) );
 	}
 
 	public function register() {
 		register_block_type( ALDV_PLUGIN_PATH . 'build' );
+	}
+
+	// only in the block editor: whether Pro is active, and where its Pricing is (for the Pro notes, src/Components/Backend/ProNotice.js)
+	public function editor_info() {
+		$editor = 'window.aldvEditor = ' . wp_json_encode(
+			array(
+				'pro'     => Dashboard::is_pro(),
+				'locked'  => Dashboard::locked(),
+				// the dashboard's Pricing tab; it is for admins, other editors see the notes without a link
+				'pricing' => current_user_can( 'manage_options' ) ? Dashboard::url( 'pricing' ) : '',
+			)
+		) . ';';
+		wp_add_inline_script( generate_block_asset_handle( self::NAME, 'editorScript' ), $editor, 'before' );
 	}
 
 	// the block has its own General and Style tabs, not WordPress's Settings/Styles tabs
@@ -55,15 +69,33 @@ class Block {
 	}
 
 	// a media id becomes its file only when it is unattached, on a public post, or editable by this post's author:
-	// otherwise a contributor could try ids to find files of private drafts
+	// otherwise a contributor could try ids to find files of private drafts. A file SoftIcon Document Viewer Pro keeps
+	// hidden (hidden()) is only for authors who may edit it, else a contributor could put its id in a draft and read its
+	// address in the preview, without the password or the role. A post without an author (made by code or an import)
+	// counts as the site's own: only editors can change it. Outside a post (the REST block renderer) never
 	public static function may_use( $id ) {
+		$post   = (int) get_the_ID();
+		$author = $post ? (int) get_post_field( 'post_author', $post ) : 0;
+		if ( self::hidden( $id ) ) {
+			return $post && ( ! $author || user_can( $author, 'edit_post', $id ) );
+		}
 		$parent = (int) wp_get_post_parent_id( $id );
 		if ( ! $parent || is_post_publicly_viewable( $parent ) ) {
 			return true;
 		}
-		$post   = (int) get_the_ID();
-		$author = $post ? (int) get_post_field( 'post_author', $post ) : 0;
 		return $author && user_can( $author, 'edit_post', $id );
+	}
+
+	// whether Pro marked the file hidden: a block or shortcode shows it behind a password, Who can see, the Lead gate or
+	// a hidden address (includes/pro/class-files.php). Read here, so the marks still count while only this plugin runs
+	public static function hidden( $id ) {
+		return (bool) get_post_meta( (int) $id, '_aldv_hidden', false );
+	}
+
+	// Who can see and a password are SoftIcon Document Viewer Pro's: without it such a block shows a short note
+	// (src/render.php), never the file, rather than the document to everyone
+	public static function restricted( $attributes ) {
+		return ! Dashboard::is_pro() && ( ! empty( $attributes['passwordHash'] ) || ( ! empty( $attributes['accessWho'] ) && 'all' !== $attributes['accessWho'] ) );
 	}
 
 	// lower-case extension, without a query string
@@ -84,10 +116,19 @@ class Block {
 			if ( isset( self::TYPES[ $ext ] ) && in_array( get_post_mime_type( $id ), self::TYPES[ $ext ]['mimes'], true ) ) {
 				$url = $attached;
 			}
+		} elseif ( $id && self::hidden( $id ) ) {
+			// a hidden file this author may not use: not by its saved address either
+			return null;
 		}
 
 		if ( '' === $url && ! empty( $attributes['fileUrl'] ) ) {
 			$url = esc_url_raw( (string) $attributes['fileUrl'] );
+			// the address of a hidden Media Library file, saved without its id, follows the same rule
+			$uploads = wp_get_upload_dir();
+			$found   = 0 === strpos( set_url_scheme( $url, 'http' ), set_url_scheme( $uploads['baseurl'], 'http' ) . '/' ) ? attachment_url_to_postid( $url ) : 0;
+			if ( $found && self::hidden( $found ) && ! self::may_use( $found ) ) {
+				return null;
+			}
 		}
 
 		$ext = self::extension( $url );

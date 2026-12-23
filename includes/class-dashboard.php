@@ -16,6 +16,8 @@ class Dashboard {
 	const LIMIT = 200;
 	// the shortcode video: Getting started shows it beside the Classic Editor, page builder and theme steps
 	const SHORTCODE_VIDEO = 'https://www.youtube.com/watch?v=xHkl9MWn5ZU';
+	// the plans and prices read from Freemius for the Pricing and Free vs Pro tabs
+	const CACHE = 'aldv_freemius';
 
 	public function __construct() {
 		add_action( 'admin_menu', array( $this, 'menu' ), 9 ); // before WordPress adds All Documents under it
@@ -23,6 +25,144 @@ class Dashboard {
 		add_action( 'admin_enqueue_scripts', array( $this, 'enqueue_assets' ) );
 		add_filter( 'plugin_action_links_' . plugin_basename( ALDV_PLUGIN_PATH . 'softicon-document-viewer.php' ), array( $this, 'action_links' ) );
 		add_filter( 'plugin_row_meta', array( $this, 'row_meta' ), 10, 2 );
+	}
+
+	// SoftIcon Document Viewer Pro (a separate plugin with the same files) defines ALDV_IS_PRO; the free plugin never does
+	public static function is_pro() {
+		return defined( 'ALDV_IS_PRO' ) && ALDV_IS_PRO;
+	}
+
+	// SoftIcon Document Viewer Pro installed without an active license: its features stay locked and Pricing shows again
+	public static function locked() {
+		return self::is_pro() && (bool) apply_filters( 'aldv_pro_locked', false );
+	}
+
+	// the Freemius product id and public key, from fs lite (free) or the Freemius SDK (Pro)
+	private static function product() {
+		$fs = function_exists( 'softicon_document_viewer_fs' ) ? softicon_document_viewer_fs() : null;
+		if ( $fs && method_exists( $fs, 'public_key' ) ) {
+			return array( (string) $fs->id(), $fs->public_key() );
+		}
+		if ( $fs && method_exists( $fs, 'get_public_key' ) ) {
+			return array( (string) $fs->get_id(), $fs->get_public_key() );
+		}
+		return null;
+	}
+
+	// the public plans and prices; fs lite reads them in the free plugin, the Freemius SDK's plugin scope in Pro
+	private static function fetch_pricing() {
+		$fs = function_exists( 'softicon_document_viewer_fs' ) ? softicon_document_viewer_fs() : null;
+		if ( $fs && method_exists( $fs, 'pricing' ) ) {
+			return $fs->pricing();
+		}
+		if ( $fs && method_exists( $fs, 'get_api_plugin_scope' ) ) {
+			$result = $fs->get_api_plugin_scope()->get( 'pricing.json' );
+			return is_object( $result ) && isset( $result->plans ) && is_array( $result->plans ) ? $result : null;
+		}
+		return null;
+	}
+
+	/* ----- plans and prices, set in Freemius ----- */
+
+	// kept for 12 hours (1 hour after a failed read); $fetch false only reads what is kept
+	public static function freemius( $fetch = true ) {
+		$data = get_transient( self::CACHE );
+		if ( false === $data && $fetch && ( ! self::is_pro() || self::locked() ) ) {
+			$data = self::parse( self::fetch_pricing() );
+			// no paid plan yet (plans not released in Freemius): ask again within the hour
+			set_transient( self::CACHE, $data, $data['error'] || ! $data['pro'] ? HOUR_IN_SECONDS : 12 * HOUR_IN_SECONDS );
+		}
+		return is_array( $data ) ? $data : self::parse( false );
+	}
+
+	// the first paid plan with its prices, its free trial and the money-back days
+	private static function parse( $result ) {
+		$data = array(
+			'error'      => ! is_object( $result ),
+			'pro'        => null,
+			'money_back' => 0,
+		);
+		if ( ! is_object( $result ) ) {
+			return $data;
+		}
+		$data['money_back'] = isset( $result->plugin->money_back_period ) ? absint( $result->plugin->money_back_period ) : 0;
+
+		foreach ( $result->plans as $plan ) {
+			$prices = array();
+			foreach ( isset( $plan->pricing ) && is_array( $plan->pricing ) ? $plan->pricing : array() as $price ) {
+				foreach ( array( 'lifetime', 'annual', 'monthly' ) as $cycle ) {
+					if ( isset( $price->{ $cycle . '_price' } ) && is_numeric( $price->{ $cycle . '_price' } ) ) {
+						$prices[] = array(
+							'licenses' => empty( $price->licenses ) ? 'unlimited' : absint( $price->licenses ),
+							'price'    => (float) $price->{ $cycle . '_price' },
+							'cycle'    => $cycle,
+							'currency' => isset( $price->currency ) ? sanitize_key( $price->currency ) : 'usd',
+						);
+						break;
+					}
+				}
+			}
+
+			if ( $prices && null === $data['pro'] ) {
+				// fewest sites first, unlimited last
+				usort(
+					$prices,
+					function ( $a, $b ) {
+						$a = 'unlimited' === $a['licenses'] ? PHP_INT_MAX : $a['licenses'];
+						$b = 'unlimited' === $b['licenses'] ? PHP_INT_MAX : $b['licenses'];
+						return $a <=> $b;
+					}
+				);
+				$data['pro'] = array(
+					'id'         => isset( $plan->id ) ? absint( $plan->id ) : 0,
+					'title'      => isset( $plan->title ) ? sanitize_text_field( $plan->title ) : '',
+					'text'       => isset( $plan->description ) ? sanitize_text_field( $plan->description ) : '',
+					'prices'     => $prices,
+					// the free trial set in Freemius: its days (0: none), and whether it asks for a card first
+					'trial'      => isset( $plan->trial_period ) ? absint( $plan->trial_period ) : 0,
+					'trial_card' => ! empty( $plan->is_require_subscription ),
+				);
+			}
+		}
+		return $data;
+	}
+
+	// what Free and Pro have, for the Pricing and Free vs Pro tabs: true for the free plugin's features, false for Pro's
+	public static function features( $free ) {
+		$features = $free ? array(
+			array( __( 'PDF, Word, Excel, CSV and PowerPoint on the page', 'softicon-document-viewer' ), __( 'Files open in the visitor\'s browser. No Google or Microsoft viewer, nothing leaves your site.', 'softicon-document-viewer' ) ),
+			array( __( 'Search inside PDF and Word files', 'softicon-document-viewer' ), __( 'Every match highlighted, with next and previous.', 'softicon-document-viewer' ) ),
+			array( __( 'Contents, page thumbnails and links to a page', 'softicon-document-viewer' ), __( 'Open at a page, and a link that opens the document at the page you are on.', 'softicon-document-viewer' ) ),
+			array( __( 'Clickable links and text selection in PDFs', 'softicon-document-viewer' ), '' ),
+			array( __( 'Zoom, fullscreen, print and download buttons', 'softicon-document-viewer' ), __( 'Each button can be turned off.', 'softicon-document-viewer' ) ),
+			array( __( 'Lightbox', 'softicon-document-viewer' ), __( 'A button that opens the document in a popup.', 'softicon-document-viewer' ) ),
+			array( __( 'Part of a spreadsheet', 'softicon-document-viewer' ), __( 'The first sheet and the cells to show.', 'softicon-document-viewer' ) ),
+			array( __( 'Your colours and height', 'softicon-document-viewer' ), '' ),
+			array( __( 'Shortcode for the Classic Editor and page builders', 'softicon-document-viewer' ), __( 'Elementor, Divi and any place a shortcode works.', 'softicon-document-viewer' ) ),
+			array( __( 'Document Library', 'softicon-document-viewer' ), __( 'Your documents as a grid or list, with search, a file type menu and sorting. No limit on the number of documents.', 'softicon-document-viewer' ) ),
+			array( __( 'Statistics: opens and downloads', 'softicon-document-viewer' ), __( 'How often each document is opened and downloaded, counted on your own site without cookies.', 'softicon-document-viewer' ) ),
+		) : array(
+			array( __( 'Real protection', 'softicon-document-viewer' ), __( 'Blocks printing, text copying, right-click and the download itself, not only the buttons.', 'softicon-document-viewer' ) ),
+			array( __( 'Hidden file address', 'softicon-document-viewer' ), __( 'The viewer reads the file through a private link that runs out in minutes; its address is not in the page.', 'softicon-document-viewer' ) ),
+			array( __( 'Watermark', 'softicon-document-viewer' ), __( 'Your text over every page, with the logged-in visitor\'s name or email.', 'softicon-document-viewer' ) ),
+			array( __( 'Lead gate', 'softicon-document-viewer' ), __( 'Ask for a name and email before a document opens or before its download.', 'softicon-document-viewer' ) ),
+			array( __( 'Leads list and CSV', 'softicon-document-viewer' ), __( 'Who asked for which document, with search and a CSV export.', 'softicon-document-viewer' ) ),
+			array( __( 'Statistics history', 'softicon-document-viewer' ), __( 'Opens per day as a chart, any date range, pages read, top documents and a CSV export.', 'softicon-document-viewer' ) ),
+			array( __( 'Library categories', 'softicon-document-viewer' ), __( 'Sort documents into categories, list only some of them, and give visitors a category menu.', 'softicon-document-viewer' ) ),
+			array( __( 'Who can see', 'softicon-document-viewer' ), __( 'Everyone, logged-in users or chosen roles; the others see your message and a Log in link, and never get the file.', 'softicon-document-viewer' ) ),
+			array( __( 'Password', 'softicon-document-viewer' ), __( 'A password before the document shows, saved only as a hash, with wrong guesses slowed down.', 'softicon-document-viewer' ) ),
+			array( __( 'Your own logo', 'softicon-document-viewer' ), __( 'Your logo in the viewer\'s toolbar, with a link, left or right, for the whole site or one document.', 'softicon-document-viewer' ) ),
+			array( __( 'Weekly statistics email', 'softicon-document-viewer' ), __( 'Opens, downloads, pages, the top 5 documents and new leads of the last 7 days in your inbox.', 'softicon-document-viewer' ) ),
+		);
+		return array_map(
+			function ( $feature ) {
+				return array(
+					'title' => $feature[0],
+					'text'  => $feature[1],
+				);
+			},
+			$features
+		);
 	}
 
 	// the videos: the short tour, the newest file type, the shortcode, then one per setting; a click plays one in a popup on the dashboard
@@ -69,6 +209,9 @@ class Dashboard {
 
 	public function action_links( $links ) {
 		array_unshift( $links, '<a href="' . esc_url( self::url() ) . '">' . esc_html__( 'Dashboard', 'softicon-document-viewer' ) . '</a>' );
+		if ( ! self::is_pro() ) {
+			$links[] = '<a href="' . esc_url( self::url( 'compare' ) ) . '" style="color:#b45309;font-weight:600">' . esc_html__( 'Free vs Pro', 'softicon-document-viewer' ) . '</a>';
+		}
 		return $links;
 	}
 
@@ -97,18 +240,24 @@ class Dashboard {
 		wp_enqueue_script( 'aldv-dashboard', ALDV_PLUGIN_URL . 'build/dashboard.js', $script['dependencies'], $script['version'], true );
 		wp_set_script_translations( 'aldv-dashboard', 'softicon-document-viewer', ALDV_PLUGIN_PATH . 'languages' );
 		wp_add_inline_script( 'aldv-dashboard', 'window.aldvDashboard = ' . wp_json_encode( self::config() ) . ';', 'before' );
+		// add-ons enqueue their tabs here; a script that adds tabs makes itself a dependency of aldv-dashboard
+		do_action( 'aldv_dashboard_assets' );
 	}
 
 	// the tab names; their content is React (src/dashboard), an add-on adds its own through the aldv.dashboard.tabs JS filter
 	public static function tabs() {
-		return apply_filters(
-			'aldv_dashboard_tabs',
-			array(
-				'welcome'   => __( 'Welcome', 'softicon-document-viewer' ),
-				'documents' => __( 'Documents', 'softicon-document-viewer' ),
-				'help'      => __( 'Help', 'softicon-document-viewer' ),
-			)
+		$tabs = array(
+			'welcome'   => __( 'Welcome', 'softicon-document-viewer' ),
+			'documents' => __( 'Documents', 'softicon-document-viewer' ),
+			'stats'     => __( 'Statistics', 'softicon-document-viewer' ),
 		);
+		// Pro with an active license has no use for them
+		if ( ! self::is_pro() || self::locked() ) {
+			$tabs['pricing'] = __( 'Pricing', 'softicon-document-viewer' );
+			$tabs['compare'] = __( 'Free vs Pro', 'softicon-document-viewer' );
+		}
+		$tabs['help'] = __( 'Help', 'softicon-document-viewer' );
+		return apply_filters( 'aldv_dashboard_tabs', $tabs );
 	}
 
 	private static function config() {
@@ -128,14 +277,17 @@ class Dashboard {
 		}
 		$config = array(
 			'tabs'           => $tabs,
+			'pro'            => self::is_pro(),
+			// Pro without a license (the Pro plugin's aldv_pro_locked filter)
+			'locked'         => self::locked(),
 			'version'        => ALDV_PLUGIN_VERSION,
 			'icon'           => ALDV_PLUGIN_URL . 'assets/images/icon-128x128.png',
 			'videos'         => $videos,
 			'shortcodeVideo' => self::SHORTCODE_VIDEO,
 			'review'         => self::review(),
 			// the message after the optional Freemius opt-in (vendor/fs-lite, which shows the opt-in on its own screen),
-			// drawn by src/dashboard/OptIn.js
-			'fsNotice'       => function_exists( 'softicon_document_viewer_fs' ) ? softicon_document_viewer_fs()->notice() : null,
+			// drawn by src/dashboard/OptIn.js; Pro has the full Freemius SDK instead, which shows its own screens
+			'fsNotice'       => function_exists( 'softicon_document_viewer_fs' ) && method_exists( softicon_document_viewer_fs(), 'notice' ) ? softicon_document_viewer_fs()->notice() : null,
 			'urls'           => array(
 				'newPage'     => admin_url( 'post-new.php?post_type=page' ),
 				'newDocument' => admin_url( 'post-new.php?post_type=' . Shortcode::TYPE ),
@@ -199,6 +351,15 @@ class Dashboard {
 			array(
 				'methods'             => \WP_REST_Server::READABLE,
 				'callback'            => array( __CLASS__, 'documents' ),
+				'permission_callback' => $admin,
+			)
+		);
+		register_rest_route(
+			self::NS,
+			'/dashboard/plans',
+			array(
+				'methods'             => \WP_REST_Server::READABLE,
+				'callback'            => array( __CLASS__, 'plans' ),
 				'permission_callback' => $admin,
 			)
 		);
@@ -342,6 +503,23 @@ class Dashboard {
 		return rest_ensure_response( array( 'ok' => true ) );
 	}
 
+	// the Pricing and Free vs Pro tabs: the plans from Freemius, what Free and Pro have, and what the checkout needs;
+	// ?cached=1 only reads what is kept and never asks Freemius
+	public static function plans( $request = null ) {
+		$data             = self::freemius( ! ( $request && $request->get_param( 'cached' ) ) );
+		$data['free']     = self::features( true );
+		$data['pro_only'] = self::features( false );
+		$product          = ( self::is_pro() && ! self::locked() ) ? null : self::product();
+		$data['checkout'] = ! $product ? null : array(
+			'product' => $product[0],
+			'key'     => $product[1],
+			// no image: the checkout shows the product icon set in Freemius (a remote image address is not
+			// allowed in a WordPress.org plugin, and the site's own address is not sent)
+			'base'    => 'https://checkout.freemius.com/plugin/' . $product[0] . '/',
+		);
+		return rest_ensure_response( $data );
+	}
+
 	// React draws the whole page into #aldv-dashboard
 	public function render() {
 		if ( ! current_user_can( 'manage_options' ) ) {
@@ -349,7 +527,7 @@ class Dashboard {
 		}
 		?>
 		<div class="wrap aldv-dash-notices">
-			<h1 class="screen-reader-text"><?php esc_html_e( 'SoftIcon Document Viewer', 'softicon-document-viewer' ); ?></h1>
+			<h1 class="screen-reader-text"><?php echo esc_html( self::is_pro() ? __( 'SoftIcon Document Viewer Pro', 'softicon-document-viewer' ) : __( 'SoftIcon Document Viewer', 'softicon-document-viewer' ) ); ?></h1>
 			<hr class="wp-header-end">
 		</div>
 		<div id="aldv-dashboard" class="aldv-dash">

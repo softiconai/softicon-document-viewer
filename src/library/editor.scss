@@ -1,0 +1,30 @@
+// the Document Library's settings (Edit.js)
+.aldvLibFiles {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+
+	li {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 8px;
+		margin: 0 0 6px;
+		font-size: 13px;
+		overflow-wrap: anywhere;
+	}
+}
+
+.aldvLibCode {
+	display: block;
+	padding: 8px;
+	font-size: 12px;
+	overflow-wrap: anywhere;
+	user-select: all;
+}
+
+.aldvLibHint {
+	margin: 8px 0 0;
+	color: #757575;
+	font-size: 12px;
+}

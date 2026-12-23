@@ -10,6 +10,16 @@ if ( ! $aldv_file ) {
 	return;
 }
 
+// a password or Who can see without SoftIcon Document Viewer Pro: a short note and no file address
+if ( ALDV_Document_Viewer\Block::restricted( $attributes ) ) {
+	?>
+	<div <?php echo get_block_wrapper_attributes( array( 'class' => 'aldv_access' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- get_block_wrapper_attributes() escapes ?> role="note">
+		<p class="aldv_access_text"><?php esc_html_e( 'This document is protected.', 'softicon-document-viewer' ); ?></p>
+	</div>
+	<?php
+	return;
+}
+
 $aldv_config = ALDV_Document_Viewer\Block::config( $attributes, $aldv_file );
 
 $aldv_wrapper = get_block_wrapper_attributes(

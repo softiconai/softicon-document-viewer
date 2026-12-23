@@ -5,7 +5,7 @@ import { useSelect } from '@wordpress/data';
 import General from './General/General';
 import Style from './Style/Style';
 import ShortcodePanel, { DOC_TYPE } from './General/ShortcodePanel';
-import { PanelGroup } from '../../../vendor/softicon-tools/components/Panels';
+import { Panel, PanelGroup } from '../../../vendor/softicon-tools/components/Panels';
 import { tabs } from '../../../utils/options';
 
 const Settings = ( { attributes, setAttributes, file, sheets } ) => {
@@ -22,8 +22,8 @@ const Settings = ( { attributes, setAttributes, file, sheets } ) => {
 
 				{ 'style' === tab.name && <Style { ...{ attributes, setAttributes, file } } /> }
 
-				{ /* Add-ons append their own panels to either tab. */ }
-				{ applyFilters( 'aldv.block.inspector', null, { tab: tab.name, attributes, setAttributes, file } ) }
+				{ /* Add-ons append their own panels to either tab, with this Panel so they share its one-open-panel accordion. */ }
+				{ applyFilters( 'aldv.block.inspector', null, { tab: tab.name, attributes, setAttributes, file, Panel } ) }
 			</PanelGroup> }
 		</TabPanel>
 	</InspectorControls>;

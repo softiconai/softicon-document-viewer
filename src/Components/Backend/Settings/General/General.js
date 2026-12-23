@@ -6,6 +6,7 @@ import { helpCards, videos } from '../../../../utils/options';
 import { heightOf, startPageOf } from '../../../../utils/functions';
 import { parseRange } from '../../../../viewer/range';
 import { lightboxText } from '../../../../viewer/messages';
+import { ProPanel } from '../../ProNotice';
 
 // a link to the feature's short video on YouTube, at the bottom of its panel
 const Video = ( { video } ) => <p className="aldvHelp aldvVideo">
@@ -190,6 +191,38 @@ const General = ( { attributes, setAttributes, file, sheets = [] } ) => {
 			/>
 			<Video video={ videos.cells } />
 		</Panel> }
+
+		{ /* in SoftIcon Document Viewer Pro; with Pro active these are empty and its own panels follow (aldv.block.inspector) */ }
+		<ProPanel
+			id="protect"
+			title={ __( 'Protection', 'softicon-document-viewer' ) }
+			text={ __( 'Turn off download, printing and text copying, and keep the file\'s address out of the page: the viewer reads it through a private link that runs out in minutes.', 'softicon-document-viewer' ) }
+		/>
+		<ProPanel
+			id="watermark"
+			title={ __( 'Watermark', 'softicon-document-viewer' ) }
+			text={ __( 'Your text over every page, with the logged-in visitor\'s name or email if you like, so a screenshot shows where it came from.', 'softicon-document-viewer' ) }
+		/>
+		<ProPanel
+			id="lead"
+			title={ __( 'Lead gate', 'softicon-document-viewer' ) }
+			text={ __( 'Ask for a name and email before the document opens or before its download, and see who read it, how often each file is opened and which pages are read, all on your own site.', 'softicon-document-viewer' ) }
+		/>
+		<ProPanel
+			id="access"
+			title={ __( 'Who can see', 'softicon-document-viewer' ) }
+			text={ __( 'Show the document only to logged-in users or to chosen roles. Everyone else sees your message and a Log in link, and the page holds no link to the file for them.', 'softicon-document-viewer' ) }
+		/>
+		<ProPanel
+			id="password"
+			title={ __( 'Password', 'softicon-document-viewer' ) }
+			text={ __( 'Ask for a password before the document shows. Only a hash of it is saved, wrong guesses are slowed down, and visitors stay unlocked for the hours you choose.', 'softicon-document-viewer' ) }
+		/>
+		<ProPanel
+			id="logo"
+			title={ __( 'Logo', 'softicon-document-viewer' ) }
+			text={ __( 'Your own logo in the viewer\'s toolbar, with a link, on the left or right and at the size you like. Set it once for the site, change it per document.', 'softicon-document-viewer' ) }
+		/>
 	</>;
 };
 

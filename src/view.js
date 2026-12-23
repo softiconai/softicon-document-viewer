@@ -2,6 +2,7 @@ import './public-path';
 import { viewers } from './viewer/viewers';
 import { errorText, reasonOf } from './viewer/messages';
 import lightbox from './viewer/lightbox';
+import { listen, opened as counted } from './stats';
 
 const SELECTOR = '.aldv_viewer';
 // the viewers with pages or slides, which a link can open at a page
@@ -35,6 +36,10 @@ const read = ( el ) => {
 	if ( ! load ) {
 		return null;
 	}
+	// a protected file has no address in the page, only a ticket SoftIcon Document Viewer Pro trades for one (src/pro/view.js)
+	if ( ! config.url && 'string' === typeof config.ticket && window.aldvPro ) {
+		return { config, load };
+	}
 	try {
 		if ( ! [ 'http:', 'https:' ].includes( new URL( config.url, window.location.href ).protocol ) ) {
 			return null;
@@ -52,9 +57,16 @@ const mount = async ( el, config, load ) => {
 	}
 	el.aldvMounted = true;
 	try {
+		// SoftIcon Document Viewer Pro: the protected file's address and the visitor's name for the watermark first,
+		// then its protection and watermark on the open viewer (src/pro/view.js)
+		const pro = window.aldvPro;
+		const opened = pro ? await pro.open( el, config ) : config;
 		const { default: Viewer } = await load();
-		el.aldv = new Viewer( el, config );
+		el.aldv = new Viewer( el, opened );
 		await el.aldv.init();
+		// an open for Statistics (src/stats.js)
+		counted( el, opened );
+		pro?.ready( el, el.aldv, opened );
 	} catch ( error ) {
 		fail( el, config, error );
 	}
@@ -147,6 +159,9 @@ const boot = () => {
 
 // a link to a page of a document on this same page
 window.addEventListener( 'hashchange', followLink );
+
+// downloads for Statistics
+listen();
 
 if ( 'loading' === document.readyState ) {
 	document.addEventListener( 'DOMContentLoaded', boot );

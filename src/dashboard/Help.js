@@ -81,7 +81,7 @@ const answers = () => [
 
 // the details a support topic asks for, copied to paste into it; nothing is sent anywhere
 const siteDetails = ( config ) => [
-	[ __( 'Plugin', 'softicon-document-viewer' ), 'SoftIcon Document Viewer ' + config.version ],
+	[ __( 'Plugin', 'softicon-document-viewer' ), ( config.pro ? 'SoftIcon Document Viewer Pro ' : 'SoftIcon Document Viewer ' ) + config.version + ( config.pro && config.locked ? ' (' + __( 'no license', 'softicon-document-viewer' ) + ')' : '' ) ],
 	[ 'WordPress', config.site?.wp || '' ],
 	[ 'PHP', config.site?.php || '' ],
 	[ __( 'Theme', 'softicon-document-viewer' ), config.site?.theme || '' ],

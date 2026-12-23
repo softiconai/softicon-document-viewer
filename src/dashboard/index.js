@@ -5,6 +5,8 @@ import App from './App';
 import Welcome from './Welcome';
 import Documents from './Documents';
 import Help from './Help';
+import Stats from './Stats';
+import { Compare, Pricing } from './Pricing';
 
 const start = () => {
 	const root = document.getElementById( 'aldv-dashboard' );
@@ -13,7 +15,7 @@ const start = () => {
 		return;
 	}
 	// an add-on puts its own tabs here
-	const tabs = applyFilters( 'aldv.dashboard.tabs', { welcome: Welcome, documents: Documents, help: Help }, config );
+	const tabs = applyFilters( 'aldv.dashboard.tabs', { welcome: Welcome, documents: Documents, stats: Stats, pricing: Pricing, compare: Compare, help: Help }, config );
 	createRoot( root ).render( <App config={ config } tabs={ tabs } /> );
 };
 

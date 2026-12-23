@@ -4,7 +4,7 @@ Tags: document viewer, docx viewer, excel viewer, embed document, block
 Requires at least: 6.5
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.7.1
+Stable tag: 1.8.0
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -30,14 +30,33 @@ https://www.youtube.com/watch?v=d8Giuz5k7ig
 * **Your size, your colors** – the whole document grows with the page, or it scrolls inside a box of the height you set. Wide and full width are supported. Pick the background, border, toolbar and table header colors.
 * **Live preview** – the block editor shows the real file, not a placeholder.
 * **Shortcode for the Classic Editor and page builders** – set up a document once under Document Viewer → All Documents, then paste its shortcode, like `[softicon_document id="123"]`, in the Classic Editor, a widget, Elementor, Divi, Beaver Builder, WPBakery, Bricks or Oxygen ([video](https://www.youtube.com/watch?v=xHkl9MWn5ZU)).
-* **Dashboard** – Document Viewer in the admin menu: how to get started with the block editor, the Classic Editor or a page builder, every page that shows a document, the videos, and help.
+* **Document Library** (new) – a second block, **Document Library**, lists your documents from All Documents and any Media Library files as a grid or a list. Visitors search by title, pick a file type (PDF, Word, Excel, PowerPoint) and sort by date or title, and a click opens the document in the viewer. No limit on the number of documents. For the Classic Editor and page builders: `[softicon_document_library]`.
+* **Statistics** (new) – how often each document is opened and downloaded, on the dashboard's Statistics tab and in the All Documents list. Counted on your own site, without cookies and without anything about the visitor; your own visits while logged in are left out.
+* **Dashboard** – Document Viewer in the admin menu: how to get started with the block editor, the Classic Editor or a page builder, every page that shows a document, the statistics, the videos, and help.
 * **No outside viewer** – nothing is sent to Google or Microsoft, so it works on intranets, local sites and members-only sites.
-* **No cookies, no tracking** – the plugin sends nothing anywhere.
+* **No cookies, no tracking** – visitors get no cookies, and nothing about them is stored or sent anywhere. Only the number of opens and downloads goes to your own site.
 * **Loads only where it is used** – the viewer's code loads only on pages with the block, and only the part for that kind of file, when the block comes near the screen (in a lightbox, when the visitor points at the button).
+
+= SoftIcon Document Viewer Pro =
+
+Everything above stays free, with no limits on documents or pages, including the Document Library and the opens and downloads. Pro is a separate plugin that adds:
+
+* **Real protection** – printing, text copying, right-click and the download itself are blocked, not only their buttons
+* **Hidden file address** – the viewer reads the file through a private link that runs out in minutes, so its address is not in the page
+* **Watermark** – your text over every page, with the logged-in visitor's name or email if you like
+* **Lead gate** – visitors leave their name and email before the document opens or before its download, with the list of leads and a CSV download
+* **Statistics history** – opens per day as a chart, any date range, the pages read in each document, top documents and a CSV export
+* **Library categories** – sort your documents into categories, list only some of them, and give visitors a category menu
+* **Who can see** – show a document to everyone, to logged-in users or to chosen roles; the others see your message and a Log in link, never the file
+* **Password** – a password before the document shows, saved only as a hash, with wrong guesses slowed down
+* **Your own logo** – your logo in the viewer's toolbar, with a link, left or right, for the whole site or one document
+* **Weekly statistics email** – opens, downloads, pages, the top 5 documents and new leads of the last 7 days in your inbox
+
+Pro replaces the free plugin when you activate it, and every document and statistic keeps working. The block shows the Pro panels with a short note; they do nothing in the free plugin. Compare them on the dashboard's Free vs Pro tab.
 
 = Privacy =
 
-The viewer on your pages stores nothing about visitors, sets no cookies and contacts no outside service. Your files are read by the visitor's browser straight from your site. If you link a file on another website, the visitor's browser loads it from there. In the admin, the dashboard's videos load from YouTube (youtube-nocookie.com) only when you click one, and one option remembers your answer to the review request; it is removed when you delete the plugin.
+The viewer on your pages stores nothing about visitors, sets no cookies and contacts no outside service. Your files are read by the visitor's browser straight from your site. If you link a file on another website, the visitor's browser loads it from there. For the statistics, the visitor's browser tells your own site when a document is opened or downloaded; only the counts per document and day are kept, never an IP address, a cookie or anything else about the visitor. To stop too many requests from one address, a one-minute counter is kept under a hash of it. In the admin, the dashboard's videos load from YouTube (youtube-nocookie.com) only when you click one, and one option remembers your answer to the review request. The statistics and the option are removed when you delete the plugin (if SoftIcon Document Viewer Pro is still installed, the statistics stay for it).
 
 In the admin, after activation, the plugin asks once if you want to share basic data with us through Freemius (wp.freemius.com, api.freemius.com). It is optional, and nothing about you or your site is sent unless you click "Allow & Continue". See "Does the plugin collect any data?" below. Freemius [terms](https://freemius.com/terms/) and [privacy policy](https://freemius.com/privacy/).
 
@@ -51,6 +70,8 @@ In the admin, after activation, the plugin asks once if you want to share basic 
 
 * SheetJS Community Edition 0.20.3 (package xlsx) by SheetJS LLC – [sheetjs.com](https://sheetjs.com/) / [git.sheetjs.com/sheetjs/sheetjs](https://git.sheetjs.com/sheetjs/sheetjs) – Apache License 2.0. Bundled in build/xlsx.js; license in build/xlsx-LICENSE.txt. Installed from the official SheetJS tarball (cdn.sheetjs.com/xlsx-0.20.3/xlsx-0.20.3.tgz, as SheetJS recommends), not from the older npm release.
 
+* Freemius Checkout 1.5.1 (npm package @freemius/checkout) by Freemius – [github.com/Freemius/freemius-checkout-js](https://github.com/Freemius/freemius-checkout-js) – MIT License. Bundled in build/dashboard.js for the Get Pro checkout; license in build/freemius-checkout-LICENSE.txt.
+
 * pptx-renderer 1.4.0 (npm package @aiden0z/pptx-renderer) by aiden0z – [github.com/aiden0z/pptx-renderer](https://github.com/aiden0z/pptx-renderer) – Apache License 2.0. Bundled in build/pptx-renderer.js; license in build/pptx-renderer-LICENSE.txt. It includes mtx-decompressor 1.4.2 by ChristopherVR ([github.com/ChristopherVR/mtx-decompressor](https://github.com/ChristopherVR/mtx-decompressor), Mozilla Public License 2.0, unmodified; license in build/mtx-decompressor-LICENSE.txt), and shape outlines derived from the ECMA-376 standard (notice in build/ecma-376-NOTICE.txt).
   Also in build/pptx-renderer.js, for the charts: Apache ECharts 6.1.0 (npm package echarts, [github.com/apache/echarts](https://github.com/apache/echarts), Apache License 2.0, license in build/echarts-LICENSE.txt), ZRender 6.1.0 (npm package zrender, [github.com/ecomfe/zrender](https://github.com/ecomfe/zrender), BSD 3-Clause, license in build/zrender-LICENSE.txt) and tslib 2.3.0 (npm package tslib, [github.com/microsoft/tslib](https://github.com/microsoft/tslib), 0BSD, license in build/tslib-LICENSE.txt).
 
@@ -61,7 +82,9 @@ The unminified source of this plugin is in the src folder, with package.json and
 This plugin uses two outside services, and only in the WordPress admin. Visitors of your site never load anything from them through this plugin.
 
 * **YouTube** (youtube-nocookie.com) shows the how-to videos on the plugin's dashboard page. A video loads only when you click it; nothing is loaded before that. When it loads, YouTube receives your IP address, your browser's details and the id of the video. Visitors of your site never load anything from YouTube through this plugin. YouTube Terms of Service: https://www.youtube.com/t/terms. Google Privacy Policy: https://policies.google.com/privacy.
-* **Freemius** (wp.freemius.com, api.freemius.com) handles the optional opt-in for update emails and basic usage data. Nothing is sent unless an admin clicks "Allow & Continue" on the plugin's opt-in screen; then your name and email, the site address, title and language, an anonymous site ID, the WordPress, PHP and plugin versions, and plugin events (activated, deactivated, updated, deleted) are sent. A reason chosen in the optional form when the plugin is deactivated is sent when the plugin is deleted, with the anonymous site ID only. Before any opt-in, the dashboard may read the public plan list with the plugin's public key, which sends nothing about your site. Freemius Terms: https://freemius.com/terms/. Freemius Privacy Policy: https://freemius.com/privacy/.
+* **Freemius** (wp.freemius.com, api.freemius.com) handles the optional opt-in for update emails and basic usage data. Nothing is sent unless an admin clicks "Allow & Continue" on the plugin's opt-in screen; then your name and email, the site address, title and language, an anonymous site ID, the WordPress, PHP and plugin versions, and plugin events (activated, deactivated, updated, deleted) are sent. A reason chosen in the optional form when the plugin is deactivated is sent when the plugin is deleted, with the anonymous site ID only. Freemius Terms: https://freemius.com/terms/. Freemius Privacy Policy: https://freemius.com/privacy/.
+* **Freemius plans** (api.freemius.com): when you open the Pricing or Free vs Pro tab of the Document Viewer dashboard, it reads the Pro plans and prices we set in Freemius. The answer is kept for 12 hours (1 hour if Freemius could not be reached or has no Pro plan yet). Only the plugin's public ID is sent, nothing about you or your site, and this happens even if you skipped the opt-in. Same terms and privacy policy.
+* **Freemius Checkout** (checkout.freemius.com) opens in a window only when you click a "Get Pro" or free trial button on the Document Viewer dashboard, so you can buy Pro. Nothing is sent before you click, and what you type in the checkout goes to Freemius, which handles the payment. Same terms and privacy policy.
 
 == Installation ==
 
@@ -106,7 +129,7 @@ Yes, PDF, Word, Excel and CSV files. Turn on the Print button under Toolbar. Onl
 
 = Does the plugin collect any data? =
 
-**From your visitors: nothing.** The viewer sets no cookies, tracks no one and sends nothing anywhere.
+**From your visitors: nothing about them.** The viewer sets no cookies and tracks no one. For the Statistics tab, the visitor's browser tells your own site when a document is opened or downloaded, and only those counts are kept; nothing is sent to us or to any other website.
 
 **From you, the site admin: only if you say yes.** After activation, the plugin asks once if you would like to opt in. Click "Skip" and nothing about you or your site is ever sent; the plugin works exactly the same either way.
 
@@ -126,6 +149,14 @@ We never collect your posts, pages or files, anything about your visitors, or th
 **When you deactivate the plugin**, a short form asks why. Answering is optional ("Skip & Deactivate" is always there). If you choose a reason, it is sent only when you delete the plugin. If you never opted in, only the reason and the anonymous site ID are sent, never your name or email.
 
 The opt-in is a small built-in client (vendor/fs-lite/fs-lite.php) instead of the full Freemius SDK. It connects to wp.freemius.com and api.freemius.com and nowhere else. If your server is not allowed to reach Freemius, your browser sends the same opt-in to wp.freemius.com instead, and Freemius sends you back to the plugin's page.
+
+= How do I show a list of my documents? =
+
+Add the **Document Library** block. It lists the published documents of Document Viewer → All Documents, newest first, and any Media Library files you add in its settings, as a grid or a list. Visitors search by title, pick a file type and sort, and a click opens the document in the viewer, with the settings of its own block. There is no limit on the number of documents (up to 500 in one list). In the Classic Editor or a page builder use `[softicon_document_library]`; the block's Shortcode panel shows the shortcode with your settings, such as `[softicon_document_library layout="list" files="12,34"]`.
+
+= How often is a document opened? =
+
+Document Viewer → Dashboard → Statistics shows the opens and downloads of each document since counting began, and the All Documents list has an Opens and a Downloads column. An open counts when the viewer shows the document (on the page, or when a visitor opens the lightbox); a download counts when a visitor clicks a Download button. Your own visits while logged in as someone who can edit posts are left out. Opens per day, date ranges, the pages read and a CSV export are in SoftIcon Document Viewer Pro.
 
 = I updated the plugin: why are there no new buttons? =
 
@@ -203,6 +234,13 @@ The block cannot show a PDF, Word, Excel or PowerPoint file that needs a passwor
 7. A fixed height: the document scrolls inside the block.
 
 == Changelog ==
+
+= 1.8.0 =
+* New: the Document Library block and `[softicon_document_library]` list your documents as a grid or list, with search, a file type menu and sorting; a click opens the document in the viewer. No limit on the number of documents.
+* New: Statistics. How often each document is opened and downloaded, on the dashboard's Statistics tab and in two new columns of All Documents. Counted on your own site, without cookies.
+* New: the dashboard's Pricing and Free vs Pro tabs, and a Free vs Pro link on the Plugins page.
+* New: works with the new SoftIcon Document Viewer Pro. Activating one turns the other off, and every document keeps working.
+* New: the block's General tab shows the Pro options (Protection, Watermark, Lead gate, Who can see, Password, Logo) as locked panels with a short note. Their "Unlock with Pro" link opens the Pricing tab. Your existing documents look and work as before.
 
 = 1.7.1 =
 * Fixed: the optional opt-in screen now opens on its own page, like other plugins.

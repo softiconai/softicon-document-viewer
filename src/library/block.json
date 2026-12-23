@@ -1,0 +1,34 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "softicon/document-library",
+	"version": "1.8.0",
+	"title": "Document Library",
+	"category": "media",
+	"description": "A searchable list of your documents. Visitors search, pick a file type or sort, and open a file in the Document Viewer.",
+	"keywords": [ "document", "library", "files", "list", "downloads", "pdf", "search" ],
+	"textdomain": "softicon-document-viewer",
+	"attributes": {
+		"documents": { "type": "boolean", "default": true },
+		"files": { "type": "array", "default": [], "items": { "type": "number" } },
+		"layout": { "type": "string", "default": "grid" },
+		"columns": { "type": "number", "default": 3 },
+		"sort": { "type": "string", "default": "date" },
+		"showSearch": { "type": "boolean", "default": true },
+		"showType": { "type": "boolean", "default": true },
+		"showSort": { "type": "boolean", "default": true },
+		"showMeta": { "type": "boolean", "default": true },
+		"showDownload": { "type": "boolean", "default": true },
+		"limit": { "type": "number", "default": 50 },
+		"buttonText": { "type": "string", "default": "" }
+	},
+	"supports": {
+		"html": false,
+		"align": [ "wide", "full" ]
+	},
+	"editorScript": "file:./index.js",
+	"editorStyle": "file:./index.css",
+	"style": "file:./style-index.css",
+	"viewScript": "file:./view.js",
+	"render": "file:./render.php"
+}

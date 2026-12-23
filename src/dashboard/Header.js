@@ -13,6 +13,8 @@ const Header = ( { config, active } ) => <header className="aldv-dash-head">
 	</nav>
 	<div className="aldv-dash-end">
 		<a className="aldv-dash-more" href="https://wordpress.org/plugins/author/softiconai/" target="_blank" rel="noopener noreferrer">{ __( 'Our plugins', 'softicon-document-viewer' ) }</a>
+		{ /* SoftIcon Document Viewer Pro with an active license */ }
+		{ config.pro && ! config.locked && <span className="aldv-pro-on"><span className="dashicons dashicons-yes-alt" aria-hidden="true" />{ __( 'Pro active', 'softicon-document-viewer' ) }</span> }
 		<a className="aldv-btn aldv-btn-brand aldv-add" href={ config.urls.newDocument }><span className="dashicons dashicons-plus-alt2" aria-hidden="true" />{ __( 'Add a document', 'softicon-document-viewer' ) }</a>
 	</div>
 </header>;

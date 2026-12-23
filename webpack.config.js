@@ -77,7 +77,9 @@ module.exports = {
 				{ from: 'node_modules/@aiden0z/pptx-renderer/licenses/ECMA-text-copyright-notice.txt', to: 'ecma-376-NOTICE.txt' },
 				{ from: 'node_modules/echarts/LICENSE', to: 'echarts-LICENSE.txt' },
 				{ from: 'node_modules/zrender/LICENSE', to: 'zrender-LICENSE.txt' },
-				{ from: 'node_modules/echarts/node_modules/tslib/LICENSE.txt', to: 'tslib-LICENSE.txt' }
+				{ from: 'node_modules/echarts/node_modules/tslib/LICENSE.txt', to: 'tslib-LICENSE.txt' },
+				// the Get Pro checkout on the dashboard's Pricing tab (src/dashboard/Pricing.js)
+				{ from: 'node_modules/@freemius/checkout/LICENSE', to: 'freemius-checkout-LICENSE.txt' }
 			]
 		})
 	]
