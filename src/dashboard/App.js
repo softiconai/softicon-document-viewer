@@ -4,7 +4,7 @@ import apiFetch from '@wordpress/api-fetch';
 import Header from './Header';
 import VideoPopup from './VideoPopup';
 import useRoute from './useRoute';
-import { OptIn, OptInNotice } from './OptIn';
+import { OptInNotice } from './OptIn';
 
 const keys = ( config ) => config.tabs.map( ( tab ) => tab.key );
 
@@ -47,10 +47,8 @@ const App = ( { config, tabs } ) => {
 	return <>
 		<Header config={ config } active={ tab } />
 		<div className="aldv-dash-body">
-			{ config.fsNotice && <OptInNotice notice={ config.fsNotice } /> }
-			{ /* the optional Freemius opt-in, on the Welcome tab only */ }
-			{ config.optin && 'welcome' === tab && <OptIn card={ config.optin } /> }
-			{ config.review && ! config.optin && <Review review={ config.review } /> }
+			{ config.fsNotice && <OptInNotice notice={ config.fsNotice } tab={ tab } /> }
+			{ config.review && <Review review={ config.review } /> }
 			<Content config={ config } play={ setVideo } />
 		</div>
 		<VideoPopup video={ video } onClose={ () => setVideo( null ) } />

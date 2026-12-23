@@ -133,8 +133,8 @@ class Dashboard {
 			'videos'         => $videos,
 			'shortcodeVideo' => self::SHORTCODE_VIDEO,
 			'review'         => self::review(),
-			// the optional Freemius opt-in card and the message after it (vendor/fs-lite), drawn by src/dashboard/OptIn.js
-			'optin'          => function_exists( 'softicon_document_viewer_fs' ) ? softicon_document_viewer_fs()->card() : null,
+			// the message after the optional Freemius opt-in (vendor/fs-lite, which shows the opt-in on its own screen),
+			// drawn by src/dashboard/OptIn.js
 			'fsNotice'       => function_exists( 'softicon_document_viewer_fs' ) ? softicon_document_viewer_fs()->notice() : null,
 			'urls'           => array(
 				'newPage'     => admin_url( 'post-new.php?post_type=page' ),

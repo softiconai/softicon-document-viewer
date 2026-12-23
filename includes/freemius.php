@@ -26,7 +26,7 @@ if ( ! function_exists( 'softicon_document_viewer_fs' ) ) {
 					'id'         => '48552',
 					'slug'       => 'softicon-document-viewer',
 					'public_key' => 'pk_70f956f6b2027b5b6c6dc0fa34234',
-					// the dashboard (includes/class-dashboard.php), where the opt-in card shows on the Welcome tab
+					// the dashboard (includes/class-dashboard.php); the opt-in screen is '<page>-opt-in', Skip goes on to the dashboard
 					'page'       => 'softicon-document-viewer',
 					'icon'       => plugins_url( 'assets/images/icon-128x128.png', __DIR__ ),
 				)

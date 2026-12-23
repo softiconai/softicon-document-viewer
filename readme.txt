@@ -4,7 +4,7 @@ Tags: document viewer, docx viewer, excel viewer, embed document, block
 Requires at least: 6.5
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.7.0
+Stable tag: 1.7.1
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -61,7 +61,7 @@ The unminified source of this plugin is in the src folder, with package.json and
 This plugin uses two outside services, and only in the WordPress admin. Visitors of your site never load anything from them through this plugin.
 
 * **YouTube** (youtube-nocookie.com) shows the how-to videos on the plugin's dashboard page. A video loads only when you click it; nothing is loaded before that. When it loads, YouTube receives your IP address, your browser's details and the id of the video. Visitors of your site never load anything from YouTube through this plugin. YouTube Terms of Service: https://www.youtube.com/t/terms. Google Privacy Policy: https://policies.google.com/privacy.
-* **Freemius** (wp.freemius.com, api.freemius.com) handles the optional opt-in for update emails and basic usage data. Nothing is sent unless an admin clicks "Allow & Continue" on the plugin's dashboard; then your name and email, the site address, title and language, an anonymous site ID, the WordPress, PHP and plugin versions, and plugin events (activated, deactivated, updated, deleted) are sent. A reason chosen in the optional form when the plugin is deactivated is sent when the plugin is deleted, with the anonymous site ID only. Before any opt-in, the dashboard may read the public plan list with the plugin's public key, which sends nothing about your site. Freemius Terms: https://freemius.com/terms/. Freemius Privacy Policy: https://freemius.com/privacy/.
+* **Freemius** (wp.freemius.com, api.freemius.com) handles the optional opt-in for update emails and basic usage data. Nothing is sent unless an admin clicks "Allow & Continue" on the plugin's opt-in screen; then your name and email, the site address, title and language, an anonymous site ID, the WordPress, PHP and plugin versions, and plugin events (activated, deactivated, updated, deleted) are sent. A reason chosen in the optional form when the plugin is deactivated is sent when the plugin is deleted, with the anonymous site ID only. Before any opt-in, the dashboard may read the public plan list with the plugin's public key, which sends nothing about your site. Freemius Terms: https://freemius.com/terms/. Freemius Privacy Policy: https://freemius.com/privacy/.
 
 == Installation ==
 
@@ -203,6 +203,9 @@ The block cannot show a PDF, Word, Excel or PowerPoint file that needs a passwor
 7. A fixed height: the document scrolls inside the block.
 
 == Changelog ==
+
+= 1.7.1 =
+* Fixed: the optional opt-in screen now opens on its own page, like other plugins.
 
 = 1.7.0 =
 * New: a Contents button opens a list beside the pages: a PDF's bookmarks and a small picture of every page, or a Word file's headings. On a narrow screen the list lies over the pages.

@@ -7,8 +7,9 @@ if ( !defined('ABSPATH') ) { exit;}
 // only after "Allow & Continue"; the one call before that, pricing(), reads the public plans with the plugin's
 // public key and sends nothing about the site.
 // Everything it needs from the plugin comes in the config: the admin page and the icon.
-// It prints no HTML: the React dashboard (src/dashboard/OptIn.js) draws the card and the notice from card() and notice(),
-// and assets/fs-lite.js (React, wp.element) draws the Plugins page form.
+// The opt-in is a screen of its own (optin_render()), drawn by assets/fs-lite-optin.js from card(); the React
+// dashboard shows only the message after it (notice()), and assets/fs-lite.js (React, wp.element) draws the
+// Plugins page form.
 // Ported from SoftIcon Flipbook's vendor/fs-lite; the names are this plugin's, so both can run on one site.
 class fs_lite {
 
@@ -30,6 +31,7 @@ class fs_lite {
     private $public_key;
     private $page;
     private $icon;
+    private $optin_hook = '';
 
     public function __construct( $file, array $config )
     {
@@ -46,6 +48,7 @@ class fs_lite {
 
         if ( is_admin() ) {
             add_action('admin_init', array( $this, 'admin_init' ));
+            add_action('admin_menu', array( $this, 'optin_menu' ));
             add_action('wp_ajax_softicon_document_viewer_fs_opt_in', array( $this, 'opt_in_ajax' ));
             add_action('admin_post_softicon_document_viewer_fs_skip', array( $this, 'skip_action' ));
             add_action('wp_ajax_softicon_document_viewer_fs_tracking', array( $this, 'tracking_ajax' ));
@@ -59,9 +62,41 @@ class fs_lite {
         return self::$instance;
     }
 
-    // the plugin's admin page, where the opt-in card shows
+    // the plugin's admin page
     private function page_url() {
         return admin_url( 'admin.php?page=' . $this->page );
+    }
+
+    // the opt-in screen, a page of its own without a menu item (like the Freemius SDK's)
+    private function optin_url() {
+        return admin_url( 'admin.php?page=' . $this->page . '-opt-in' );
+    }
+
+    public function optin_menu() {
+        $this->optin_hook = (string) add_submenu_page( '', __('Opt in', 'softicon-document-viewer'), '', 'manage_options', $this->page . '-opt-in', array( $this, 'optin_render' ) );
+        if ( $this->optin_hook ) {
+            add_action( 'load-' . $this->optin_hook, array( $this, 'optin_load' ) );
+        }
+    }
+
+    // nothing to ask (already decided): the plugin's page instead
+    public function optin_load() {
+        if ( ! $this->card() ) {
+            wp_safe_redirect( $this->page_url() );
+            exit;
+        }
+        add_filter( 'admin_body_class', function ( $classes ) {
+            return $classes . ' aldv-fs-optin-page';
+        } );
+        // a page without a menu item has no title of its own; the browser tab needs one
+        global $title;
+        $title = __('Opt in', 'softicon-document-viewer'); // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited -- the admin header reads it
+    }
+
+    // fs-lite-optin.js draws the screen in here
+    public function optin_render() {
+        // other plugins' notices go before wp-header-end, outside the card
+        echo '<div class="wrap"><hr class="wp-header-end" hidden><div id="aldv-fs-optin" class="aldv-fs-screen"></div></div>';
     }
 
     private static function asset( $name ) {
@@ -163,7 +198,7 @@ class fs_lite {
         }
         $auth = defined( 'SECURE_AUTH_KEY' ) ? SECURE_AUTH_KEY : '';
         if ( '' === $auth || false !== strpos( $auth, ' ' ) || 'put your unique phrase here' === $auth ) {
-            $auth = md5( microtime() );
+            $auth = wp_generate_password( 64, true, true );
         }
         $uid = md5( preg_replace( '#^https?://#', '', $this->site_url() ) . $auth );
         $this->save( array( 'uid' => $uid ) );
@@ -318,7 +353,7 @@ class fs_lite {
         }
         if ( is_object( $result ) && ! empty( $result->pending_activation ) ) {
             $this->save( array( 'state' => 'pending', 'email' => isset( $result->email ) ? sanitize_email( $result->email ) : $fields['user_email'] ) );
-            wp_send_json_success( array( 'next' => $this->page_url() ) );
+            wp_send_json_success( array( 'next' => $this->optin_url() ) );
         }
         $this->save( array( 'state' => 'browser' ) );
         wp_send_json_success( array( 'browser' => array( 'action' => self::OPT_IN, 'fields' => $fields ) ) );
@@ -354,7 +389,7 @@ class fs_lite {
             $token = isset( $_GET['fs_token'] ) ? sanitize_text_field( wp_unslash( $_GET['fs_token'] ) ) : '';
             $saved = $this->data()['token'];
             if ( ! is_string( $saved ) || '' === $saved || ! hash_equals( $saved, $token ) ) {
-                wp_die( esc_html__('This link has expired. Please opt in again from the Plugins page.', 'softicon-document-viewer'), '', array( 'response' => 403 ) );
+                wp_die( esc_html__('This link has expired. Please opt in again from the Document Viewer dashboard.', 'softicon-document-viewer'), '', array( 'response' => 403 ) );
             }
             $waiting = in_array( $this->data()['state'], array( 'pending', 'browser' ), true );
             if ( current_user_can( 'manage_options' ) && $waiting && isset( $_GET['install_id'], $_GET['install_public_key'], $_GET['install_secret_key'] ) ) {
@@ -365,7 +400,7 @@ class fs_lite {
             if ( current_user_can( 'manage_options' ) && $waiting && isset( $_GET['pending_activation'] ) ) {
                 $email = isset( $_GET['user_email'] ) ? sanitize_email( wp_unslash( $_GET['user_email'] ) ) : '';
                 $this->save( array( 'state' => 'pending', 'email' => $email ? $email : wp_get_current_user()->user_email ) );
-                wp_safe_redirect( $this->page_url() );
+                wp_safe_redirect( $this->optin_url() );
                 exit;
             }
         }
@@ -373,17 +408,24 @@ class fs_lite {
 
         $data = $this->data();
 
-        // once after activation on the Plugins screen, the dashboard where the opt-in is; only for the person who
-        // activated it, within a minute, and not after a bulk, network, AJAX or WP-CLI activation
+        // once after activation on the Plugins screen: the opt-in if it is not answered yet, else the dashboard's Welcome;
+        // only for the person who activated it, within a minute, and not after a bulk, network, AJAX or WP-CLI activation
         global $pagenow;
         $redirect = 'softicon_document_viewer_fs_redirect_' . $this->slug;
         // a transient comes back as a string, hence the (int)
         if ( 'plugins.php' === $pagenow && get_current_user_id() && (int) get_transient( $redirect ) === get_current_user_id() ) {
             delete_transient( $redirect );
-            if ( '' === $data['state'] && current_user_can( 'manage_options' ) && ! isset( $_GET['activate-multi'] ) && ! wp_doing_ajax() && ! is_network_admin() ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- only reads where WordPress came from
-                wp_safe_redirect( $this->page_url() );
+            if ( current_user_can( 'manage_options' ) && ! isset( $_GET['activate-multi'] ) && ! wp_doing_ajax() && ! is_network_admin() ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- only reads where WordPress came from
+                wp_safe_redirect( '' === $data['state'] ? $this->optin_url() : $this->page_url() );
                 exit;
             }
+        }
+
+        // the plugin's page, opened before the opt-in was answered: the opt-in screen first (Skip goes on to the page)
+        $page = isset( $_GET['page'] ) ? sanitize_key( wp_unslash( $_GET['page'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- only picks the page
+        if ( $this->page === $page && '' === $data['state'] && 'admin.php' === $pagenow && current_user_can( 'manage_options' ) && ! wp_doing_ajax() ) {
+            wp_safe_redirect( $this->optin_url() );
+            exit;
         }
 
         // a new plugin version is reported once
@@ -399,7 +441,7 @@ class fs_lite {
         register_uninstall_hook( $this->file, array( __CLASS__, 'uninstall' ) );
         // an old answer from an earlier deactivation is not sent later
         $data = $this->save( array( 'reason' => null ) );
-        if ( '' === $data['state'] && get_current_user_id() && ! wp_doing_ajax() && ! ( defined( 'WP_CLI' ) && WP_CLI ) ) {
+        if ( get_current_user_id() && ! wp_doing_ajax() && ! ( defined( 'WP_CLI' ) && WP_CLI ) ) {
             set_transient( 'softicon_document_viewer_fs_redirect_' . $this->slug, get_current_user_id(), MINUTE_IN_SECONDS );
         }
         if ( 'connected' === $data['state'] && $data['tracking'] ) {
@@ -465,7 +507,7 @@ class fs_lite {
         if ( $this->is_connected() ) {
             $links['softicon-document-viewer-opt'] = '<a href="#" class="aldv-fs-tracking" data-enable="0">' . esc_html__('Opt Out', 'softicon-document-viewer') . '</a>';
         } else {
-            $links['softicon-document-viewer-opt'] = '<a href="' . esc_url( add_query_arg( 'softicon_document_viewer_fs', 'ask', $this->page_url() ) ) . '">' . esc_html__('Opt In', 'softicon-document-viewer') . '</a>';
+            $links['softicon-document-viewer-opt'] = '<a href="' . esc_url( add_query_arg( 'softicon_document_viewer_fs', 'ask', $this->optin_url() ) ) . '">' . esc_html__('Opt In', 'softicon-document-viewer') . '</a>';
         }
         return $links;
     }
@@ -475,13 +517,15 @@ class fs_lite {
     public static function reasons() {
         return array(
             1                      => array( __('I no longer need the plugin', 'softicon-document-viewer'), '' ),
+            10                     => array( __('I could not figure out how to set it up', 'softicon-document-viewer'), __('Where did you get stuck?', 'softicon-document-viewer') ),
+            13                     => array( __('It is not what I was looking for', 'softicon-document-viewer'), __('What were you looking for?', 'softicon-document-viewer') ),
             2                      => array( __('I found a better plugin', 'softicon-document-viewer'), __('Which plugin?', 'softicon-document-viewer') ),
             3                      => array( __('I only needed it for a short time', 'softicon-document-viewer'), '' ),
             12                     => array( __('It is not working', 'softicon-document-viewer'), __('What did not work? We would like to fix it.', 'softicon-document-viewer') ),
             11                     => array( __('I need a feature it does not have', 'softicon-document-viewer'), __('Which feature?', 'softicon-document-viewer') ),
             4                      => array( __('It broke my site', 'softicon-document-viewer'), '' ),
             self::REASON_TEMPORARY => array( __('It is a temporary deactivation, I am fixing something', 'softicon-document-viewer'), '' ),
-            self::REASON_OTHER     => array( __('Other', 'softicon-document-viewer'), __('Please tell us more', 'softicon-document-viewer') ),
+            self::REASON_OTHER     => array( __('Other', 'softicon-document-viewer'), __('A few words help us improve the plugin', 'softicon-document-viewer') ),
         );
     }
 
@@ -500,12 +544,15 @@ class fs_lite {
     }
 
     public function plugins_page_assets( $hook ) {
-        if ( ! in_array( $hook, array( 'plugins.php', 'toplevel_page_' . $this->page, 'admin_page_' . $this->page ), true ) ) {
+        if ( 'plugins.php' !== $hook && ( '' === $this->optin_hook || $this->optin_hook !== $hook ) ) {
             return;
         }
         list( $css, $css_ver ) = self::asset( 'fs-lite.css' );
-        wp_enqueue_style( 'softicon-document-viewer-fs-lite', $css, array(), $css_ver );
+        wp_enqueue_style( 'softicon-document-viewer-fs-lite', $css, array( 'dashicons' ), $css_ver );
         if ( 'plugins.php' !== $hook ) {
+            list( $js, $js_ver ) = self::asset( 'fs-lite-optin.js' );
+            wp_enqueue_script( 'softicon-document-viewer-fs-lite-optin', $js, array( 'wp-element' ), $js_ver, true );
+            wp_add_inline_script( 'softicon-document-viewer-fs-lite-optin', 'window.softiconDocumentViewerFsOptIn = ' . wp_json_encode( $this->card() ) . ';', 'before' );
             return;
         }
         list( $js, $js_ver ) = self::asset( 'fs-lite.js' );
@@ -519,7 +566,7 @@ class fs_lite {
             'plugin'   => plugin_basename( $this->file ),
             'reason'   => wp_create_nonce( self::NONCE . '_reason' ),
             'tracking' => wp_create_nonce( self::NONCE . '_tracking' ),
-            'optOut'   => __('Stop sending usage data to Softicon through Freemius? You can opt in again at any time.', 'softicon-document-viewer'),
+            'optOut'   => __('Stop sending usage data to SoftIcon through Freemius? You can opt in again at any time.', 'softicon-document-viewer'),
             'error'    => __('Could not reach Freemius. Please try again.', 'softicon-document-viewer'),
             // the deactivation form, only for people who may deactivate plugins
             'form'     => current_user_can( 'activate_plugins' ) ? array(
@@ -534,14 +581,15 @@ class fs_lite {
         ) ) . ';', 'before' );
     }
 
-    /* ----- the opt-in card on the dashboard ----- */
+    /* ----- the opt-in screen ----- */
 
-    // the opt-in card as data, for a page that draws it itself (a React dashboard); null when it should not show
+    // the opt-in screen's words and actions, drawn by assets/fs-lite-optin.js; null when there is nothing to ask
     public function card() {
         $data = $this->data();
         $ask  = isset( $_GET['softicon_document_viewer_fs'] ) && 'ask' === sanitize_key( wp_unslash( $_GET['softicon_document_viewer_fs'] ) ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- only shows the card
-        $open = in_array( $data['state'], array( '', 'browser' ), true );
-        if ( ! current_user_can( 'manage_options' ) || ( ! $open && ! ( $ask && ! $this->is_connected() ) ) ) {
+        $open    = in_array( $data['state'], array( '', 'browser' ), true );
+        $pending = 'pending' === $data['state'];
+        if ( ! current_user_can( 'manage_options' ) || ( ! $open && ! $pending && ! ( $ask && ! $this->is_connected() ) ) ) {
             return null;
         }
         $user = wp_get_current_user();
@@ -549,7 +597,7 @@ class fs_lite {
             'icon'        => $this->icon,
             'title'       => __('Never miss an important update', 'softicon-document-viewer'),
             /* translators: %s: the admin's first name or user name */
-            'text'        => sprintf( __('Hi %s! Opt in to get emails about security fixes and new features, and to share some basic site data with Softicon through Freemius. It helps us make Document Viewer better. If you skip, the plugin works just the same.', 'softicon-document-viewer'), $user->user_firstname ? $user->user_firstname : $user->display_name ),
+            'text'        => sprintf( __('Hi %s! Opt in to get emails about security fixes and new features, and to share some basic site data with SoftIcon through Freemius. It helps us make Document Viewer better. If you skip, the plugin works just the same.', 'softicon-document-viewer'), $user->user_firstname ? $user->user_firstname : $user->display_name ),
             'shared'      => __('What is shared', 'softicon-document-viewer'),
             'permissions' => array(
                 array( 'icon' => 'admin-users', 'title' => __('Your profile', 'softicon-document-viewer'), 'text' => __('Name and email address', 'softicon-document-viewer') ),
@@ -562,7 +610,25 @@ class fs_lite {
             'ajax'        => admin_url( 'admin-ajax.php' ),
             'form'        => admin_url( 'admin-post.php' ),
             'allow'       => array( 'action' => 'softicon_document_viewer_fs_opt_in', 'nonce' => wp_create_nonce( self::NONCE . '_opt_in' ), 'label' => __('Allow & Continue', 'softicon-document-viewer'), 'busy' => __('Connecting…', 'softicon-document-viewer'), 'error' => __('Could not reach Freemius right now. Please try again later.', 'softicon-document-viewer') ),
-            'skip'        => $open ? array( 'action' => 'softicon_document_viewer_fs_skip', 'nonce' => wp_create_nonce( self::NONCE . '_skip' ), 'label' => __('Skip', 'softicon-document-viewer') ) : null,
+            // also after an earlier Skip (the Plugins page's Opt In link), so there is always a way back
+            'skip'        => ! $pending ? array( 'action' => 'softicon_document_viewer_fs_skip', 'nonce' => wp_create_nonce( self::NONCE . '_skip' ), 'label' => __('Skip', 'softicon-document-viewer') ) : null,
+            'dashboard'   => $this->page_url(),
+            // waiting for the click in the Freemius confirmation email, which often lands in spam
+            'pending'     => ! $pending ? null : array(
+                'title'     => __('Check your email', 'softicon-document-viewer'),
+                'sent'      => __('We sent a confirmation email to', 'softicon-document-viewer'),
+                'email'     => $data['email'],
+                'click'     => __('Click the button in that email to finish. Until then, nothing is sent.', 'softicon-document-viewer'),
+                'spamTitle' => __('Not in your inbox?', 'softicon-document-viewer'),
+                'spam'      => __('Look in your Spam or Junk folder (and Promotions in Gmail). Mark the email as "Not spam", then click the button in it.', 'softicon-document-viewer'),
+                'dashboard' => __('Go to the Document Viewer dashboard', 'softicon-document-viewer'),
+                'resend'    => __('Send the email again', 'softicon-document-viewer'),
+            ),
+            'footer'      => array(
+                'powered' => __('Powered by Freemius', 'softicon-document-viewer'),
+                'privacy' => array( 'url' => 'https://freemius.com/privacy/', 'label' => __('Privacy Policy', 'softicon-document-viewer') ),
+                'terms'   => array( 'url' => 'https://freemius.com/terms/', 'label' => __('Terms of Service', 'softicon-document-viewer') ),
+            ),
         );
     }
 
@@ -578,7 +644,7 @@ class fs_lite {
         }
         if ( 'pending' === $data['state'] ) {
             /* translators: %s: email address */
-            return array( 'type' => 'info', 'text' => sprintf( __('Almost done: please open the email we sent to %s and click the link to confirm.', 'softicon-document-viewer'), $data['email'] ) );
+            return array( 'type' => 'warning', 'text' => sprintf( __('Almost done: open the email we sent to %s and click the button in it. Not in your inbox? Look in your Spam or Junk folder and mark it as "Not spam".', 'softicon-document-viewer'), $data['email'] ) );
         }
         if ( 'error' === $notice ) {
             return array( 'type' => 'error', 'text' => __('Could not reach Freemius right now. Please try again later.', 'softicon-document-viewer') );
