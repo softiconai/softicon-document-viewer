@@ -4,7 +4,7 @@ Tags: document viewer, docx viewer, excel viewer, embed document, block
 Requires at least: 6.5
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.8.0
+Stable tag: 1.8.1
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -238,6 +238,9 @@ The block cannot show a PDF, Word, Excel or PowerPoint file that needs a passwor
 
 == Changelog ==
 
+= 1.8.1 =
+* New: a video for SoftIcon Document Viewer Pro on the dashboard's Videos list and in this readme.
+
 = 1.8.0 =
 * New: the Document Library block and `[softicon_document_library]` list your documents as a grid or list, with search, a file type menu and sorting; a click opens the document in the viewer. No limit on the number of documents.
 * New: Statistics. How often each document is opened and downloaded, on the dashboard's Statistics tab and in two new columns of All Documents. Counted on your own site, without cookies.
@@ -304,6 +307,9 @@ The block cannot show a PDF, Word, Excel or PowerPoint file that needs a passwor
 * First release: PDF, Word (DOCX), Excel (XLSX, XLS) and CSV viewer block with live preview, toolbar (zoom, page number, fullscreen, download), fixed or automatic height and colors.
 
 == Upgrade Notice ==
+
+= 1.8.1 =
+Adds the Document Viewer Pro video to the dashboard. Nothing else changes.
 
 = 1.7.0 =
 Contents panel, links to a page and a Print button. Your existing blocks stay exactly as they were: turn the new buttons on in the block's settings (Toolbar and Pages).
