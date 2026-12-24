@@ -54,6 +54,8 @@ Everything above stays free, with no limits on documents or pages, including the
 
 Pro replaces the free plugin when you activate it, and every document and statistic keeps working. The block shows the Pro panels with a short note; they do nothing in the free plugin. Compare them on the dashboard's Free vs Pro tab.
 
+Watch it: [Protect your PDFs and turn readers into leads (Pro)](https://www.youtube.com/watch?v=26lTtSrjSpQ) (1:17).
+
 = Privacy =
 
 The viewer on your pages stores nothing about visitors, sets no cookies and contacts no outside service. Your files are read by the visitor's browser straight from your site. If you link a file on another website, the visitor's browser loads it from there. For the statistics, the visitor's browser tells your own site when a document is opened or downloaded; only the counts per document and day are kept, never an IP address, a cookie or anything else about the visitor. To stop too many requests from one address, a one-minute counter is kept under a hash of it. In the admin, the dashboard's videos load from YouTube (youtube-nocookie.com) only when you click one, and one option remembers your answer to the review request. The statistics and the option are removed when you delete the plugin (if SoftIcon Document Viewer Pro is still installed, the statistics stay for it).
@@ -179,6 +181,7 @@ Watch it: [Open files in a lightbox](https://www.youtube.com/watch?v=HveN2ydERG0
 Yes, short ones:
 
 * [Every setting, explained](https://www.youtube.com/watch?v=kznWWJ8LBRU) (1:32), also linked from the Help panel in the block's settings.
+* [Protect your PDFs and turn readers into leads (Pro)](https://www.youtube.com/watch?v=26lTtSrjSpQ) (1:17)
 * [Find any page fast: contents, page links and print](https://www.youtube.com/watch?v=Ujg3swx4SeY) (1:02)
 * [Make the links in your PDFs work](https://www.youtube.com/watch?v=ZIe8-LA_EBc) (0:57)
 * [Show PowerPoint slides on your pages](https://www.youtube.com/watch?v=uDn6O7eZrvw) (0:51)

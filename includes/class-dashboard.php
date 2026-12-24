@@ -169,6 +169,7 @@ class Dashboard {
 	public static function videos() {
 		return array(
 			'https://www.youtube.com/watch?v=d8Giuz5k7ig' => __( 'Document Viewer in 30 seconds', 'softicon-document-viewer' ),
+			'https://www.youtube.com/watch?v=26lTtSrjSpQ' => __( 'Protect your PDFs and turn readers into leads (Pro)', 'softicon-document-viewer' ),
 			'https://www.youtube.com/watch?v=Ujg3swx4SeY' => __( 'Find any page fast: contents, page links and print', 'softicon-document-viewer' ),
 			'https://www.youtube.com/watch?v=ZIe8-LA_EBc' => __( 'Make the links in your PDFs work', 'softicon-document-viewer' ),
 			'https://www.youtube.com/watch?v=uDn6O7eZrvw' => __( 'Show PowerPoint slides on your pages', 'softicon-document-viewer' ),
